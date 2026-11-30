@@ -4,7 +4,7 @@
    subtitle optional one-liner under the title
    extras   true if the class has an extras.js (custom tabs or lesson diagrams) */
 window.CLASSES = [
-  { id: 'macro', title: 'Macro Economics Study', subtitle: 'Exam 2 Friday · growth, unemployment, inflation, investment + Exam 1 units', extras: true },
+  { id: 'macro', title: 'Macro Economics Study', subtitle: 'Units 1–13 · now with IS-MP, the Phillips curve, and international trade', extras: true },
   { id: 'acctg230', title: 'Intro to Financial Accounting', subtitle: 'ACCTG 230 · Chapters 1–14 · statements model, journal entries, ratios', extras: true },
   { id: 'business', title: 'Business 2025', subtitle: 'Starting a marketing agency (SMMA) from zero · LaunchPad', extras: true }
 ];

@@ -1,7 +1,7 @@
 /* Macro Economics Study: study content for ECON macro, written from the lecture decks (Units 1-5, plus deck 9 GDP as Unit 6).
    See classes/_template/content.js for what every field means. */
 (function () {
-const UNITS = { 1: 'Introduction', 2: 'Demand', 3: 'Supply', 4: 'Equilibrium', 5: 'Inequality', 6: 'GDP', 7: 'Growth', 8: 'Unemployment', 9: 'Inflation', 10: 'Investment' };
+const UNITS = { 1: 'Introduction', 2: 'Demand', 3: 'Supply', 4: 'Equilibrium', 5: 'Inequality', 6: 'GDP', 7: 'Growth', 8: 'Unemployment', 9: 'Inflation', 10: 'Investment', 11: 'IS-MP Model', 12: 'Phillips Curve', 13: 'Trade & Financial Flows' };
 
 const RAW_CARDS = [
   [1, 'Economics', 'The study of the allocation of scarce resources.'],
@@ -251,7 +251,7 @@ const RAW_CARDS = [
   [10, 'Value of a stream that depreciates', 'PV = yearly revenue / (r + d).'],
   [10, 'User cost of capital', '(Real interest rate + depreciation rate) x price of the capital.'],
   [10, 'Rational Rule for investors', 'Invest if the yearly revenue is at least the user cost: revenue >= (r + d) x price. Same as PV of benefits >= cost.'],
-  [10, 'George\'s tractor', '$15,000 tractor, +$2,000 a year, revenue depreciates 5%. Worth it if $2,000 / (r + 0.05) >= $15,000, so if r is about 8.3% or less.'],
+  [10, 'George\'s tractor (class spreadsheet)', '$15,000 tractor, +$2,000 a year, revenue depreciates 5%, interest rate 6%. PV = $2,000 / (0.06 + 0.05) = $18,181.82 > $15,000, so buy.'],
   [10, 'Loanable funds market', 'Price = the (real) interest rate. Savers supply funds; borrowers demand them.'],
   [10, 'Why loan demand slopes down', 'Firms borrow for projects that pay more than the loan. Lower interest rates make more projects profitable.'],
   [10, 'Why loan supply slopes up', 'Return on saving is the opportunity cost of spending. Higher rates mean more saved.'],
@@ -265,7 +265,69 @@ const RAW_CARDS = [
   [10, 'Why rates could fall (deck)', 'Savings glut (richer world saves more), less capital-intensive tech (phones beat old supercomputers), sharing economy wastes less capital.'],
   [10, 'Why rates could rise (deck)', 'Government borrowing crowds out investment, boomers drawing down savings, green tech and A.I. demand.'],
   [10, 'Sources of funds for investment', 'Domestic savings and foreign savings.'],
-  [10, 'When does the capital stock stop growing?', 'When investment equals depreciation.']
+  [10, 'When does the capital stock stop growing?', 'When investment equals depreciation.'],
+  [11, 'What the short-run model links', 'Real interest rates → spending → GDP (the output gap) → inflation.'],
+  [11, 'Why lower real interest rates raise spending', 'Borrowing is cheaper: more consumption (cars, homes), more investment (more projects pay off), and more net exports (a weaker currency).'],
+  [11, 'Aggregate expenditure', 'Total spending: C + I + G + NX.'],
+  [11, 'Potential output', 'What the economy produces when its resources are fully (and sustainably) employed. The Fed uses it.'],
+  [11, 'Output gap', '(Actual GDP − Potential GDP) / Potential GDP x 100. Negative = below potential (recession). Positive = running hot.'],
+  [11, 'Long run vs short run GDP', 'Long run: productivity, capital, education, technology. Short run: cycles from running too cold (recession) or too hot (inflation).'],
+  [11, 'IS curve', 'Real interest rate (y-axis) vs output gap (x-axis), sloping down: lower rates raise spending and the output gap.'],
+  [11, 'What shifts IS', 'Spending shocks: changes in C, I, G, or NX not caused by interest rates (confidence, wealth, fiscal policy, foreign growth, tariffs).'],
+  [11, 'MP curve', 'Horizontal line at the real interest rate = risk-free rate + risk premium.'],
+  [11, 'Who sets the two parts of the MP rate?', 'The central bank sets the risk-free rate (the federal funds rate). Financial markets set the risk premium.'],
+  [11, 'Federal funds rate', 'The rate banks charge each other for overnight loans. The least risky loans, and the rate the Fed targets.'],
+  [11, 'What raises the risk premium?', 'Lower likelihood of repayment, longer duration, less collateral.'],
+  [11, 'Financiers get "spooked"', 'Risk premium rises: MP shifts up, spending and the output gap fall. The Fed can cut the risk-free rate to offset it.'],
+  [11, 'Fed cuts the risk-free rate', 'MP shifts down: move down along IS, output gap rises.'],
+  [11, 'Negative spending shock', 'IS shifts left; with the interest rate unchanged, the output gap turns negative (recession).'],
+  [11, 'Booms and busts in IS-MP', 'Output gap shrinks toward/above zero: boom, unemployment falls. Gap grows more negative: bust, unemployment rises.'],
+  [11, 'Business cycles are...', 'Irregular and unpredictable (NBER dates them after the fact).'],
+  [11, 'Fiscal policy', 'Government spending and taxes. Stimulus shifts IS right.'],
+  [11, 'The multiplier', 'Stimulus becomes someone\'s income, part of which is spent again, and again. Multiplier = 1 / (1 − MPC). (Formula is the standard one; the slide is a picture.)'],
+  [11, 'Procyclical vs countercyclical', 'Procyclical policy moves with the cycle and amplifies it. Countercyclical leans against it (stimulus in recessions).'],
+  [11, 'Types of stimulus (deck)', 'Unemployment insurance (bigger, longer, more eligible), direct payments, business grants, expanded child tax credit, tax breaks; 2008–10: first-time homebuyer credits, Cash for Clunkers.'],
+  [11, 'Are bailouts stimulus?', 'No. They are emergency government loans: the government as lender of last resort, usually with good collateral for a short-run liquidity problem.'],
+  [11, 'Pandemic relief and recovery', 'Household relief (child tax credit, economic impact payments) was huge, and the recovery was extraordinarily fast.'],
+  [11, 'Three ways the Fed affects interest rates', 'Directly change the risk-free rate, act as lender of last resort, and forward guidance (shape expectations).'],
+  [12, 'Phillips curve (deck)', 'Unexpected inflation (y-axis) vs output gap (x-axis), sloping up. Named after William A. Phillips (1958), who found unemployment and wages move inversely.'],
+  [12, 'Inflation split', 'Inflation = expected inflation + unexpected inflation. Unexpected comes from demand-pull and cost-push shocks.'],
+  [12, 'Unexpected inflation', 'Actual minus expected. The deck measures it as CPI inflation minus the Philadelphia Fed one-year forecast.'],
+  [12, 'Demand-pull inflation', 'Excess demand (positive output gap): more people want to buy than is produced, so prices rise faster than expected.'],
+  [12, 'Insufficient demand', 'Negative output gap: shelves stay full, businesses soften prices, inflation comes in below expected.'],
+  [12, 'No excess demand means...', 'No unexpected inflation: the Phillips curve passes through (0, 0).'],
+  [12, 'Cost-push inflation', 'Supply shocks change inflation at ANY output gap, so they SHIFT the Phillips curve.'],
+  [12, 'Negative supply shock', 'Input prices rise (wages, rent, energy, intermediate goods): Phillips curve shifts UP.'],
+  [12, 'Positive supply shock', 'Productivity rises (tech, political stability, trade and market efficiency): Phillips curve shifts DOWN.'],
+  [12, 'Late 1990s', 'Hot economy, but the internet and PC productivity boom kept inflation steady.'],
+  [12, 'Demand or supply? Look at P and Q', 'Price and quantity both up: demand shift. Price up, quantity down: supply shift.'],
+  [12, 'Ways to measure inflation expectations', 'Surveys (Michigan, Cleveland Fed), forecasts, and markets: the gap between regular and inflation-indexed Treasury yields.'],
+  [12, 'Did expectations drive the recent inflation?', 'The deck says no.'],
+  [12, 'Virtuous and vicious cycles', 'Expectations feed themselves: expected inflation causes inflation. The central bank is crucial to break a vicious cycle.'],
+  [12, 'Argentina', 'Runaway inflation driven by expectations.'],
+  [12, 'Forward guidance', 'The central bank says what it will do in the future. Speeches, press releases, and communications can lower expected inflation.'],
+  [12, 'When are expectations set?', 'Many are set when people are young.'],
+  [12, 'Recent inflation episode', 'Evidence of both prolonged supply shortages and continued excess demand (big nominal GDP growth, positive output gap). Shapiro (SF Fed, 2022) splits it into supply- and demand-driven parts.'],
+  [13, 'Globalization', 'The increasing global integration of economies, cultures, political institutions, and ideas.'],
+  [13, 'Why world trade is rising', 'Cheaper air transport, larger cargo ships (100x more cargo than 50 years ago), computer networks.'],
+  [13, 'Major U.S. exports', 'Airplanes, semiconductors, refined petroleum. One-third of exports are services.'],
+  [13, 'Major U.S. imports', 'More than half are intermediate goods or raw materials (crude oil refined here and re-exported).'],
+  [13, 'Top U.S. trading partners', 'Mexico, Canada, China. The EU combined is the most important.'],
+  [13, 'Payoff from trade since 1950', 'About $2.6 trillion in 2022, roughly $19,500 per family per year (PIIE).'],
+  [13, 'Why exchange enriches', 'Specialization, bigger markets, higher productivity, more ideas and expertise.'],
+  [13, 'Financial inflows / outflows', 'Inflows: foreigners investing in the U.S. Outflows: Americans investing abroad.'],
+  [13, 'Balance of payments', 'All of a country\'s transactions with the world: the current account and the financial account.'],
+  [13, 'Current account', 'Income from abroad minus income paid abroad (mostly exports minus imports). 2021 U.S.: −$0.8T, about $2,500 per American.'],
+  [13, 'Financial account', 'Financial inflows minus financial outflows. 2021 U.S.: +$0.8T.'],
+  [13, 'The key identity', 'Current account deficit = financial account surplus. The dollars always come back.'],
+  [13, 'Is a current account deficit bad?', 'Bad if it funds wasteful spending (living beyond our means). Fine or good if it funds valuable investment.'],
+  [13, 'Bilateral trade balance', 'Trade with one country. Economists agree not to worry about it ("a chronic deficit with my barber").'],
+  [13, 'A trade deficit is...', 'An investment surplus. To shrink it: save more or consume less, or cut the government deficit.'],
+  [13, 'Tariff revenue', 'About $100–200B a year vs a deficit near $2T: about 10% of the deficit, 2% of spending. A $2k "dividend" would cost over $300B a year.'],
+  [13, 'Who pays tariffs most?', 'Lower incomes, as a share of income.'],
+  [13, '"Liberation Day" tariffs: who is hurt?', 'Agriculture and construction (tariffed intermediate goods). Mostly low-tech durable manufacturing benefits; advanced manufacturing does not.'],
+  [13, '"Don\'t buy imports, don\'t pay the tariff"?', 'False: half of imports are intermediate goods inside U.S. products, and making more at home pulls resources from more valuable uses (opportunity cost), so prices rise anyway.'],
+  [13, '"When goods don\'t cross borders, soldiers will."', 'After WWII the U.S. and allies opened trade to reduce conflict; the next 75 years were among the most peaceful in history.']
 ];
 
 // Each question: correct answer first, then three wrong ones. Options are shuffled at runtime.
@@ -401,7 +463,43 @@ const RAW_QS = [
   [10, 'Why does the demand for loanable funds slope down?', ['Lower rates make more projects profitable', 'Lower rates make people save more', 'Higher rates make projects more profitable', 'Banks lend less at low rates'], 'Saving explains supply, not demand.'],
   [10, 'Which is a reason the deck gives that interest rates could FALL in the future?', ['A global savings glut', 'Boomers drawing down savings', 'Government borrowing', 'A.I. investment demand'], 'The other three push rates up.'],
   [10, 'Investment is the part of GDP that:', ['fluctuates most during recessions', 'never changes', 'is always the largest', 'includes buying used cars'], 'One reason it matters for fighting recessions.'],
-  [10, 'Your nominal rate is 5%; inflation turns out to be 3% (you expected 2%). Your actual real return:', ['2%', '3%', '5%', '1%'], 'Real = nominal - ACTUAL inflation.']
+  [10, 'Your nominal rate is 5%; inflation turns out to be 3% (you expected 2%). Your actual real return:', ['2%', '3%', '5%', '1%'], 'Real = nominal - ACTUAL inflation.'],
+  [11, 'The output gap is:', ['(actual − potential GDP) / potential GDP', 'potential − actual GDP in dollars', 'the unemployment rate minus inflation', 'real GDP minus nominal GDP'], 'Negative means the economy is below potential.'],
+  [11, 'Actual GDP is $19.4T and potential GDP is $20T. The output gap is:', ['−3%', '3%', '−0.6%', '−$0.6T%'], '(19.4 − 20) / 20 = −3%.'],
+  [11, 'On the IS-MP graph, the axes are:', ['real interest rate (y) and output gap (x)', 'price (y) and quantity (x)', 'inflation (y) and unemployment (x)', 'nominal rate (y) and GDP (x)'], 'Always remember your axes.'],
+  [11, 'The IS curve slopes down because lower real interest rates:', ['raise spending, which raises the output gap', 'raise saving, which raises GDP', 'reduce exports', 'lower potential output'], 'C, I, and NX all rise.'],
+  [11, 'Consumers become pessimistic and cut spending. In IS-MP:', ['IS shifts left; the output gap falls', 'MP shifts up', 'IS shifts right', 'MP shifts down'], 'A spending shock moves IS.'],
+  [11, 'The real interest rate on the MP curve equals:', ['the risk-free rate plus the risk premium', 'the federal funds rate only', 'the inflation rate', 'the risk premium minus inflation'], 'The Fed controls only the first part.'],
+  [11, 'Lenders get spooked and the risk premium jumps. In IS-MP:', ['MP shifts up; the output gap falls', 'IS shifts right', 'MP shifts down', 'nothing changes'], 'Wall Street affects the real economy.'],
+  [11, 'The Fed cuts the federal funds rate. The economy:', ['moves down along IS to a higher output gap', 'shifts IS left', 'shifts MP up', 'moves up along IS'], 'MP shifts down.'],
+  [11, 'Congress passes a big stimulus bill. In IS-MP:', ['IS shifts right', 'MP shifts down', 'IS shifts left', 'MP shifts up'], 'Fiscal policy is a spending shock.'],
+  [11, 'If the MPC is 0.75, the multiplier is:', ['4', '0.75', '1.33', '7.5'], '1 / (1 − 0.75) = 4.'],
+  [11, 'Which loans carry the lowest risk premium?', ['Short, well-collateralized loans to reliable borrowers', 'Long loans with no collateral', 'Loans to risky startups', 'Long-term credit card debt'], 'Risk, duration, and collateral drive the premium.'],
+  [11, 'A government bailout of a bank in a crisis is best described as:', ['an emergency loan (lender of last resort)', 'fiscal stimulus', 'a tax cut', 'monetary policy that lowers the risk-free rate'], 'The deck: bailouts are not stimulus.'],
+  [11, 'Cutting government spending during a recession is:', ['procyclical', 'countercyclical', 'a monetary policy', 'a positive spending shock'], 'It amplifies the downturn.'],
+  [11, '"Forward guidance" means the Fed:', ['announces what it plans to do, shaping expectations', 'lends to banks overnight', 'buys stocks', 'sets tax rates'], 'Indirect influence on other rates.'],
+  [11, 'Lower U.S. interest rates tend to raise net exports because:', ['the dollar weakens, making U.S. goods cheaper abroad', 'imports become cheaper', 'foreign incomes rise', 'tariffs fall'], 'Standard textbook link; the slide is a picture.'],
+  [12, 'On the deck\'s Phillips curve, the axes are:', ['unexpected inflation (y) and output gap (x)', 'unemployment (y) and inflation (x)', 'price (y) and quantity (x)', 'real interest rate (y) and output gap (x)'], 'It slopes up.'],
+  [12, 'Expected inflation is 2% and actual inflation is 5%. Unexpected inflation is:', ['3%', '7%', '2%', '−3%'], 'Actual − expected.'],
+  [12, 'The economy has strong excess demand. You expect:', ['a positive output gap and positive unexpected inflation', 'a negative output gap', 'zero unexpected inflation', 'deflation'], 'Demand-pull.'],
+  [12, 'Oil prices spike. On the Phillips curve:', ['the curve shifts up (cost-push)', 'the economy moves along the curve', 'the curve shifts down', 'nothing changes'], 'A negative supply shock.'],
+  [12, 'A productivity boom (like the late 1990s) shifts the Phillips curve:', ['down', 'up', 'not at all', 'to the right only'], 'Less inflation at any output gap.'],
+  [12, 'With no excess demand and no supply shocks, unexpected inflation is:', ['zero', 'equal to expected inflation', 'negative', 'equal to the output gap'], 'The curve passes through the origin.'],
+  [12, 'Prices rise while quantities fall. This points to:', ['a supply shift (cost-push)', 'a demand shift (demand-pull)', 'a productivity boom', 'deflation'], 'Opposite directions = supply.'],
+  [12, 'Which is a market-based measure of inflation expectations?', ['The gap between regular and inflation-indexed Treasury yields', 'The Michigan survey', 'The CPI', 'The output gap'], 'People put money on it.'],
+  [12, 'Why does the central bank care about expectations?', ['Expected inflation feeds actual inflation, so it can create a vicious cycle', 'Expectations set tax rates', 'Expectations determine potential GDP', 'They do not matter for inflation'], 'Argentina is the example.'],
+  [12, 'Wage increases across the economy that are not caused by excess demand are:', ['a negative supply shock', 'demand-pull', 'a positive supply shock', 'a movement along the curve'], 'Input prices.'],
+  [12, 'According to the deck, did inflation expectations drive the recent inflation cycle?', ['No', 'Yes, entirely', 'Only in 2020', 'The deck does not say'], 'Supply shortages and excess demand did.'],
+  [13, 'The U.S. current account deficit equals its:', ['financial account surplus', 'budget deficit', 'bilateral deficit with China', 'tariff revenue'], 'The dollars come back as investment.'],
+  [13, 'A financial inflow is:', ['a foreigner buying a U.S. asset', 'an American buying a foreign asset', 'a U.S. export', 'a tariff payment'], 'Outflows are the reverse.'],
+  [13, 'More than half of U.S. imports are:', ['intermediate goods or raw materials', 'cars', 'clothing', 'services'], 'Crude oil is refined here and exported.'],
+  [13, 'Which country is NOT one of the top three U.S. trading partners?', ['Japan', 'Mexico', 'Canada', 'China'], 'The EU combined is the biggest.'],
+  [13, 'Economists say not to worry about a bilateral trade deficit because:', ['trade balances with any one partner do not matter, like a deficit with your barber', 'they are always zero', 'they are illegal to measure', 'they equal the budget deficit'], 'Only the overall balance relates to saving and investment.'],
+  [13, 'To shrink the overall trade deficit, the U.S. would need to:', ['save more, consume less, or cut the government deficit', 'raise tariffs on one country', 'buy fewer services', 'print more money'], 'A trade deficit is an investment surplus.'],
+  [13, 'After accounting for economic effects, tariffs raise about:', ['$100–200B a year', '$2T a year', '$19,500 per family', '$300B per month'], 'About 10% of the deficit.'],
+  [13, 'Which sectors does the deck say tariffs harm?', ['Agriculture and construction', 'Low-tech manufacturing', 'All manufacturing equally', 'None'], 'Construction uses tariffed intermediate goods.'],
+  [13, 'Why can\'t you avoid tariffs by not buying imports?', ['Imported parts are inside U.S.-made goods, and domestic substitutes cost more', 'Tariffs are paid only by foreign firms', 'All goods are imported', 'Tariffs are income taxes'], 'Intermediate goods and opportunity cost.'],
+  [13, 'In 2021 the U.S. current account deficit was about:', ['$0.8 trillion', '$2.6 trillion', '$80 billion', '$19.5 trillion'], 'About $2,500 per American.']
 ];
 
 const SCENARIOS = [
@@ -1238,7 +1336,7 @@ const LESSONS = {
     '**Value of a stream that shrinks with depreciation: PV = yearly revenue / (r + d)**, where r is the real interest rate and d the depreciation rate.',
     '**User cost of capital = (r + d) x price of the capital.** It is what it really costs per year to use a machine: the interest you give up plus the wear and tear.',
     '**Rational Rule for investors: invest if yearly revenue >= user cost**, which is the same as **PV of benefits >= the price**. (The deck says: "You need to know this one!")',
-    'For the tractor: $2,000 / (r + 0.05) >= $15,000 when r is about **8.3% or less**. (The slide\'s interest rate did not come through as text.) At 5%: $2,000 / 0.10 = $20,000 > $15,000, so buy.',
+    'For the tractor, the class spreadsheet uses a **6% interest rate**. It lists each year\'s revenue ($2,000, then $1,900, $1,805, ... shrinking 5% a year), discounts each one to today with ÷ 1.06^year, and adds them all up. That long sum comes out to exactly the shortcut: **$2,000 / (0.06 + 0.05) = $18,181.82**. That is more than the **$15,000** price, so **George should buy the tractor**. (It would stop being worth it above about 8.3%.)',
     '**Why did George Lucas sell Star Wars, and why did Disney buy it?** (The slides are images.) The standard lesson: a sale happens when the buyer values the future profits more than the seller does. Disney paid about $4 billion in 2012.'],
     exam: 'Practice exam Q56: $500,000 computer, 4% real interest, 4% depreciation: user cost = 0.08 x 500,000 = $40,000. Q102: $15,000 / (0.08 + 0.10) = $83,333, far below the $300,000 cost, so do not invest.',
     chk: ['Machine costs $100,000, earns $12,000 a year, r = 5%, d = 5%. Invest?', 'User cost = 0.10 x 100,000 = $10,000. Revenue $12,000 >= $10,000, so yes.'] },
@@ -1261,6 +1359,111 @@ const LESSONS = {
     '- **A government budget deficit** reduces national saving (supply left), raising the rate and **crowding out** private investment. A surplus does the reverse.',
     '**The future of interest rates.** They could go **down**: a **savings glut** (a richer world saves more), **less capital-intensive** technology (phones beat supercomputers from 40 years ago), and a **sharing economy** that wastes less capital. Or they could go **up**: **government borrowing crowds out** private investment, **boomers draw down savings**, and **green tech and A.I.** need huge investment.'],
     chk: ['The government gives a tax credit on funds invested. Which curve, which way?', 'Demand for loanable funds shifts right; the interest rate rises.'] }
+]},
+
+11: { intro: 'A model for the short run: how interest rates set spending, how spending sets the output gap, and how the Fed and Congress push the economy out of recessions.', items: [
+  { h: 'Interest rates and spending', t: [
+    'The short-run model links **real interest rates → spending → GDP → inflation**. It is abstract, so **always remember your axes** and **pay attention to which shock shifts which curve**.',
+    'When the real interest rate falls, total spending (**aggregate expenditure = C + I + G + NX**) rises:',
+    '- **Consumption**: cheaper loans for cars, homes, and other big purchases.',
+    '- **Investment**: more projects pay off (Unit 10\'s Rational Rule).',
+    '- **Net exports**: lower U.S. rates make U.S. assets less attractive, the dollar weakens, and U.S. goods get cheaper abroad. (The deck asks how exports relate to interest rates; the slide is a picture, so this is the standard answer.)'],
+    chk: ['Name the three parts of spending that rise when real interest rates fall.', 'Consumption, investment, and net exports.'] },
+  { h: 'Potential output and the output gap', t: [
+    '**Potential output** is what the economy can produce when its resources are fully and sustainably employed. Actual GDP is often below it: "**living below our potential**."',
+    '**Output gap = (actual GDP − potential GDP) / potential GDP x 100.** Negative = slack (recession). Positive = running hot.',
+    '**Long-run** GDP growth comes from productivity, capital accumulation, education, and technology (Units 7 and 10). **Short-run** cycles come from the economy running **too cold** (recession) or **too hot** (inflation). The Fed watches potential output closely.'],
+    exam: 'Divide by POTENTIAL, not actual. Actual $19.4T and potential $20T: (19.4 − 20) / 20 = −3%.',
+    chk: ['Actual GDP $21T, potential $20T. Output gap?', '+5%: running hot.'] },
+  { h: 'The IS curve', t: [
+    '**IS (investment-savings) curve**: the real interest rate on the y-axis, the output gap on the x-axis. It slopes **down**: lower real interest rates raise spending and therefore raise the output gap.',
+    '**A change in the interest rate moves you along IS.** Anything else that changes spending at a given interest rate is a **spending shock** and **shifts IS**:',
+    '- Left (less spending): consumers or businesses turn pessimistic, wealth falls, government cuts spending or raises taxes, foreign economies slow, tariffs cut trade (my reading of the deck\'s tariff slide).',
+    '- Right (more spending): confidence rises, a stimulus bill, foreign booms.',
+    'The deck\'s **spending shock** example: IS shifts left, the interest rate stays the same, and the economy falls into a recession (negative output gap).'],
+    chk: ['A stock market crash makes households feel poorer and spend less. Which curve, which way?', 'IS shifts left; the output gap falls.'] },
+  { h: 'The MP curve and the Federal Reserve', t: [
+    '**Monetary policy**: the Federal Reserve sets the **federal funds rate**, the rate banks charge each other for overnight loans. These are the **least risky** loans.',
+    'Other loans need more compensation for risk, the **risk premium**. It is higher with **lower likelihood of repayment**, **longer duration**, and **less collateral**.',
+    '**Real interest rate for borrowers = risk-free rate + risk premium.** **The central bank sets the risk-free rate. The financial market sets the risk premium.**',
+    'The **MP curve** is a **horizontal line** at that real interest rate. The Fed cuts rates → MP shifts down → move down along IS → bigger output gap. **Financial shocks** move MP too: when financiers get "spooked," the **risk premium rises**, MP shifts up, and spending falls. What happens on Wall Street affects the real economy, so the Fed can cut the risk-free rate to offset it.',
+    'How the Fed affects interest rates: **directly change the risk-free rate**, act as **lender of last resort**, and **forward guidance** (indirectly moving other rates by shaping expectations).'],
+    exam: 'Two curves, two kinds of shock: spending shocks shift IS; interest-rate changes (the Fed or the risk premium) shift MP.',
+    chk: ['Banks fear defaults and the risk premium rises. What can the Fed do?', 'Cut the risk-free (federal funds) rate so the total real rate falls back.'] },
+  { h: 'Booms, busts, and fiscal policy', t: [
+    'Where IS meets MP gives the output gap. **When the output gap shrinks, we approach full employment: a boom. When it grows, unemployment grows: a bust.** Business cycles are **irregular and unpredictable** (NBER dates them).',
+    '**Fiscal policy** is government spending and taxes. Think of the circular flow: stimulus spending goes to households and firms as income, part of that is spent again, which becomes someone else\'s income, and so on. That chain is the **multiplier**. The standard formula is **multiplier = 1 / (1 − MPC)**, where MPC is the share of each extra dollar people spend. (The deck\'s multiplier slide is a picture.)',
+    '**Procyclical** policy moves with the cycle and makes swings bigger. **Countercyclical** policy leans against it, like stimulus in a recession.',
+    '**Types of stimulus**: unemployment insurance (bigger checks, longer duration, more people eligible), direct payments, business grants, the expanded child tax credit, tax breaks. In 2008–10: first-time home buyer credits and "Cash for Clunkers."',
+    '**Are bailouts stimulus? No.** A bailout is an **emergency government loan**: the government acting as **lender of last resort**, usually only with good collateral, for a short-run liquidity problem. ProPublica\'s Bailout Tracker shows where the money went and how much was paid back with interest.',
+    'Pandemic household relief (the child tax credit and economic impact payments) **was huge**, and **the recovery was extraordinarily fast**.'],
+    chk: ['MPC = 0.8. Multiplier?', '1 / (1 − 0.8) = 5.'] }
+]},
+
+12: { intro: 'Why inflation rises and falls in the short run: expectations, excess demand (demand-pull), and supply shocks (cost-push).', items: [
+  { h: 'Expected and unexpected inflation', t: [
+    '**Inflation = expected inflation + unexpected inflation.** The model isolates each cause, so its price axis is **unexpected inflation**: shocks from the demand or supply side push inflation beyond what was expected.',
+    'The deck measures **unexpected inflation = CPI inflation − the Philadelphia Fed one-year forecast**, and the **output gap = (real − potential GDP) / potential GDP**.',
+    'Expectations can create **virtuous and vicious cycles**: if people expect high inflation, they raise prices and demand raises, which creates it. **The central bank is crucial to break vicious cycles.** **Argentina\'s runaway inflation** was driven by expectations. Many expectations are set when people are young.',
+    'The deck\'s "expectation types" slide is a picture. The standard types are **adaptive** (based on recent inflation) and **rational/anchored** (based on all information, including trust in the central bank).'],
+    chk: ['Expected inflation 3%, actual 1%. Unexpected inflation?', '−2%.'] },
+  { h: 'Measuring and steering expectations', t: [
+    'Three ways to measure expectations:',
+    '- **Surveys** (University of Michigan, Cleveland Fed).',
+    '- **Forecasts.**',
+    '- **Futures markets**: some Treasury bonds are inflation-indexed and others are not. The difference in their prices shows the inflation people actually put money on.',
+    '**Did inflation expectations drive the recent cycle? No**, according to the deck.',
+    '**Forward guidance**: the central bank uses data, forecasts, and market prices, targets interest rates, and **says what it will do in the future**. Speeches, press releases, and other communications matter a lot and **can lower expected inflation**.'],
+    chk: ['Which expectations measure involves people betting real money?', 'The market measure: the gap between regular and inflation-indexed Treasury yields.'] },
+  { h: 'Demand-pull inflation and the Phillips curve', t: [
+    '**Demand-pull**: when demand increases, there is a shortage at the old price, so prices rise. For the whole economy, swap quantity for the **output gap** and price for **unexpected inflation**.',
+    '- **Excess demand**: more people want to buy than is produced, prices go up, and **actual inflation is above expected**.',
+    '- **Insufficient demand**: people buy less, shelves stay full, businesses soften prices, and **actual inflation is below expected**. Prices soften during demand-driven recessions.',
+    '**The Phillips curve**: unexpected inflation (y) against the output gap (x), sloping **up**. When there is no excess demand, there is no unexpected inflation, so it passes through **(0, 0)**. Named after **William A. Phillips (1958)**, who found that **unemployment and wages have an inverse relationship**.',
+    'In the data (1982–2022) the correlation is statistically significant, but **demand-pull doesn\'t explain everything**, so we also need cost-push shifts.'],
+    exam: 'A recession means moving DOWN and LEFT along the Phillips curve: negative output gap, negative unexpected inflation.',
+    chk: ['The economy overheats (positive output gap). Where is unexpected inflation?', 'Positive: actual inflation is above expected.'] },
+  { h: 'Cost-push inflation: supply shocks shift the curve', t: [
+    '**Cost-push**: supply shocks bring more (or less) inflation at **any** output gap, so they **shift** the Phillips curve.',
+    '- **Negative supply shock (curve shifts UP)**: input prices rise: wages, rent, energy prices, intermediate goods.',
+    '- **Positive supply shock (curve shifts DOWN)**: productivity rises: technology, political stability, trade and market efficiency.',
+    '**Late 1990s**: the economy was hot, but the internet and personal computer productivity boom was in full swing, so **inflation stayed steady**.',
+    '**Demand or supply?** Compare price and quantity. Both up = **demand** shift. Price up, quantity down = **supply** shift.',
+    '**The recent inflation episode**: Adam Hale Shapiro\'s (SF Fed, 2022) framework splits PCE inflation into supply-driven and demand-driven parts. The deck shows evidence of **prolonged supply shortages** and of **continued excess demand**: nominal GDP growth was very large and the output gap was positive. So the answer was both.'],
+    chk: ['A drought raises food and energy prices. Movement along or shift?', 'Shift: the Phillips curve moves up (negative supply shock).'] }
+]},
+
+13: { intro: 'Why countries trade, how money flows across borders, why a trade deficit is an investment surplus, and what tariffs really do.', items: [
+  { h: 'Globalization and U.S. trade', t: [
+    '**Globalization**: the increasing global integration of economies, cultures, political institutions, and ideas. Trade is rising because of **cheaper air transport**, **larger cargo ships** (100 times more cargo than 50 years ago), and **computer networks**.',
+    '**U.S. exports**: airplanes, semiconductors, refined petroleum, and **one-third are services**. **U.S. imports**: **more than half are intermediate goods or raw materials** (example: crude oil comes in, is refined, and goes back out as an export).',
+    '**Top trading partners**: Mexico, Canada, China. The **EU combined** is the most important. For small countries the U.S. matters hugely (50% of Nicaragua\'s exports and 4/5 of Haiti\'s), but those are a tiny share of U.S. imports.',
+    'Many countries trade more than the U.S. relative to their size, because the U.S. is so big that much of its commerce is **across states**: Ohio gets orange juice from Florida, while Paris gets it from Spain.'],
+    chk: ['What share of U.S. imports are intermediate goods or raw materials?', 'More than half.'] },
+  { h: 'Why trade makes us richer', t: [
+    '**Exchange enriches.** Trade allows **specialization** and **larger markets** (which allow even more specialization). Higher productivity frees resources for other things, and trade gives access to more expertise and ideas (Samsung, Nintendo, K-pop, bananas, coffee...).',
+    'America\'s payoff from engaging in world markets since 1950 was **almost $2.6 trillion in 2022**, about **$19,500 per family per year** (PIIE).',
+    '"**When goods don\'t cross borders, soldiers will.**" After WWII the U.S. and its allies opened trade hoping to reduce conflict, and the past 75 years have been one of the most peaceful eras in history.'] },
+  { h: 'The balance of payments', t: [
+    'Investment dollars cross borders too, in a global capital market. **Financial inflows**: foreigners investing in the U.S. **Financial outflows**: Americans investing abroad.',
+    'The **balance of payments** sums up transactions with the world in two accounts:',
+    '- **Current account**: income crossing borders. Balance = income Americans receive from abroad − income Americans pay abroad. **2021: a deficit of $0.8 trillion**, about **$2,500 per American**.',
+    '- **Financial account**: financial flows. Balance = financial inflows − financial outflows. **2021: foreigners bought $0.8 trillion more U.S. assets** than Americans bought abroad.',
+    'The match is not a coincidence. **The dollars always come back**: financial inflows + income from abroad = financial outflows + income paid abroad. Rearranged: **current account deficit = financial account surplus**. The current account is the gap between what Americans earn and spend; the financial account is how we pay for it.'],
+    exam: 'If a question gives a current account deficit, the financial account surplus is the same number.',
+    chk: ['A country runs a $50B current account deficit. Its financial account?', 'A $50B surplus.'] },
+  { h: 'Should we worry about trade deficits?', t: [
+    'A current account deficit **can** mean living beyond our means: Americans spend more than they earn and pay for it by selling assets and borrowing abroad, so foreigners own more U.S. factories and equipment. That is **bad if the spending is wasteful** or nobody knows how it will be repaid.',
+    'It **can also** reflect **valuable investment in the future**. Shrinking it (and so the financial account surplus) can mean blocking valuable investment and future growth.',
+    '**Don\'t worry about bilateral trade balances** (trade with one particular country). Nearly all economists agree: "I have a chronic deficit with my barber, who doesn\'t buy a darned thing from me."',
+    '**A trade deficit is an investment surplus.** If we like foreigners investing here, we will see a trade deficit. To shrink it, the U.S. would need to **save more or consume less**, or **reduce the government deficit**.'] },
+  { h: 'Tariffs', t: [
+    'The deck covers the **"Liberation Day"** tariffs. They are projected to **slow the economy** some (measured relative to baseline growth).',
+    '**Agriculture and construction are harmed**; construction because its intermediate goods are tariffed. **Manufacturing benefits**, but mostly **low-tech, low-value, low-pay durable manufacturing**; advanced manufacturing does not.',
+    '**Revenue**: after the negative economic effects, about **$100–200B a year**. The annual deficit is close to **$2T**, so that is about **10% of the deficit** or **2% of spending**. **Tariffs cannot solve the deficit**, and a proposed $2,000 tariff "dividend" would cost **over $300B a year**.',
+    '**Tariffs are paid more by lower incomes** (as a share of income).',
+    '**"If you don\'t buy imports, you won\'t pay the tariff." Not true:** (1) half of imports are **intermediate goods** inside U.S. products, so you cannot avoid them; (3) **opportunity cost**: making more T-shirts at home pulls resources from more valuable work, so less efficient producers with higher costs mean higher prices even in competitive markets. (Point 2 is a picture slide; the standard point is that U.S. producers of competing goods can raise their prices too.)'],
+    chk: ['Tariffs raise $150B. Roughly what share of a $2T deficit?', 'About 7.5%, in the deck\'s 10% ballpark; they cannot close the deficit.'] }
 ]}
 };
 
@@ -1369,7 +1572,20 @@ const RAW_TF = [
   [10, `User cost of capital = (real interest rate + depreciation rate) x price.`, true, `Invest if yearly revenue is at least this.`],
   [10, `Higher interest rates increase the quantity of loanable funds demanded.`, false, `They decrease it: fewer projects are profitable.`],
   [10, `Your deck lists lending standards as a demand shifter for loanable funds.`, true, `Tighter standards mean fewer borrowers qualify.`],
-  [10, `Baby boomers drawing down savings tends to push interest rates up.`, true, `Supply of loanable funds shifts left.`]
+  [10, `Baby boomers drawing down savings tends to push interest rates up.`, true, `Supply of loanable funds shifts left.`],
+  [11, `The Federal Reserve sets the risk premium.`, false, `Financial markets set it; the Fed sets the risk-free rate.`],
+  [11, `A negative spending shock shifts the IS curve left.`, true, `The output gap falls at the same interest rate.`],
+  [11, `A government bailout is a form of fiscal stimulus.`, false, `It is an emergency loan (lender of last resort).`],
+  [11, `A negative output gap means the economy is producing below its potential.`, true, `That is a recession.`],
+  [11, `When the Fed cuts rates, the IS curve shifts right.`, false, `MP shifts down; the economy moves along IS.`],
+  [12, `On the Phillips curve, a positive output gap goes with positive unexpected inflation.`, true, `Demand-pull.`],
+  [12, `An energy price spike moves the economy along the Phillips curve.`, false, `It shifts the curve up (cost-push).`],
+  [12, `The late-1990s productivity boom kept inflation steady despite a hot economy.`, true, `A positive supply shock.`],
+  [12, `The deck says inflation expectations drove the recent inflation cycle.`, false, `It says no.`],
+  [13, `A current account deficit equals a financial account surplus.`, true, `The dollars always come back.`],
+  [13, `Most U.S. imports are finished consumer goods like clothes and cars.`, false, `More than half are intermediate goods or raw materials.`],
+  [13, `Economists generally worry a lot about bilateral trade deficits.`, false, `Nearly all agree not to.`],
+  [13, `Tariff revenue could close most of the federal deficit.`, false, `About $100–200B vs a ~$2T deficit.`]
 ];
 
 // [unit, sentence with ___, accepted answers (lowercase)]
@@ -1446,7 +1662,16 @@ const RAW_CLOZE = [
   [10, `Present value = FV / (1 + ___)^t.`, [`r`]],
   [10, `In the loanable funds market, savers are the ___ and borrowers are the demanders.`, [`suppliers`, `supply`]],
   [10, `User cost = (r + ___) x price of capital.`, [`d`, `depreciation`]],
-  [10, `Government borrowing that raises interest rates and reduces private investment is called crowding ___.`, [`out`]]
+  [10, `Government borrowing that raises interest rates and reduces private investment is called crowding ___.`, [`out`]],
+  [11, `Output gap = (actual − potential) / ___ GDP.`, [`potential`]],
+  [11, `The real interest rate = risk-free rate + risk ___.`, [`premium`]],
+  [11, `The Fed targets the federal ___ rate.`, [`funds`]],
+  [11, `Multiplier = 1 / (1 − ___).`, [`mpc`]],
+  [12, `Unexpected inflation = actual inflation − ___ inflation.`, [`expected`]],
+  [12, `Supply shocks cause ___-push inflation.`, [`cost`]],
+  [12, `Excess demand causes demand-___ inflation.`, [`pull`]],
+  [13, `Current account deficit = financial account ___.`, [`surplus`]],
+  [13, `A trade deficit is an investment ___.`, [`surplus`]]
 ];
 
 // [unit, term, short definition]
@@ -1538,7 +1763,17 @@ const RAW_MATCH = [
   [10, `User cost`, `(r + d) x price`],
   [10, `Inventories`, `Unsold goods and work in progress`],
   [10, `Loanable funds price`, `The interest rate`],
-  [10, `Crowding out`, `Govt borrowing cuts private investment`]
+  [10, `Crowding out`, `Govt borrowing cuts private investment`],
+  [11, `IS curve`, `Spending shocks shift it`],
+  [11, `MP curve`, `Risk-free rate + risk premium`],
+  [11, `Federal funds rate`, `Banks' overnight lending rate`],
+  [11, `Bailout`, `Emergency loan, lender of last resort`],
+  [12, `Demand-pull`, `Move along the Phillips curve`],
+  [12, `Cost-push`, `Shift the Phillips curve`],
+  [12, `Forward guidance`, `Central bank says its future plans`],
+  [13, `Financial inflow`, `Foreigners buy U.S. assets`],
+  [13, `Current account`, `Income crossing borders`],
+  [13, `Bilateral balance`, `Trade with one country`]
 ];
 
 // units (array), title, buckets, items [text, bucket index]
@@ -1567,7 +1802,10 @@ const RAW_SORTS = [
   { u: [8], title: `In the labor force?`, b: [`Employed`, `Unemployed (U3)`, `Not in the labor force`], items: [[`Works 10 hours a week, wants more`, 0], [`No job, applied to jobs last week`, 1], [`Retired, not looking`, 2], [`Full-time student, not looking`, 2], [`No job, gave up looking 6 months ago`, 2], [`Laid off, interviewing this week`, 1]] },
   { u: [9], title: `Does it make CPI overstate or understate inflation?`, b: [`Overstate`, `Understate`], items: [[`Phones get much better at the same price`, 0], [`Shrinkflation`, 1], [`A new product appears and gets cheaper fast`, 0], [`People switch from beef to chicken when beef rises`, 0], [`Longer wait times for the same service`, 1], [`Worse customer service`, 1]] },
   { u: [10], title: `Loanable funds: which curve shifts?`, b: [`Supply right`, `Supply left`, `Demand right`, `Demand left`], items: [[`Households start saving more`, 0], [`Baby boomers draw down savings`, 1], [`Government runs a bigger deficit`, 1], [`A.I. boom creates new projects`, 2], [`Green energy subsidy`, 2], [`Lending standards tighten after a crisis`, 3], [`Corporate taxes rise`, 3], [`Foreign savers send more money to the U.S.`, 0], [`Firms become pessimistic about the future`, 3]] },
-  { u: [10], title: `Investment or not?`, b: [`Investment`, `Not investment`], items: [[`A bakery buys a new oven`, 0], [`A firm writes new software for itself`, 0], [`Unsold cars pile up in inventory`, 0], [`A family builds a new house`, 0], [`You buy Tesla stock`, 1], [`You buy a used car`, 1], [`You buy gold`, 1], [`You deposit money in a savings account`, 1]] }
+  { u: [10], title: `Investment or not?`, b: [`Investment`, `Not investment`], items: [[`A bakery buys a new oven`, 0], [`A firm writes new software for itself`, 0], [`Unsold cars pile up in inventory`, 0], [`A family builds a new house`, 0], [`You buy Tesla stock`, 1], [`You buy a used car`, 1], [`You buy gold`, 1], [`You deposit money in a savings account`, 1]] },
+  { u: [11], title: `IS-MP: which curve moves, and which way?`, b: [`IS left`, `IS right`, `MP up`, `MP down`], items: [[`Consumer confidence collapses`, 0], [`Congress passes a stimulus bill`, 1], [`Foreign economies boom and buy more U.S. goods`, 1], [`Lenders get spooked; risk premium jumps`, 2], [`The Fed cuts the federal funds rate`, 3], [`The Fed raises the federal funds rate`, 2], [`Businesses turn pessimistic and cancel projects`, 0], [`Risk premium falls as markets calm down`, 3]] },
+  { u: [12], title: `Phillips curve: move along or shift?`, b: [`Move up along`, `Move down along`, `Shift up`, `Shift down`], items: [[`A spending boom pushes the economy past potential`, 0], [`A demand-driven recession`, 1], [`Energy prices spike`, 2], [`A tech productivity boom`, 3], [`Wages jump across the economy (not from demand)`, 2], [`Supply chains heal and shipping costs fall`, 3]] },
+  { u: [13], title: `Financial inflow or outflow (for the U.S.)?`, b: [`Inflow`, `Outflow`], items: [[`A Japanese firm builds a factory in Ohio`, 0], [`A German investor buys U.S. Treasury bonds`, 0], [`An American buys shares of Samsung`, 1], [`A U.S. company buys a factory in Mexico`, 1]] }
 ];
 
 // Recall lists: free text typed from memory, matched by keywords. Digits match as whole numbers.
@@ -1598,7 +1836,13 @@ const RAW_LISTS = [
   { u: [9], title: `Three functions of money`, items: [[`Medium of exchange`, [`exchange`]], [`Unit of account`, [`account`]], [`Store of value`, [`store`, `value`]]] },
   { u: [10], title: `Three types of investment (deck)`, items: [[`Business investment`, [`business`]], [`Inventories`, [`inventor`]], [`Housing investment`, [`hous`, `residential`]]] },
   { u: [10], title: `Supply shifters for loanable funds`, items: [[`Personal savings rate`, [`saving`]], [`Government budget surplus/deficit`, [`govern`, `budget`, `deficit`, `surplus`]], [`Global shocks`, [`global`, `foreign`]]] },
-  { u: [10], title: `Demand shifters for loanable funds`, items: [[`Technological advances and new opportunities`, [`technolog`, `opportunit`]], [`Expectations`, [`expect`]], [`Corporate taxes`, [`tax`]], [`Lending standards and cash reserves`, [`lending`, `standard`, `reserve`]]] }
+  { u: [10], title: `Demand shifters for loanable funds`, items: [[`Technological advances and new opportunities`, [`technolog`, `opportunit`]], [`Expectations`, [`expect`]], [`Corporate taxes`, [`tax`]], [`Lending standards and cash reserves`, [`lending`, `standard`, `reserve`]]] },
+  { u: [11], title: `What raises the risk premium`, items: [[`Lower likelihood of repayment`, [`repay`, `default`, `risk`]], [`Longer duration`, [`duration`, `long`]], [`Less collateral`, [`collateral`]]] },
+  { u: [11], title: `How the Fed affects interest rates`, items: [[`Directly change the risk-free rate`, [`risk-free`, `risk free`, `funds rate`, `directly`]], [`Lender of last resort`, [`last resort`, `lender`]], [`Forward guidance`, [`guidance`, `expectation`]]] },
+  { u: [12], title: `Two kinds of supply shocks`, items: [[`Input prices (wages, rent, energy, intermediate goods)`, [`input`, `wage`, `energy`, `rent`]], [`Productivity (tech, stability, trade efficiency)`, [`productiv`, `tech`]]] },
+  { u: [12], title: `Three ways to measure inflation expectations`, items: [[`Surveys`, [`survey`]], [`Forecasts`, [`forecast`]], [`Markets (indexed vs regular Treasuries)`, [`market`, `future`, `treasur`, `bond`]]] },
+  { u: [13], title: `Why world trade is rising`, items: [[`Cheaper air transport`, [`air`]], [`Larger cargo ships`, [`ship`, `cargo`]], [`Computer networks`, [`computer`, `network`, `internet`, `data`]]] },
+  { u: [13], title: `Top three U.S. trading partners`, items: [[`Mexico`, [`mexico`]], [`Canada`, [`canada`]], [`China`, [`china`]]] }
 ];
 
 // Memory hooks: t (what it helps you recall), h (the hook), w (what it unpacks to), u (unit)
@@ -1641,7 +1885,11 @@ const HOOKS = [
   { u: 9, t: `Functions of money`, h: `Money must Move, Measure, and Maintain.`, w: `**Move** (medium of exchange), **measure** (unit of account), **maintain** value (store of value).` },
   { u: 10, t: `Compounding vs discounting`, h: `Forward, multiply. Back, divide.`, w: `Future value = PV **x** (1 + r)^t. Present value = FV **÷** (1 + r)^t.` },
   { u: 10, t: `User cost`, h: `Rent + Rot.`, w: `The interest you give up (**r**) plus the wear and tear (**d**), times the price. Invest if yearly revenue covers it.` },
-  { u: 10, t: `Loanable funds sides`, h: `Savers Supply, Doers Demand.`, w: `Saving rate, budget, global shocks move **supply**. Tech, expectations, taxes, lending standards move **demand**.` }
+  { u: 10, t: `Loanable funds sides`, h: `Savers Supply, Doers Demand.`, w: `Saving rate, budget, global shocks move **supply**. Tech, expectations, taxes, lending standards move **demand**.` },
+  { u: 11, t: `Which shock moves which curve`, h: `IS = I Spend. MP = Money Price.`, w: `Anything that changes **spending** at a given rate shifts **IS**. Anything that changes the **interest rate** (the Fed, the risk premium) shifts **MP**.` },
+  { u: 11, t: `The MP rate`, h: `Fed sets the floor, fear sets the premium.`, w: `Real rate = **risk-free rate** (Fed) + **risk premium** (markets).` },
+  { u: 12, t: `Demand vs supply on the Phillips curve`, h: `Demand drives along. Supply shoves the line.`, w: `Excess or weak demand moves you **along** the curve. Input-price and productivity shocks **shift** it.` },
+  { u: 13, t: `Balance of payments`, h: `What leaves as spending comes back as investing.`, w: `**Current account deficit = financial account surplus.** The dollars always come back.` }
 ];
 
 /* Practice exam questions. [number, question, options, correct index, explanation, set ("e2"; Exam 1 has none)] */
@@ -1946,14 +2194,20 @@ window.COURSE = {
 
   // Quick-pick unit groups in the unit picker.
   groups: [
-    { label: 'Exam 2 focus · Units 7–10', units: [7, 8, 9, 10] },
+    { label: 'New since Exam 2 · Units 11–13', units: [11, 12, 13] },
+    { label: 'Exam 2 · Units 7–10', units: [7, 8, 9, 10] },
     { label: 'Exam 1 · Units 1–6', units: [1, 2, 3, 4, 5, 6] }
   ],
 
   // "What to do today" on Home. day uses the same 0-6 weekday numbers.
   plan: [
-    [4, 'Thursday (night before Exam 2)', 'Learn Unit 10 (Investment), the newest unit. Then Practice Exam 2 in Learn mode, 25 at a time. Write your 3x5 notecard from the formula list in the Practice Exam tab.'],
-    [5, 'Friday (Exam 2)', 'Morning: redo your missed Practice Exam 2 questions, then a quick mixed Quiz of Units 7 to 10. Bring your notecard, a calculator (not your phone), and scratch paper.']
+    [1, 'Monday', 'Learn Unit 11 (IS-MP). Draw the IS and MP curves from memory, then do the IS-MP sort in Practice.'],
+    [2, 'Tuesday', 'Learn Unit 12 (Phillips Curve). Then a Unit 11–12 Quiz in Learn mode.'],
+    [3, 'Wednesday', 'Learn Unit 13 (Trade & Financial Flows). Flashcards for Units 11–13.'],
+    [4, 'Thursday', 'Mixed Quiz of Units 11–13 in Exam mode. Redo what you miss.'],
+    [5, 'Friday', 'Cumulative review: Practice Exam 2 "Redo my missed", then a mixed Quiz of all units.'],
+    [6, 'Saturday', 'Practice tab: True/False and Fill in the blank for Units 11–13.'],
+    [0, 'Sunday', 'Rest, or a short Flashcards session on whatever you missed this week.']
   ],
 
   // Study tips shown under the Hooks tab.

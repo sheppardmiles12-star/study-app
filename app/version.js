@@ -1,5 +1,6 @@
 // Study Gym version. Every update adds one entry to the TOP of this list; the version number is its length.
 window.GYM_CHANGES = [
+  ['2026-11-30', 'Macro: Units 11 (IS-MP), 12 (Phillips Curve), 13 (Trade & Financial Flows); tractor example finished with the class spreadsheet'],
   ['2026-11-24', 'Install the app button (Mac: Safari File → Add to Dock, or Chrome); updates now show up right away'],
   ['2026-11-24', 'Works offline: the whole gym is saved on your device, and it can be added to your home screen as an app'],
   ['2026-11-05', 'Macro: Exam 2 prep. Unit 10 Investment, 102 questions from Practice Exam 2, notecard formula list, countdown to Friday'],
