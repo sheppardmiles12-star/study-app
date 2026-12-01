@@ -4,9 +4,18 @@
 (function () {
   'use strict';
   var A = window.StudyApp, S = A.S, $ = A.$, fmt = A.fmt, money = A.money, shuffle = A.shuffle, render = A.render;
-  var SCENARIOS = A.course.scenarios;
+  var SCENARIOS = A.course.scenarios, LF = A.course.lfScenarios || [], MOVES = A.course.moveDrill || [];
 
-  S.lab = { mode: 'drill', order: null, i: 0, sel: { d: 0, s: 0 }, checked: false, score: 0, tried: 0, sb: { d: 1, s: 0, dk: 15, sk: 15 } };
+  // Markets the Shock Lab can draw. Same geometry, different labels.
+  var MK = {
+    goods: { name: 'Goods market', x: 'Quantity', y: 'Price', D: 'D', S: 'S', dn: 'Demand', sn: 'Supply', p: 'Price', q: 'Quantity',
+      fp: function (v) { return Math.round(v); }, fq: function (v) { return Math.round(v); } },
+    lf: { name: 'Loanable funds', x: 'Quantity of loanable funds', y: 'Real interest rate', D: 'D', S: 'S', key: 'S = savers · D = borrowers', dn: 'Demand (borrowers)', sn: 'Supply (savers)', p: 'Interest rate', q: 'Quantity of loans',
+      fp: function (v) { return (v / 10).toFixed(1) + '%'; }, fq: function (v) { return '$' + Math.round(v * 10) + 'B'; } }
+  };
+
+  S.lab = { mode: 'drill', mk: 'goods', order: null, i: 0, sel: { d: 0, s: 0 }, checked: false, score: 0, tried: 0, sb: { d: 1, s: 0, dk: 15, sk: 15 },
+    mv: { order: null, i: 0, pick: null, score: 0, tried: 0 } };
   S.ppf = { x: 15, y: 20, grow: false };
 
   /* ---------- lesson diagrams ---------- */
@@ -34,6 +43,10 @@
     if (k === 'sd') return { svg: graph(0, 0, 15, 15, false), cap: 'Demand (blue) slopes down, supply (orange) slopes up. They cross at equilibrium E.' };
     if (k === 'dshift') return { svg: graph(1, 0, 15, 15, true), cap: 'Demand shifts right (D to D\'). The new equilibrium E2 has a higher price and higher quantity than E1.' };
     if (k === 'sshift') return { svg: graph(0, 1, 15, 15, true), cap: 'Supply shifts right (S to S\'). The new equilibrium E2 has a lower price and higher quantity than E1.' };
+    if (k === 'lfbase') return { svg: graph(0, 0, 15, 15, false, 'lf'), cap: 'Savers supply loans (orange, slopes up: higher rates reward saving). Borrowers demand loans (blue, slopes down: lower rates make more projects pay off). They cross at the equilibrium interest rate.' };
+    if (k === 'lfmove') return { svg: graph(0, 0, 15, 15, false, 'lf', { c: 's', dir: 1 }), cap: 'A movement ALONG supply: the interest rate rises from A to B, so savers save more. Nothing shifts; the curve already shows how saving responds to the rate.' };
+    if (k === 'lfsupleft') return { svg: graph(0, -1, 15, 15, true, 'lf'), cap: 'Baby boomers retire and draw down savings: supply shifts LEFT (S to S\'). The interest rate rises and the quantity of loans falls. Borrowers move along their demand curve from E1 to E2.' };
+    if (k === 'lfdemright') return { svg: graph(1, 0, 15, 15, true, 'lf'), cap: 'An A.I. boom creates profitable projects: demand shifts RIGHT (D to D\'). The interest rate rises and the quantity of loans rises. Savers move along their supply curve from E1 to E2.' };
     if (k === 'dsboth') return { svg: graph(-1, 1, 18, 10, true), cap: 'Demand left and supply right. Price falls. Quantity depends on which shift is bigger (drawn with one example).' };
     return null;
   }
@@ -49,7 +62,9 @@
     var q = (ad - as) / (2 * B), p = as + B * q;
     return { ad: ad, as: as, q: q, p: p };
   }
-  function graph(d, s, dk, sk, revealed) {
+  // mk: market key (MK). move: { c: 'd' | 's', dir: 1 | -1 } draws a movement along one curve instead of a shift.
+  function graph(d, s, dk, sk, revealed, mk, move) {
+    var M = MK[mk || 'goods'];
     var X0 = 48, X1 = 404, Y0 = 290, Y1 = 18;
     var sx = function (q) { return X0 + q * (X1 - X0) / QMAX; }, sy = function (p) { return Y0 - p * (Y0 - Y1) / PMAX; };
     function seg(a, m) {
@@ -58,81 +73,141 @@
       else { lo = Math.max(lo, (PMAX - a) / m); hi = Math.min(hi, (0 - a) / m); }
       return [lo, a + m * lo, hi, a + m * hi];
     }
-    function line(a, m, cls, lab, cl) {
+    // above: put the label above the line's end (true), below it (false), or the default for its slope (undefined).
+    function line(a, m, cls, lab, cl, above) {
+      if (above === undefined) above = m > 0;
       var g = seg(a, m);
       return '<line class="' + cls + '" x1="' + sx(g[0]) + '" y1="' + sy(g[1]) + '" x2="' + sx(g[2]) + '" y2="' + sy(g[3]) + '"/>' +
-        '<text class="' + cl + '" x="' + (sx(g[2]) - 4) + '" y="' + (sy(g[3]) + (m > 0 ? -8 : 16)) + '" text-anchor="end">' + lab + '</text>';
+        '<text class="' + cl + '" x="' + (sx(g[2]) - 4) + '" y="' + (sy(g[3]) + (above ? -8 : 16)) + '" text-anchor="end">' + lab + '</text>';
     }
     var e0 = eq(0, 0, 0, 0), e1 = eq(d, s, dk, sk);
     var changed = revealed && (d !== 0 || s !== 0);
-    var out = '<svg class="g" viewBox="0 0 420 330" role="img" aria-label="Supply and demand graph with price on the vertical axis and quantity on the horizontal axis">';
+    var out = '<svg class="g" viewBox="0 0 420 330" role="img" aria-label="' + M.sn + ' and ' + M.dn.toLowerCase() + ' graph with ' + M.y.toLowerCase() + ' on the vertical axis and ' + M.x.toLowerCase() + ' on the horizontal axis">';
     for (var k = 0; k <= 100; k += 25) out += '<line class="grid" x1="' + sx(k) + '" y1="' + Y1 + '" x2="' + sx(k) + '" y2="' + Y0 + '"/>';
     for (var p = 0; p <= 100; p += 25) out += '<line class="grid" x1="' + X0 + '" y1="' + sy(p) + '" x2="' + X1 + '" y2="' + sy(p) + '"/>';
     out += '<line class="axis" x1="' + X0 + '" y1="' + Y1 + '" x2="' + X0 + '" y2="' + Y0 + '"/><line class="axis" x1="' + X0 + '" y1="' + Y0 + '" x2="' + X1 + '" y2="' + Y0 + '"/>';
-    out += '<text x="' + ((X0 + X1) / 2) + '" y="322" text-anchor="middle">Quantity</text><text x="14" y="' + ((Y0 + Y1) / 2) + '" text-anchor="middle" transform="rotate(-90 14 ' + ((Y0 + Y1) / 2) + ')">Price</text>';
-    out += line(90, -B, changed ? 'd old' : 'd', 'D', 'dl') + line(10, B, changed ? 's old' : 's', 'S', 'sl');
+    if (M.key) out += '<text x="' + (X0 + 8) + '" y="' + (Y1 + 12) + '">' + M.key + '</text>';
+    out += '<text x="' + ((X0 + X1) / 2) + '" y="322" text-anchor="middle">' + M.x + '</text><text x="14" y="' + ((Y0 + Y1) / 2) + '" text-anchor="middle" transform="rotate(-90 14 ' + ((Y0 + Y1) / 2) + ')">' + M.y + '</text>';
+    // Only the curve that actually shifted is drawn faded; the other stays solid.
+    // When a curve shifts, the upper of the old/new pair is labeled above its end and the lower one below.
+    var dShift = changed && d !== 0, sShift = changed && s !== 0;
+    out += line(90, -B, dShift ? 'd old' : 'd', M.D, 'dl', dShift ? d < 0 : undefined) + line(10, B, sShift ? 's old' : 's', M.S, 'sl', sShift ? s > 0 : undefined);
+    if (move) {
+      // Two points on one curve and an arrow between them: a movement along the curve, nothing shifts.
+      var a = move.c === 'd' ? 90 : 10, m = move.c === 'd' ? -B : B;
+      var q1 = move.c === 'd' ? (move.dir > 0 ? 62 : 38) : (move.dir > 0 ? 38 : 62), q2 = move.c === 'd' ? (move.dir > 0 ? 38 : 62) : (move.dir > 0 ? 62 : 38);
+      var p1 = a + m * q1, p2 = a + m * q2;
+      out += '<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>';
+      out += '<line style="color:var(--ink);stroke:var(--ink);stroke-width:2" marker-end="url(#arr)" x1="' + sx(q1) + '" y1="' + sy(p1) + '" x2="' + sx(q2 + (q2 > q1 ? -3 : 3)) + '" y2="' + sy(p2 + (m * (q2 > q1 ? -3 : 3))) + '"/>';
+      [[q1, p1, 'A'], [q2, p2, 'B']].forEach(function (z) {
+        out += '<line class="guide" x1="' + X0 + '" y1="' + sy(z[1]) + '" x2="' + sx(z[0]) + '" y2="' + sy(z[1]) + '"/><line class="guide" x1="' + sx(z[0]) + '" y1="' + sy(z[1]) + '" x2="' + sx(z[0]) + '" y2="' + Y0 + '"/>' +
+          '<circle class="pt fill" cx="' + sx(z[0]) + '" cy="' + sy(z[1]) + '" r="5"/><text class="ink" x="' + (sx(z[0]) + 8) + '" y="' + (sy(z[1]) - 8) + '">' + z[2] + '</text>' +
+          '<text x="' + (X0 - 6) + '" y="' + (sy(z[1]) + 4) + '" text-anchor="end">' + M.fp(z[1]) + '</text><text x="' + sx(z[0]) + '" y="' + (Y0 + 14) + '" text-anchor="middle">' + M.fq(z[0]) + '</text>';
+      });
+      return out + '</svg>';
+    }
     if (changed) {
-      if (d !== 0) out += line(e1.ad, -B, 'd', "D'", 'dl');
-      if (s !== 0) out += line(e1.as, B, 's', "S'", 'sl');
+      if (d !== 0) out += line(e1.ad, -B, 'd', "D'", 'dl', d > 0);
+      if (s !== 0) out += line(e1.as, B, 's', "S'", 'sl', s < 0);
     }
     // equilibrium guides
-    function guide(e, fill, lab, offset) {
+    // side: -1 puts this point's labels to its left, 1 to its right, 0 centered (used when two points are close).
+    function guide(e, fill, lab, offset, side) {
+      var tx = side < 0 ? sx(e.q) - 3 : side > 0 ? sx(e.q) + 3 : sx(e.q), ta = side < 0 ? 'end' : side > 0 ? 'start' : 'middle';
       return '<line class="guide" x1="' + X0 + '" y1="' + sy(e.p) + '" x2="' + sx(e.q) + '" y2="' + sy(e.p) + '"/><line class="guide" x1="' + sx(e.q) + '" y1="' + sy(e.p) + '" x2="' + sx(e.q) + '" y2="' + Y0 + '"/>' +
         '<circle class="pt' + (fill ? ' fill' : '') + '" cx="' + sx(e.q) + '" cy="' + sy(e.p) + '" r="5"/>' +
-        '<text class="ink" x="' + (sx(e.q) + 8) + '" y="' + (sy(e.p) + offset) + '">' + lab + '</text>' +
-        '<text x="' + (X0 - 6) + '" y="' + (sy(e.p) + 4) + '" text-anchor="end">' + Math.round(e.p) + '</text>' +
-        '<text x="' + sx(e.q) + '" y="' + (Y0 + 14) + '" text-anchor="middle">' + Math.round(e.q) + '</text>';
+        '<text class="ink" x="' + (side < 0 ? sx(e.q) - 8 : sx(e.q) + 8) + '" y="' + (sy(e.p) + offset) + '"' + (side < 0 ? ' text-anchor="end"' : '') + '>' + lab + '</text>' +
+        '<text x="' + (X0 - 6) + '" y="' + (sy(e.p) + 4) + '" text-anchor="end">' + M.fp(e.p) + '</text>' +
+        '<text x="' + tx + '" y="' + (Y0 + 14) + '" text-anchor="' + ta + '">' + M.fq(e.q) + '</text>';
     }
-    out += guide(e0, !changed, changed ? 'E1' : 'E', -8);
-    if (changed) out += guide(e1, true, 'E2', 16);
+    // When the two points are close, push their labels apart: the left point's to the left, the right one's to the right.
+    var close = changed && Math.abs(sx(e1.q) - sx(e0.q)) < 60, left = e1.q < e0.q;
+    out += guide(e0, !changed, changed ? 'E1' : 'E', -8, close ? (left ? 1 : -1) : 0);
+    if (changed) out += guide(e1, true, 'E2', close ? -8 : 16, close ? (left ? -1 : 1) : 0);
     return out + '</svg>';
   }
   function dirWord(x, what) {
     if (x === 'up') return what + ' <b>rises</b>'; if (x === 'down') return what + ' <b>falls</b>'; if (x === '?') return what + ' is <b>ambiguous</b>'; return what + ' is unchanged';
   }
-  function resultPanel(d, s, dk, sk) {
-    var o = outcome(d, s), e0 = eq(0, 0, 0, 0), e1 = eq(d, s, dk, sk);
-    function box(label, dir, a, b) {
+  function resultPanel(d, s, dk, sk, mk) {
+    var M = MK[mk || 'goods'], o = outcome(d, s), e0 = eq(0, 0, 0, 0), e1 = eq(d, s, dk, sk);
+    function box(label, dir, a, b, f) {
       var sym = { up: '↑ up', down: '↓ down', '?': '? depends', none: 'no change' }[dir];
-      return '<div class="r"><div class="label">' + label + '</div><b>' + sym + '</b><div class="small muted mono">' + Math.round(a) + ' → ' + Math.round(b) + (dir === '?' ? ' (one example)' : '') + '</div></div>';
+      return '<div class="r"><div class="label">' + label + '</div><b>' + sym + '</b><div class="small muted mono">' + f(a) + ' → ' + f(b) + (dir === '?' ? ' (one example)' : '') + '</div></div>';
     }
     var note = (o[0] === '?' || o[1] === '?') ? '<p class="small muted">When both curves shift, one result is certain and the other depends on which shift is bigger. The graph uses one example size.</p>' : '';
-    return '<div class="res">' + box('Price', o[0], e0.p, e1.p) + box('Quantity', o[1], e0.q, e1.q) + '</div>' + note;
+    return '<div class="res">' + box(M.p, o[0], e0.p, e1.p, M.fp) + box(M.q, o[1], e0.q, e1.q, M.fq) + '</div>' + note;
   }
   function seg3(k, val, labels, cls) {
     return '<div class="seg ' + cls + '" role="group">' + [-1, 0, 1].map(function (v, i) {
       return '<button data-a="seg" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + (val === v) + '">' + labels[i] + '</button>';
     }).join('') + '</div>';
   }
-  function labOrder() { if (!S.lab.order) S.lab.order = shuffle(SCENARIOS.map(function (_, i) { return i; })); return S.lab.order; }
+  function pool() { return S.lab.mk === 'lf' ? LF : SCENARIOS; }
+  function labOrder() { if (!S.lab.order) S.lab.order = shuffle(pool().map(function (_, i) { return i; })); return S.lab.order; }
+
+  /* Move or shift? One rule for every graph in the course. */
+  var MOVE_OPTS = {
+    goods: [['sd', 'The demand curve shifts'], ['ss', 'The supply curve shifts'], ['md', 'Movement along the demand curve'], ['ms', 'Movement along the supply curve']],
+    lf: [['sd', 'Demand (borrowers) shifts'], ['ss', 'Supply (savers) shifts'], ['md', 'Movement along demand (borrowers)'], ['ms', 'Movement along supply (savers)']],
+    ismp: [['sis', 'The IS curve shifts'], ['smp', 'The MP curve shifts'], ['mis', 'Movement along the IS curve']],
+    pc: [['spc', 'The Phillips curve shifts'], ['mpc', 'Movement along the Phillips curve']]
+  };
+  var GRAPH_NAME = { goods: 'Supply and demand (goods market)', lf: 'Loanable funds market', ismp: 'IS-MP model', pc: 'Phillips curve' };
+  var AXES = { goods: 'Price and quantity', lf: 'The real interest rate and the quantity of loans', ismp: 'The real interest rate and the output gap', pc: 'Unexpected inflation and the output gap' };
+  function mvOrder() { var v = S.lab.mv; if (!v.order) v.order = shuffle(MOVES.map(function (_, i) { return i; })); return v.order; }
+  function vMove(head) {
+    var v = S.lab.mv, order = mvOrder(), it = MOVES[order[v.i % order.length]], opts = MOVE_OPTS[it.g], done = v.pick !== null;
+    var buttons = opts.map(function (o, n) {
+      var cls = 'opt'; if (done) { if (o[0] === it.a) cls += ' right'; else if (v.pick === o[0]) cls += ' wrong'; }
+      return '<button class="' + cls + '" data-a="mvpick" data-v="' + o[0] + '"' + (done ? ' disabled' : '') + '><span class="k">' + (n + 1) + '</span><span>' + o[1] + '</span></button>';
+    }).join('');
+    var fb = '', pic = '';
+    if (done) {
+      var ok = v.pick === it.a;
+      fb = '<div class="fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? 'Correct.' : 'Not quite.') + '</b> ' + it.w + '</div><div class="row"><button class="btn" data-a="mvnext">Next</button></div>';
+      if (it.g === 'goods' || it.g === 'lf') {
+        var sh = it.show || {};
+        if (sh.move) pic = graph(0, 0, 15, 15, false, it.g, sh.move);
+        else pic = graph(sh.d || 0, sh.s || 0, 15, 15, true, it.g);
+        pic = '<div class="panel">' + pic + (sh.cap ? '<p class="small muted" style="margin-top:8px">' + sh.cap + '</p>' : '') + '</div>';
+      }
+    }
+    return head + '<div class="row small muted"><span class="mono">score ' + v.score + ' / ' + v.tried + '</span><span>Same rule for every graph in the course.</span></div>' +
+      '<div class="box"><span class="label">The rule</span>Find the two things on this graph\'s axes. If one of <b>those</b> changes first, you <b>move along</b> a curve. If <b>anything else</b> changes, a curve <b>shifts</b>.</div>' +
+      '<div class="grid2"><div class="panel stack"><span class="label">' + GRAPH_NAME[it.g] + ' · axes: ' + AXES[it.g].toLowerCase() + '</span><h3 style="font-size:1.15rem;line-height:1.45">' + it.t + '</h3>' + buttons + fb + '</div>' + pic + '</div>';
+  }
+
   function vLab() {
-    var L = S.lab;
-    var head = '<div class="stack"><h2>Shock Lab</h2><div class="row"><button class="chip" data-a="labmode" data-v="drill" aria-pressed="' + (L.mode === 'drill') + '">Drill</button><button class="chip" data-a="labmode" data-v="sandbox" aria-pressed="' + (L.mode === 'sandbox') + '">Sandbox</button></div></div>';
+    var L = S.lab, M = MK[L.mk];
+    var head = '<div class="stack"><h2>Shock Lab</h2><div class="row"><button class="chip" data-a="labmode" data-v="drill" aria-pressed="' + (L.mode === 'drill') + '">Drill</button><button class="chip" data-a="labmode" data-v="sandbox" aria-pressed="' + (L.mode === 'sandbox') + '">Sandbox</button><button class="chip" data-a="labmode" data-v="move" aria-pressed="' + (L.mode === 'move') + '">Move or shift?</button></div>' +
+      (L.mode === 'move' ? '' : '<div class="row"><span class="label">Market</span><button class="chip" data-a="labmk" data-v="goods" aria-pressed="' + (L.mk === 'goods') + '">Goods (price)</button><button class="chip" data-a="labmk" data-v="lf" aria-pressed="' + (L.mk === 'lf') + '">Loanable funds (interest rate)</button></div>') + '</div>';
+    if (L.mode === 'move') return vMove(head);
     var dl = ['Decrease ←', 'No change', 'Increase →'];
     if (L.mode === 'sandbox') {
       var b = L.sb;
       return head + '<div class="grid2"><div class="panel stack"><p class="muted">Pick a shock for each curve and drag the sizes. Try a double shift and change the sizes to see the ambiguous result flip.</p>' +
-        '<div class="ctrl"><span class="label" style="color:var(--demand)">Demand</span>' + seg3('sbd', b.d, dl, 'd') + '</div>' +
+        '<div class="ctrl"><span class="label" style="color:var(--demand)">' + M.dn + '</span>' + seg3('sbd', b.d, dl, 'd') + '</div>' +
         '<div class="ctrl"><span class="label">Size</span><input type="range" id="sb-dk" min="5" max="25" value="' + b.dk + '" data-i="sbdk" aria-label="Demand shift size"></div>' +
-        '<div class="ctrl"><span class="label" style="color:var(--supply)">Supply</span>' + seg3('sbs', b.s, dl, 's') + '</div>' +
+        '<div class="ctrl"><span class="label" style="color:var(--supply)">' + M.sn + '</span>' + seg3('sbs', b.s, dl, 's') + '</div>' +
         '<div class="ctrl"><span class="label">Size</span><input type="range" id="sb-sk" min="5" max="25" value="' + b.sk + '" data-i="sbsk" aria-label="Supply shift size"></div>' +
-        '<div id="sb-res">' + resultPanel(b.d, b.s, b.dk, b.sk) + '</div></div><div class="panel" id="sb-g">' + graph(b.d, b.s, b.dk, b.sk, true) + '</div></div>';
+        '<div id="sb-res">' + resultPanel(b.d, b.s, b.dk, b.sk, L.mk) + '</div></div><div class="panel" id="sb-g">' + graph(b.d, b.s, b.dk, b.sk, true, L.mk) + '</div></div>';
     }
-    var order = labOrder(), sc = SCENARIOS[order[L.i % order.length]];
+    var order = labOrder(), sc = pool()[order[L.i % order.length]];
     var sk = sc.ss || (sc.d && sc.s ? 10 : 15), dk = sc.ds || (sc.d && sc.s ? 18 : 15);
     var shown = L.checked;
     var fb = '';
     if (shown) {
       var ok = L.sel.d === sc.d && L.sel.s === sc.s;
-      fb = '<div class="fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? 'Correct.' : 'Not quite.') + '</b> ' + sc.w + '</div>' + resultPanel(sc.d, sc.s, dk, sk) + '<div class="row"><button class="btn" data-a="labnext">Next scenario</button></div>';
+      fb = '<div class="fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? 'Correct.' : 'Not quite.') + '</b> ' + sc.w + '</div>' + resultPanel(sc.d, sc.s, dk, sk, L.mk) + '<div class="row"><button class="btn" data-a="labnext">Next scenario</button></div>';
     } else {
       fb = '<div class="row"><button class="btn" data-a="labcheck">Check my answer</button></div>';
     }
     return head + '<div class="row small muted"><span class="mono">score ' + L.score + ' / ' + L.tried + '</span><span>Decide which curve moves and which way. Right means increase, left means decrease.</span></div>' +
       '<div class="grid2"><div class="panel stack"><span class="label">Scenario</span><h3 style="font-size:1.2rem">' + sc.t + '</h3>' +
-      '<div class="ctrl"><span class="label" style="color:var(--demand)">Demand</span>' + seg3('d', L.sel.d, dl, 'd') + '</div>' +
-      '<div class="ctrl"><span class="label" style="color:var(--supply)">Supply</span>' + seg3('s', L.sel.s, dl, 's') + '</div>' + fb + '</div>' +
-      '<div class="panel">' + graph(shown ? sc.d : 0, shown ? sc.s : 0, dk, sk, shown) + '</div></div>';
+      '<div class="ctrl"><span class="label" style="color:var(--demand)">' + M.dn + '</span>' + seg3('d', L.sel.d, dl, 'd') + '</div>' +
+      '<div class="ctrl"><span class="label" style="color:var(--supply)">' + M.sn + '</span>' + seg3('s', L.sel.s, dl, 's') + '</div>' + fb + '</div>' +
+      '<div class="panel">' + graph(shown ? sc.d : 0, shown ? sc.s : 0, dk, sk, shown, L.mk) + '</div></div>';
   }
 
   /* ---------- TOOLS ---------- */
@@ -189,6 +264,12 @@
   /* ---------- events ---------- */
   function click(a, v, t) {
     if (a === 'labmode') { S.lab.mode = v; render(); }
+    else if (a === 'labmk') { S.lab.mk = v; S.lab.order = null; S.lab.i = 0; S.lab.sel = { d: 0, s: 0 }; S.lab.checked = false; render(); }
+    else if (a === 'mvpick') {
+      var mv = S.lab.mv; if (mv.pick !== null) return true;
+      var it = MOVES[mvOrder()[mv.i % MOVES.length]]; mv.pick = v; mv.tried++; if (v === it.a) mv.score++; render();
+    }
+    else if (a === 'mvnext') { S.lab.mv.i++; S.lab.mv.pick = null; render(); window.scrollTo(0, 0); }
     else if (a === 'seg') {
       var k = t.dataset.k, val = +t.dataset.v;
       if (k === 'sbd') S.lab.sb.d = val; else if (k === 'sbs') S.lab.sb.s = val;
@@ -196,7 +277,7 @@
       render();
     }
     else if (a === 'labcheck') {
-      var L = S.lab, sc = SCENARIOS[labOrder()[L.i % SCENARIOS.length]];
+      var L = S.lab, sc = pool()[labOrder()[L.i % pool().length]];
       L.checked = true; L.tried++; if (L.sel.d === sc.d && L.sel.s === sc.s) L.score++;
       render();
     }
@@ -212,8 +293,8 @@
       $('#tx-out').innerHTML = taxOut(S.tools.gross, S.tools.ded);
     } else if (i === 'sbdk' || i === 'sbsk') {
       var b = S.lab.sb; if (i === 'sbdk') b.dk = +t.value; else b.sk = +t.value;
-      $('#sb-g').innerHTML = graph(b.d, b.s, b.dk, b.sk, true);
-      $('#sb-res').innerHTML = resultPanel(b.d, b.s, b.dk, b.sk);
+      $('#sb-g').innerHTML = graph(b.d, b.s, b.dk, b.sk, true, S.lab.mk);
+      $('#sb-res').innerHTML = resultPanel(b.d, b.s, b.dk, b.sk, S.lab.mk);
     } else return false;
     return true;
   }

@@ -527,6 +527,51 @@ const SCENARIOS = [
 ];
 
 
+// Shock Lab, loanable funds market. d / s: -1 left, 0 none, 1 right.
+const LF_SCENARIOS = [
+  { t: 'Baby boomers retire and start drawing down their savings.', d: 0, s: -1, w: 'Savers are the SUPPLY side. Less saving at every interest rate shifts supply left: the interest rate rises and fewer loans are made (deck example).' },
+  { t: 'Households decide to save a bigger share of every paycheck.', d: 0, s: 1, w: 'More saving at every interest rate shifts supply right: the interest rate falls and more loans are made.' },
+  { t: 'The government runs a bigger budget deficit, so national saving falls.', d: 0, s: -1, w: 'The deck lists the government budget as a SUPPLY shifter. A bigger deficit means less saving: supply shifts left, the rate rises, and private investment is crowded out.' },
+  { t: 'The government moves from a deficit to a budget surplus.', d: 0, s: 1, w: 'A surplus adds to national saving: supply shifts right and the interest rate falls.' },
+  { t: 'China\'s economy slows, and Chinese savers send more money to the U.S.', d: 0, s: 1, w: 'Global shocks are a SUPPLY shifter. More foreign saving flowing in shifts U.S. supply right: the rate falls (my reading of the deck\'s picture slide).' },
+  { t: 'College tuition jumps, so families save less.', d: 0, s: -1, w: 'Less saving shifts supply left: the interest rate rises (Practice Exam 2, Q92).' },
+  { t: 'After a financial crisis, banks raise their lending standards.', d: -1, s: 0, w: 'Your deck lists lending standards as a DEMAND shifter: fewer borrowers qualify, so demand shifts left. The rate and the quantity of loans fall (2008 example).' },
+  { t: 'The government passes a green energy subsidy.', d: 1, s: 0, w: 'Green projects become more profitable, so firms want to borrow more: demand shifts right and the rate rises (deck example).' },
+  { t: 'Demand for A.I. data centers explodes.', d: 1, s: 0, w: 'New opportunities raise borrowing at every rate: demand shifts right, the rate rises (deck example).' },
+  { t: 'The government offers a tax credit on funds invested.', d: 1, s: 0, w: 'Investing pays more, so demand for loans shifts right (Practice Exam 2, Q65).' },
+  { t: 'Corporate taxes rise.', d: -1, s: 0, w: 'Projects are less profitable after tax: demand shifts left, the rate falls.' },
+  { t: 'Managers become pessimistic about the economy.', d: -1, s: 0, w: 'Expectations are a DEMAND shifter. Fewer projects look worth doing: demand shifts left.' },
+  { t: 'Boomers draw down savings AND an A.I. boom raises borrowing.', d: 1, s: -1, ds: 15, ss: 12, w: 'Supply left and demand right both push the interest rate UP. The quantity of loans could go either way, depending on which shift is bigger.' }
+];
+
+// Move or shift? g: goods | lf | ismp | pc. a: sd/ss/md/ms (goods, lf), sis/smp/mis (ismp), spc/mpc (pc).
+// show: what the answer graph draws (goods, lf): { d, s } for shifts, { move: { c, dir } } for movements (dir = price direction).
+const MOVE_DRILL = [
+  { g: 'goods', t: 'The price of pizza falls, so people buy more pizza.', a: 'md', show: { move: { c: 'd', dir: -1 } }, w: 'Price is on the axis. Pizza\'s OWN price changed, so buyers slide along the same demand curve to a bigger quantity demanded.' },
+  { g: 'goods', t: 'The price of pizza rises, so pizzerias make more pizza.', a: 'ms', show: { move: { c: 's', dir: 1 } }, w: 'Its own price changed, so sellers slide up along the supply curve. Nothing shifts.' },
+  { g: 'goods', t: 'People\'s incomes rise, and they buy more pizza at every price.', a: 'sd', show: { d: 1 }, w: 'Income is not on the axes, so the whole demand curve shifts right.' },
+  { g: 'goods', t: 'Cheese, an input for pizza, gets cheaper.', a: 'ss', show: { s: 1 }, w: 'Input prices are not on the axes: supply shifts right.' },
+  { g: 'goods', t: 'A new study says pizza is healthy.', a: 'sd', show: { d: 1 }, w: 'Preferences are not on the axes: demand shifts right.' },
+  { g: 'goods', t: 'Cheese gets expensive, so pizza prices rise. What happens to the quantity of pizza DEMANDED?', a: 'md', show: { s: -1, cap: 'Supply shifts left. Buyers respond to the higher price by sliding up along the SAME demand curve from E1 to E2.' }, w: 'Tricky one: SUPPLY shifts (cheese is an input), which raises the price. Buyers react to that price by moving ALONG demand. When one curve shifts, you move along the other.' },
+  { g: 'goods', t: 'More people want pizza (demand rises). What happens to the quantity SUPPLIED?', a: 'ms', show: { d: 1, cap: 'Demand shifts right. Sellers respond to the higher price by sliding up along the SAME supply curve from E1 to E2.' }, w: 'Demand shifted, the price rose, and sellers move ALONG supply to a bigger quantity supplied. Supply itself did not shift.' },
+  { g: 'lf', t: 'The interest rate rises, so households put more money into savings.', a: 'ms', show: { move: { c: 's', dir: 1 } }, w: 'The interest rate is on the axis of this graph. Savers respond to it by sliding along the supply curve.' },
+  { g: 'lf', t: 'The interest rate falls, so firms borrow for more projects.', a: 'md', show: { move: { c: 'd', dir: -1 } }, w: 'The rate is on the axis: borrowers slide along the demand curve.' },
+  { g: 'lf', t: 'Baby boomers retire and draw down their savings.', a: 'ss', show: { s: -1 }, w: 'Retirement is not on the axes. Less saving at every rate: supply shifts left.' },
+  { g: 'lf', t: 'A wave of A.I. projects makes borrowing worthwhile at every interest rate.', a: 'sd', show: { d: 1 }, w: 'New opportunities are not on the axes: demand shifts right.' },
+  { g: 'lf', t: 'An A.I. boom pushes interest rates up, and households respond by saving more. What is the extra saving?', a: 'ms', show: { d: 1, cap: 'Demand shifts right. Savers react to the higher rate by sliding up along the SAME supply curve from E1 to E2.' }, w: 'Tricky one: the A.I. boom shifts DEMAND. The extra saving is savers reacting to the higher rate, which is a movement ALONG supply.' },
+  { g: 'lf', t: 'Banks tighten lending standards after a crisis.', a: 'sd', show: { d: -1 }, w: 'Your deck lists lending standards as a demand shifter: demand shifts left.' },
+  { g: 'lf', t: 'The government runs a bigger deficit.', a: 'ss', show: { s: -1 }, w: 'The budget is a supply shifter in your deck: supply shifts left, the rate rises.' },
+  { g: 'ismp', t: 'The Fed lowers the federal funds rate, and consumers buy more cars.', a: 'smp', w: 'The Fed moves the MP curve down. The extra car buying is the economy moving ALONG IS to a bigger output gap. The cause, and the curve that shifts, is MP.' },
+  { g: 'ismp', t: 'Consumer confidence collapses, and spending falls at every interest rate.', a: 'sis', w: 'A spending shock that is not caused by the interest rate: IS shifts left.' },
+  { g: 'ismp', t: 'Lenders get spooked, and the risk premium rises.', a: 'smp', w: 'The real interest rate is on the axis, and the risk premium is part of it: MP shifts up.' },
+  { g: 'ismp', t: 'Interest rates fall, and firms invest more. Which describes the extra investment?', a: 'mis', w: 'The interest rate is on the axis: lower rates raise spending, a movement ALONG the IS curve.' },
+  { g: 'ismp', t: 'Congress passes a big stimulus bill.', a: 'sis', w: 'More government spending at every rate: IS shifts right.' },
+  { g: 'pc', t: 'A spending boom pushes the economy above potential, and inflation comes in above expected.', a: 'mpc', w: 'Output gap and unexpected inflation are the axes. Excess demand moves you up ALONG the Phillips curve (demand-pull).' },
+  { g: 'pc', t: 'Oil prices spike.', a: 'spc', w: 'Input prices are not on the axes: a negative supply shock shifts the Phillips curve up (cost-push).' },
+  { g: 'pc', t: 'A recession opens a negative output gap, and businesses soften prices.', a: 'mpc', w: 'A demand-driven recession moves you DOWN along the curve.' },
+  { g: 'pc', t: 'A productivity boom, like the late 1990s internet boom.', a: 'spc', w: 'Productivity is not on the axes: positive supply shock, the curve shifts down.' }
+];
+
 // Full lessons. Fields: h (title), t (paragraphs; "- " prefix makes a bullet), tbl {head, rows}, viz, ex, exam, chk [question, answer].
 const LESSONS = {
 1: { intro: 'The big idea of the course: you cannot have everything, so every choice costs you something. Then you meet your first model, the PPF.', items: [
@@ -1350,6 +1395,42 @@ const LESSONS = {
     exam: 'First ask: is this about savers or borrowers? Then: more or less? Supply right lowers the rate; demand right raises it. Your deck puts **lending standards on the demand side**.',
     chk: ['College tuition rises a lot, so households save less. What happens?', 'Supply shifts left: the interest rate rises and the quantity of loans falls.'] },
 
+  { h: 'Movement vs shift: the one rule for every graph', t: [
+    'This idea trips up almost everyone, and it is the same on every graph in this course. **Step 1: read the two axes.** **Step 2: ask what changed first.**',
+    '- If the thing that changed is **on one of the axes**, you **move along** a curve. The curve already tells you how people react to that variable, so nothing needs to move.',
+    '- If **anything else** changed, a **curve shifts**. The curve was drawn holding everything else constant, so when something else changes, you need a new curve.',
+    '**Why "along"?** A curve is a list of answers to one question. The demand curve for pizza answers: "At each price, how much pizza do people want?" If the price changes, you just read a different answer off the same list. If people\'s **income** changes, every answer on the list changes, so you need a new list: a new curve.',
+    '**The trap: when one curve shifts, you move along the other one.** If cheese gets expensive, SUPPLY shifts left and the price rises. Buyers react to that higher price by buying less, which is a movement ALONG demand. Demand itself did not shift. Exams love asking "what happened to quantity DEMANDED" after a supply shift. The answer is a movement along demand.'],
+    tbl: { head: ['Graph', 'Axes (changes here = move along)', 'Everything else shifts a curve'], rows: [['Demand and supply', 'Price, quantity', 'Income, preferences, input prices, technology, number of buyers or sellers...'], ['Loanable funds', 'Real interest rate, quantity of loans', 'Saving habits, government budget, foreign saving, new opportunities, taxes, lending standards...'], ['IS-MP (Unit 11)', 'Real interest rate, output gap', 'Spending shocks shift IS; the Fed and the risk premium shift MP'], ['Phillips curve (Unit 12)', 'Unexpected inflation, output gap', 'Supply shocks (input prices, productivity)']] },
+    exam: 'Words to watch: "quantity demanded" or "quantity supplied" means a movement ALONG. "Demand" or "supply" by itself (demand rises, supply falls) means a SHIFT.',
+    chk: ['The interest rate rises, so households save more. Shift or movement?', 'Movement along the supply curve. The interest rate is on the axis.'] },
+  { h: 'Loanable funds, step by step', t: [
+    'Picture the graph: **real interest rate up the side**, **quantity of loans along the bottom**.',
+    '- **Supply = savers** (households, the government when it runs a surplus, foreign savers). It slopes **up**: a higher interest rate rewards saving.',
+    '- **Demand = borrowers** (firms with projects, home buyers). It slopes **down**: a lower rate makes more projects worth doing.',
+    'For every scenario, ask three questions in order:',
+    '- **1. Is this about savers or borrowers?** Savers → supply. Borrowers → demand.',
+    '- **2. Is it the interest rate itself, or something else?** The interest rate itself → movement along. Something else → shift.',
+    '- **3. More or less at every interest rate?** More → shift right. Less → shift left.',
+    'Then read the result: **supply right → rate falls, loans rise. Supply left → rate rises, loans fall. Demand right → rate rises, loans rise. Demand left → rate falls, loans fall.**'],
+    viz: 'lfbase',
+    exam: 'Memory trick: when DEMAND shifts, the rate and the quantity move the SAME way. When SUPPLY shifts, they move OPPOSITE ways. Same as the pizza market.',
+    chk: ['Baby boomers retire and spend their savings. Run the three questions.', '1. Savers, so supply. 2. Not the rate, so a shift. 3. Less saving, so left. Result: the interest rate rises and loans fall.'] },
+  { h: 'Example 1: a movement along', t: [
+    '**The interest rate rises, and people save more.** Savers? Yes. The rate itself? Yes. So this is a **movement along supply** (A to B in the graph). Nothing shifts.'],
+    viz: 'lfmove',
+    chk: ['The interest rate falls and firms borrow more. Which curve, shift or movement?', 'Movement along demand (borrowers).'] },
+  { h: 'Example 2: a supply shift', t: [
+    '**Baby boomers draw down their savings.** Savers? Yes. The rate itself? No, retirement is not on the axes. Less saving at every rate? Yes. So **supply shifts left**.',
+    'The new crossing point E2 has a **higher interest rate** and **fewer loans**. Notice that borrowers react to the higher rate by borrowing less, which is a movement ALONG demand from E1 to E2.'],
+    viz: 'lfsupleft',
+    chk: ['The government runs a bigger deficit. What happens?', 'Less national saving: supply shifts left, the rate rises, and private investment is crowded out.'] },
+  { h: 'Example 3: a demand shift', t: [
+    '**An A.I. boom creates profitable projects.** Borrowers? Yes. The rate itself? No. More borrowing at every rate? Yes. So **demand shifts right**.',
+    'The new crossing point E2 has a **higher interest rate** and **more loans**. Savers react to the higher rate by saving more, which is a movement ALONG supply.',
+    '**Practice this**: the Shock Lab tab now has a **Loanable funds** market (pick the shift yourself and see the graph move) and a **Move or shift?** drill covering every graph in the course.'],
+    viz: 'lfdemright',
+    chk: ['Banks tighten lending standards (your deck calls this a demand shifter). What happens?', 'Demand shifts left: the interest rate falls and fewer loans are made.'] },
   { h: 'Shift examples from the deck', t: [
     '- **Baby boomers begin retiring**: they draw down savings. **Supply shifts left**, the interest rate **rises**.',
     '- **China\'s economy slows**: Chinese savers look for safe places abroad, adding to the U.S. supply of funds. **Supply shifts right**, the rate **falls**. (My reading of the image-only slide.)',
@@ -2188,6 +2269,8 @@ window.COURSE = {
   lists: RAW_LISTS,
   hooks: HOOKS,
   scenarios: SCENARIOS,
+  lfScenarios: LF_SCENARIOS,
+  moveDrill: MOVE_DRILL,
 
   // Countdown in the header. weekday: 0 = Sunday ... 5 = Friday. Or use date: '2026-10-16'.
   countdown: { date: '2026-11-06', label: 'Exam 2' },
