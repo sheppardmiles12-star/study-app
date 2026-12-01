@@ -1,5 +1,6 @@
 // Study Gym version. Every update adds one entry to the TOP of this list; the version number is its length.
 window.GYM_CHANGES = [
+  ['2026-12-01', 'Macro: every quiz explanation rewritten in detail (why the answer is right, step-by-step math, and the common wrong answers)'],
   ['2026-12-01', 'Macro: movement vs shift explained step by step with graphs; Shock Lab adds a loanable funds market and a Move or shift? drill'],
   ['2026-11-30', 'Macro: Units 11 (IS-MP), 12 (Phillips Curve), 13 (Trade & Financial Flows); tractor example finished with the class spreadsheet'],
   ['2026-11-24', 'Install the app button (Mac: Safari File → Add to Dock, or Chrome); updates now show up right away'],

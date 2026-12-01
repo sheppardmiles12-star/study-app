@@ -25,7 +25,9 @@
   function money(n) { return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 
   var CARDS = RAW_CARDS.map(function (c) { return { id: hash(c[1]), u: c[0], f: c[1], b: c[2] }; });
-  var QS = RAW_QS.map(function (q) { return { id: hash(q[1]), u: q[0], q: q[1], o: q[2], e: q[3] }; });
+  // Explanations may use **bold** and line breaks (\n) for step-by-step work.
+  function rich(t) { return md(t || '').replace(/\n/g, '<br>'); }
+  var QS = RAW_QS.map(function (q) { return { id: hash(q[1]), u: q[0], q: q[1], o: q[2], e: rich(q[3]) }; });
   var MASTERED = 2;
 
   var S = {
@@ -482,7 +484,7 @@
 
   /* ---------- PRACTICE EXAM ---------- */
   // Optional EXAM.sets: [{ id, label, intro }]. A question's 6th field names its set; untagged questions are in set 'main'.
-  var EXQ = EXAM.questions.map(function (r) { return { n: r[0], q: r[1], o: r[2], a: r[3], e: r[4], set: r[5] || 'main' }; });
+  var EXQ = EXAM.questions.map(function (r) { return { n: r[0], q: r[1], o: r[2], a: r[3], e: rich(r[4]), set: r[5] || 'main' }; });
   var SETS = EXAM.sets || [];
   S.ex = { phase: 'setup', n: 25, exam: true, set: SETS.length ? SETS[0].id : null, wrong: store.get('exwrong', []) };
   function exPool() { var z = S.ex; return EXQ.filter(function (q) { return !z.set || q.set === z.set; }); }
