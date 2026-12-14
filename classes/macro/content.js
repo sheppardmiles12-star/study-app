@@ -2448,7 +2448,8 @@ window.COURSE = {
 
   // "What to do today" on Home. day uses the same 0-6 weekday numbers.
   plan: [
-    [1, 'Monday: FINAL DAY (1:30–3:30 PM)', 'Morning: write your 3x5 notecard from the Final Exam formula list (Practice Exam tab, bottom). Then Units 11–16: read each lesson\'s "On the exam" boxes and do Quiz with "New since Exam 2" in Learn mode. Then Practice Exam 2 "Redo my missed". Last hour: Flashcards only, no new material. Bring a calculator (not your phone), pencil, scratch paper, and your notecard.']
+    [0, 'Sunday night (final is tomorrow, 1:30 PM)', 'Tonight: (1) write your 3x5 notecard from the FINAL formula list at the bottom of the Practice Exam tab. (2) Learn Units 14–16, reading the "On the exam" boxes. (3) Quiz with "New since Exam 2" (Units 11–16) in Learn mode; read every explanation you miss. (4) Shock Lab → Move or shift?. Stop by a reasonable hour and sleep: sleep locks in what you studied.'],
+    [1, 'Monday: FINAL DAY (1:30–3:30 PM)', 'Morning: Quiz "Drill my weak spots" from Home, then Practice Exam 2 "Redo my missed". Late morning: a mixed Quiz with "Final · all Units 1–16" in Exam mode, 20 questions. Last hour: Flashcards and your notecard only, no new material. Eat. Bring a calculator (not your phone), pencil, scratch paper, and your notecard.']
   ],
 
   // Study tips shown under the Hooks tab.

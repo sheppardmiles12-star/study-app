@@ -1,5 +1,6 @@
 // Study Gym version. Every update adds one entry to the TOP of this list; the version number is its length.
 window.GYM_CHANGES = [
+  ['2026-12-13', 'Macro: study plan for the night before the final'],
   ['2026-12-14', 'Macro: final exam day. Countdown, today\'s plan, a Final (Units 1–16) quick-pick, and a full notecard formula list'],
   ['2026-12-14', 'Macro: Units 14 (The Macro Model), 15 (Monetary Policy), 16 (Fiscal Policy), with detailed quiz explanations and a shock-type drill'],
   ['2026-12-01', 'Macro: every quiz explanation rewritten in detail (why the answer is right, step-by-step math, and the common wrong answers)'],
