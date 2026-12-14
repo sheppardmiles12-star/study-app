@@ -151,10 +151,11 @@
     goods: [['sd', 'The demand curve shifts'], ['ss', 'The supply curve shifts'], ['md', 'Movement along the demand curve'], ['ms', 'Movement along the supply curve']],
     lf: [['sd', 'Demand (borrowers) shifts'], ['ss', 'Supply (savers) shifts'], ['md', 'Movement along demand (borrowers)'], ['ms', 'Movement along supply (savers)']],
     ismp: [['sis', 'The IS curve shifts'], ['smp', 'The MP curve shifts'], ['mis', 'Movement along the IS curve']],
-    pc: [['spc', 'The Phillips curve shifts'], ['mpc', 'Movement along the Phillips curve']]
+    pc: [['spc', 'The Phillips curve shifts'], ['mpc', 'Movement along the Phillips curve']],
+    model: [['fin', 'Financial shock: MP shifts'], ['spend', 'Spending shock: IS shifts'], ['sup', 'Supply shock: the Phillips curve shifts']]
   };
-  var GRAPH_NAME = { goods: 'Supply and demand (goods market)', lf: 'Loanable funds market', ismp: 'IS-MP model', pc: 'Phillips curve' };
-  var AXES = { goods: 'Price and quantity', lf: 'The real interest rate and the quantity of loans', ismp: 'The real interest rate and the output gap', pc: 'Unexpected inflation and the output gap' };
+  var GRAPH_NAME = { goods: 'Supply and demand (goods market)', lf: 'Loanable funds market', ismp: 'IS-MP model', pc: 'Phillips curve', model: 'IS-MP-PC model: which kind of shock?' };
+  var AXES = { goods: 'Price and quantity', lf: 'The real interest rate and the quantity of loans', ismp: 'The real interest rate and the output gap', pc: 'Unexpected inflation and the output gap', model: 'Interest rate, output gap, and unexpected inflation' };
   function mvOrder() { var v = S.lab.mv; if (!v.order) v.order = shuffle(MOVES.map(function (_, i) { return i; })); return v.order; }
   function vMove(head) {
     var v = S.lab.mv, order = mvOrder(), it = MOVES[order[v.i % order.length]], opts = MOVE_OPTS[it.g], done = v.pick !== null;
