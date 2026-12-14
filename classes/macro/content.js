@@ -2350,6 +2350,23 @@ const RAW_EXAM = [
 ];
 
 const GAPS = [
+  { h: 'FINAL: formulas from Units 1–16 (front of your notecard)', t: [
+    '**Opportunity cost (PPF)** = amount of the OTHER good given up ÷ amount gained.',
+    '**GDP: Y = C + I + G + NX.** **Nominal growth ≈ real growth + inflation.** **Value added** = sale price − cost of inputs bought.',
+    '**Output gap** = (actual GDP − potential GDP) ÷ potential GDP x 100.',
+    '**Unexpected inflation** = actual inflation − expected inflation.',
+    '**Multiplier** = 1 ÷ (1 − MPC). MPC 0.8 → 5.',
+    '**Taylor rule**: FFR − inflation = neutral real rate + ½(inflation − 2%) + ½(output gap). Nominal FFR = that + inflation.',
+    '**MP rate** = risk-free rate (Fed) + risk premium (markets).',
+    '**Payroll tax**: 12.4% + 2.9% = 15.3%, you pay 7.65%. **Average tax rate** = total tax ÷ income. **Marginal** = rate on your last dollar.',
+    '**Income tax**: fill brackets in order; each rate applies only to the slice inside its bracket.',
+    '**Current account deficit = financial account surplus.**'] },
+  { h: 'FINAL: the three-question shift method and the shock table (back of your notecard)', t: [
+    '**Any graph**: 1. Did something ON the axes change? → move along. Otherwise shift. 2. Buyers/borrowers/spending → demand/IS; sellers/savers → supply. 3. More at the same price/rate → right; less → left.',
+    '**Demand shifts**: price and quantity move the SAME way. **Supply shifts**: OPPOSITE ways.',
+    '**Financial shock → MP. Spending shock → IS. Supply (cost) shock → Phillips curve** (output gap unchanged).',
+    '**Fed tools**: interest on reserves and overnight repo = FLOOR; discount window = CEILING; QE at the zero bound; forward guidance.',
+    '**Loanable funds (deck)**: supply shifters = savings rate, government budget, global shocks. Demand shifters = technology/opportunities, expectations, corporate taxes, lending standards.'] },
   { h: 'Exam 2: formulas for your 3x5 notecard', t: [
     '**Unemployment rate** = unemployed ÷ labor force x 100. **Labor force** = employed + unemployed (searching). Discouraged and marginally attached workers, retirees, and students are NOT in it.',
     '**Labor force participation rate** = labor force ÷ working-age population (16+, not military or institutionalized) x 100.',
@@ -2419,10 +2436,11 @@ window.COURSE = {
   moveDrill: MOVE_DRILL,
 
   // Countdown in the header. weekday: 0 = Sunday ... 5 = Friday. Or use date: '2026-10-16'.
-  countdown: { date: '2026-11-06', label: 'Exam 2' },
+  countdown: { date: '2026-12-14', label: 'Final exam (1:30–3:30 PM)' },
 
   // Quick-pick unit groups in the unit picker.
   groups: [
+    { label: 'Final · all Units 1–16', units: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] },
     { label: 'New since Exam 2 · Units 11–16', units: [11, 12, 13, 14, 15, 16] },
     { label: 'Exam 2 · Units 7–10', units: [7, 8, 9, 10] },
     { label: 'Exam 1 · Units 1–6', units: [1, 2, 3, 4, 5, 6] }
@@ -2430,13 +2448,7 @@ window.COURSE = {
 
   // "What to do today" on Home. day uses the same 0-6 weekday numbers.
   plan: [
-    [1, 'Monday', 'Learn Unit 11 (IS-MP). Draw the IS and MP curves from memory, then do the IS-MP sort in Practice.'],
-    [2, 'Tuesday', 'Learn Unit 12 (Phillips Curve). Then a Unit 11–12 Quiz in Learn mode.'],
-    [3, 'Wednesday', 'Learn Unit 13 (Trade & Financial Flows). Flashcards for Units 11–13.'],
-    [4, 'Thursday', 'Mixed Quiz of Units 11–13 in Exam mode. Redo what you miss.'],
-    [5, 'Friday', 'Cumulative review: Practice Exam 2 "Redo my missed", then a mixed Quiz of all units.'],
-    [6, 'Saturday', 'Practice tab: True/False and Fill in the blank for Units 11–13.'],
-    [0, 'Sunday', 'Rest, or a short Flashcards session on whatever you missed this week.']
+    [1, 'Monday: FINAL DAY (1:30–3:30 PM)', 'Morning: write your 3x5 notecard from the Final Exam formula list (Practice Exam tab, bottom). Then Units 11–16: read each lesson\'s "On the exam" boxes and do Quiz with "New since Exam 2" in Learn mode. Then Practice Exam 2 "Redo my missed". Last hour: Flashcards only, no new material. Bring a calculator (not your phone), pencil, scratch paper, and your notecard.']
   ],
 
   // Study tips shown under the Hooks tab.
@@ -2455,7 +2467,7 @@ window.COURSE = {
     ],
     intro: 'Your Practice Exam 1, ' + RAW_EXAM.length + ' of the 155 questions. The other ' + (155 - RAW_EXAM.length) + ' need a graph or table that did not come through as text, so they are left out. The answer key is my own work, not your professor\'s, so if one of my answers disagrees with your class notes, trust the notes and tell me.',
     questions: RAW_EXAM,
-    gapsTitle: 'Notecard formulas and topics not in your slides',
+    gapsTitle: 'Final exam notecard formulas, plus topics not in your slides',
     gapsNote: 'Your professor allows one 3x5 notecard that you make yourself. The first section lists the formulas worth putting on it; copy them by hand (writing them is part of the studying). The rest are topics the practice exams test that your slides do not cover.',
     gaps: GAPS
   }
