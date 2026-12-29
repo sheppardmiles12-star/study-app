@@ -1,9 +1,10 @@
-/* Macro-only extras: the Shock Lab and Tools tabs, plus the graphs used inside lessons.
+/* Macro-only extras: the Shock Lab and Tools, plus the graphs used inside lessons.
+   Every Shock Lab scenario is also a question in the daily workout, and both keep one record.
    A class only needs an extras.js if it wants custom tabs or lesson diagrams.
    Turn it on with `extras: true` for the class in classes/index.js. */
 (function () {
   'use strict';
-  var A = window.StudyApp, S = A.S, $ = A.$, fmt = A.fmt, money = A.money, shuffle = A.shuffle, render = A.render;
+  var A = window.StudyApp, S = A.S, $ = A.$, fmt = A.fmt, money = A.money, render = A.render;
   var SCENARIOS = A.course.scenarios, LF = A.course.lfScenarios || [], MOVES = A.course.moveDrill || [];
 
   // Markets the Shock Lab can draw. Same geometry, different labels.
@@ -144,7 +145,30 @@
     }).join('') + '</div>';
   }
   function pool() { return S.lab.mk === 'lf' ? LF : SCENARIOS; }
-  function labOrder() { if (!S.lab.order) S.lab.order = shuffle(pool().map(function (_, i) { return i; })); return S.lab.order; }
+  function labOrder() { var p = pool(); if (!S.lab.order) S.lab.order = A.fresh(p.map(function (_, i) { return i; }), function (i) { return scId(p[i]); }); return S.lab.order; }
+
+  /* ---------- the same scenarios as workout questions ---------- */
+  function scId(sc) { return (LF.indexOf(sc) > -1 ? 'lf:' : 'sc:') + A.hash(sc.t); }
+  function mvId(it) { return 'mv:' + A.hash(it.t); }
+  var WAY = ['Decrease ←', 'No change', 'Increase →'];
+  // How far each curve moves in the picture. A scenario can set its own sizes.
+  function sizes(sc) { var both = sc.d && sc.s; return { s: sc.ss || (both ? 10 : 15), d: sc.ds || (both ? 18 : 15) }; }
+  function scRows(sc) {
+    var M = MK[LF.indexOf(sc) > -1 ? 'lf' : 'goods'], opts = [-1, 0, 1].map(function (v) { return [v, WAY[v + 1]]; });
+    return [{ label: M.dn, opts: opts, a: sc.d }, { label: M.sn, opts: opts, a: sc.s }];
+  }
+  function scItem(sc) {
+    var mk = LF.indexOf(sc) > -1 ? 'lf' : 'goods', z = sizes(sc);
+    return { id: scId(sc), tag: sc.c, name: sc.t, app: true, secs: 45, make: function () {
+      return { type: 'fields', sit: sc.t, q: 'Which curve shifts, and which way?', rows: scRows(sc), e: sc.w, after: resultPanel(sc.d, sc.s, z.d, z.s, mk) + '<div class="pic">' + graph(sc.d, sc.s, z.d, z.s, true, mk) + '</div>' };
+    } };
+  }
+  function mvItem(it) {
+    var opts = MOVE_OPTS[it.g];
+    return { id: mvId(it), tag: it.c, name: it.t, ans: opts.filter(function (o) { return o[0] === it.a; })[0][1], app: true, secs: 35, make: function () {
+      return { type: 'mc', sit: it.t, q: it.g === 'model' ? 'Which kind of shock is it?' : GRAPH_NAME[it.g] + ': what happens?', o: opts.map(function (o) { return { t: o[1], ok: o[0] === it.a }; }), e: it.w, after: movePic(it) };
+    } };
+  }
 
   /* Move or shift? One rule for every graph in the course. */
   var MOVE_OPTS = {
@@ -156,7 +180,13 @@
   };
   var GRAPH_NAME = { goods: 'Supply and demand (goods market)', lf: 'Loanable funds market', ismp: 'IS-MP model', pc: 'Phillips curve', model: 'IS-MP-PC model: which kind of shock?' };
   var AXES = { goods: 'Price and quantity', lf: 'The real interest rate and the quantity of loans', ismp: 'The real interest rate and the output gap', pc: 'Unexpected inflation and the output gap', model: 'Interest rate, output gap, and unexpected inflation' };
-  function mvOrder() { var v = S.lab.mv; if (!v.order) v.order = shuffle(MOVES.map(function (_, i) { return i; })); return v.order; }
+  function mvOrder() { var v = S.lab.mv; if (!v.order) v.order = A.fresh(MOVES.map(function (_, i) { return i; }), function (i) { return mvId(MOVES[i]); }); return v.order; }
+  // The graph after the answer. The IS-MP and Phillips curve scenarios have no picture.
+  function movePic(it) {
+    if (it.g !== 'goods' && it.g !== 'lf') return '';
+    var sh = it.show || {};
+    return '<div class="pic">' + (sh.move ? graph(0, 0, 15, 15, false, it.g, sh.move) : graph(sh.d || 0, sh.s || 0, 15, 15, true, it.g)) + (sh.cap ? '<p class="small muted">' + sh.cap + '</p>' : '') + '</div>';
+  }
   function vMove(head) {
     var v = S.lab.mv, order = mvOrder(), it = MOVES[order[v.i % order.length]], opts = MOVE_OPTS[it.g], done = v.pick !== null;
     var buttons = opts.map(function (o, n) {
@@ -166,13 +196,8 @@
     var fb = '', pic = '';
     if (done) {
       var ok = v.pick === it.a;
-      fb = '<div class="fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? 'Correct.' : 'Not quite.') + '</b> ' + it.w + '</div><div class="row"><button class="btn" data-a="mvnext">Next</button></div>';
-      if (it.g === 'goods' || it.g === 'lf') {
-        var sh = it.show || {};
-        if (sh.move) pic = graph(0, 0, 15, 15, false, it.g, sh.move);
-        else pic = graph(sh.d || 0, sh.s || 0, 15, 15, true, it.g);
-        pic = '<div class="panel">' + pic + (sh.cap ? '<p class="small muted" style="margin-top:8px">' + sh.cap + '</p>' : '') + '</div>';
-      }
+      fb = '<div class="fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? 'Correct.' : 'Not quite.') + '</b> ' + it.w + '</div>' + A.nextLine(v.res) + '<div class="row"><button class="btn" data-a="mvnext">Next</button></div>';
+      pic = movePic(it); if (pic) pic = '<div class="panel">' + pic + '</div>';
     }
     return head + '<div class="row small muted"><span class="mono">score ' + v.score + ' / ' + v.tried + '</span><span>Same rule for every graph in the course.</span></div>' +
       '<div class="box"><span class="label">The rule</span>Find the two things on this graph\'s axes. If one of <b>those</b> changes first, you <b>move along</b> a curve. If <b>anything else</b> changes, a curve <b>shifts</b>.</div>' +
@@ -184,7 +209,7 @@
     var head = '<div class="stack"><h2>Shock Lab</h2><div class="row"><button class="chip" data-a="labmode" data-v="drill" aria-pressed="' + (L.mode === 'drill') + '">Drill</button><button class="chip" data-a="labmode" data-v="sandbox" aria-pressed="' + (L.mode === 'sandbox') + '">Sandbox</button><button class="chip" data-a="labmode" data-v="move" aria-pressed="' + (L.mode === 'move') + '">Move or shift?</button></div>' +
       (L.mode === 'move' ? '' : '<div class="row"><span class="label">Market</span><button class="chip" data-a="labmk" data-v="goods" aria-pressed="' + (L.mk === 'goods') + '">Goods (price)</button><button class="chip" data-a="labmk" data-v="lf" aria-pressed="' + (L.mk === 'lf') + '">Loanable funds (interest rate)</button></div>') + '</div>';
     if (L.mode === 'move') return vMove(head);
-    var dl = ['Decrease ←', 'No change', 'Increase →'];
+    var dl = WAY;
     if (L.mode === 'sandbox') {
       var b = L.sb;
       return head + '<div class="grid2"><div class="panel stack"><p class="muted">Pick a shock for each curve and drag the sizes. Try a double shift and change the sizes to see the ambiguous result flip.</p>' +
@@ -194,13 +219,12 @@
         '<div class="ctrl"><span class="label">Size</span><input type="range" id="sb-sk" min="5" max="25" value="' + b.sk + '" data-i="sbsk" aria-label="Supply shift size"></div>' +
         '<div id="sb-res">' + resultPanel(b.d, b.s, b.dk, b.sk, L.mk) + '</div></div><div class="panel" id="sb-g">' + graph(b.d, b.s, b.dk, b.sk, true, L.mk) + '</div></div>';
     }
-    var order = labOrder(), sc = pool()[order[L.i % order.length]];
-    var sk = sc.ss || (sc.d && sc.s ? 10 : 15), dk = sc.ds || (sc.d && sc.s ? 18 : 15);
+    var order = labOrder(), sc = pool()[order[L.i % order.length]], sk = sizes(sc).s, dk = sizes(sc).d;
     var shown = L.checked;
     var fb = '';
     if (shown) {
       var ok = L.sel.d === sc.d && L.sel.s === sc.s;
-      fb = '<div class="fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? 'Correct.' : 'Not quite.') + '</b> ' + sc.w + '</div>' + resultPanel(sc.d, sc.s, dk, sk, L.mk) + '<div class="row"><button class="btn" data-a="labnext">Next scenario</button></div>';
+      fb = '<div class="fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? 'Correct.' : 'Not quite.') + '</b> ' + sc.w + '</div>' + resultPanel(sc.d, sc.s, dk, sk, L.mk) + A.nextLine(L.res) + '<div class="row"><button class="btn" data-a="labnext">Next scenario</button></div>';
     } else {
       fb = '<div class="row"><button class="btn" data-a="labcheck">Check my answer</button></div>';
     }
@@ -252,7 +276,7 @@
   }
   function vTools() {
     var T = S.tools || (S.tools = { gross: 60000, ded: 15000 });
-    return '<div class="stack"><h2>Tools</h2><p class="muted">Play with the numbers from the decks.</p></div>' +
+    return '<div class="stack"><h2>Tools</h2><p class="muted">Play with the numbers from the decks. Nothing here is counted.</p></div>' +
       '<div class="panel stack"><h3>Production possibility frontier</h3><p class="muted small">Click the graph to place a point, or use the presets from the deck (30 pizza and 0 salad, 15 and 20, 9 and 28, 0 and 40 are on the line).</p>' +
       '<div class="grid2"><div id="ppf-g">' + ppfSvg() + '</div><div class="stack"><div class="row">' +
       '<button class="chip" data-a="ppfset" data-x="15" data-y="20">15, 20 (on)</button><button class="chip" data-a="ppfset" data-x="10" data-y="20">10, 20 (inside)</button><button class="chip" data-a="ppfset" data-x="20" data-y="20">20, 20 (outside)</button><button class="chip" data-a="ppfset" data-x="9" data-y="28">9, 28 (on)</button></div>' +
@@ -268,7 +292,9 @@
     else if (a === 'labmk') { S.lab.mk = v; S.lab.order = null; S.lab.i = 0; S.lab.sel = { d: 0, s: 0 }; S.lab.checked = false; render(); }
     else if (a === 'mvpick') {
       var mv = S.lab.mv; if (mv.pick !== null) return true;
-      var it = MOVES[mvOrder()[mv.i % MOVES.length]]; mv.pick = v; mv.tried++; if (v === it.a) mv.score++; render();
+      var it = MOVES[mvOrder()[mv.i % MOVES.length]]; mv.pick = v; mv.tried++; if (v === it.a) mv.score++;
+      mv.res = A.answer({ item: mvId(it), ok: v === it.a, pick: v === it.a ? null : MOVE_OPTS[it.g].filter(function (o) { return o[0] === v; })[0][1] });
+      render();
     }
     else if (a === 'mvnext') { S.lab.mv.i++; S.lab.mv.pick = null; render(); window.scrollTo(0, 0); }
     else if (a === 'seg') {
@@ -278,8 +304,9 @@
       render();
     }
     else if (a === 'labcheck') {
-      var L = S.lab, sc = pool()[labOrder()[L.i % pool().length]];
-      L.checked = true; L.tried++; if (L.sel.d === sc.d && L.sel.s === sc.s) L.score++;
+      var L = S.lab, sc = pool()[labOrder()[L.i % pool().length]], ok = L.sel.d === sc.d && L.sel.s === sc.s;
+      L.checked = true; L.tried++; if (ok) L.score++;
+      L.res = A.answer({ item: scId(sc), ok: ok, pick: ok ? null : A.rowMiss(scRows(sc), [L.sel.d, L.sel.s]) });
       render();
     }
     else if (a === 'labnext') { S.lab.i++; S.lab.sel = { d: 0, s: 0 }; S.lab.checked = false; render(); }
@@ -308,7 +335,11 @@
   });
 
   A.register({
-    tabs: [['lab', 'Shock Lab', vLab], ['tools', 'Tools', vTools]],
+    tabs: [
+      ['lab', 'Shock Lab', vLab, { note: 'Something happens. Which curve moves, and which way? With the graph for every answer.' }],
+      ['tools', 'Tools', vTools, { warm: true, note: 'A frontier graph to click on, and an income tax calculator (2025 rates).' }]
+    ],
+    items: SCENARIOS.concat(LF).map(scItem).concat(MOVES.map(mvItem)),
     viz: viz,
     click: click,
     input: input

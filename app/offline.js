@@ -6,7 +6,7 @@
     el.textContent = !navigator.onLine ? 'Offline · using saved copy' : ready ? 'Works offline' : '';
   }
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    navigator.serviceWorker.register('sw.js').catch(function () {});
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () {});   // none: always check for a new version
     navigator.serviceWorker.ready.then(function () { ready = true; show(); });
   }
   // "Install the app" box on the class picker (#install). Chrome and Edge offer a one-click install;

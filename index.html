@@ -14,8 +14,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Study Gym">
-<link rel="stylesheet" href="app/style.css">
-<script src="app/offline.js"></script>
+<!-- The version number is always asked for fresh. It decides which copy of every other file is loaded (see app/version.js). -->
+<script>document.write('<script src="app/version.js?now=' + Date.now() + '"><\/script>');</script>
+<script>gymLoad('app/style.css', 'app/offline.js');</script>
 </head>
 <body>
 <header class="top">
@@ -28,13 +29,26 @@
   <div class="grid2" id="classes"></div>
   <div class="panel stack" id="install" hidden style="margin-top:16px"></div>
 </main>
-<script src="app/version.js"></script>
-<script src="classes/index.js"></script>
+<script>gymLoad('classes/index.js', 'app/memory.js');</script>
 <script>
-document.getElementById('classes').innerHTML = window.CLASSES.map(function (c) {
-  return '<a class="panel stack class-card" href="app.html?c=' + encodeURIComponent(c.id) + '"><h3>' + c.title + '</h3>' +
-    (c.subtitle ? '<p class="muted small">' + c.subtitle + '</p>' : '') + '</a>';
-}).join('');
+// Each class writes a small summary when it is used (app/engine.js), so this page can show what is due without loading everything.
+(function () {
+  function saved(k, d) { try { return JSON.parse(localStorage.getItem('gym_' + k)) || d; } catch (e) { return d; } }
+  var sums = saved('summary', {}), shelf = saved('shelf', []), today = GymMemory.dayOf(Date.now());
+  function card(c) {
+    var s = sums[c.id], url = 'app.html?c=' + encodeURIComponent(c.id), due = 0, line = 'Not started';
+    if (s && s.answers + s.stages[1] + s.stages[2] + s.stages[3]) {
+      Object.keys(s.due).forEach(function (d) { if (+d <= today) due += s.due[d]; });
+      line = due ? '<b>' + due + '</b> idea' + (due === 1 ? '' : 's') + ' to check today' : 'Nothing to check today';
+    } else if (!s && Object.keys(localStorage).some(function (k) { return k.indexOf(c.prefix || c.id + '_') === 0; })) line = 'Open it to bring in your earlier progress';   // last used before version 22
+    if (s && s.exam) { var left = GymMemory.dayOfDate(s.exam.date) - today; if (left >= 0) line += ' · ' + s.exam.label.replace(/</g, '&lt;') + ' ' + (left ? 'in ' + left + ' day' + (left === 1 ? '' : 's') : 'today'); }
+    return '<div class="panel stack class-card"><h3><a href="' + url + '">' + c.title + '</a></h3>' + (c.subtitle ? '<p class="muted small">' + c.subtitle + '</p>' : '') +
+      '<p class="small">' + line + '</p><div class="row"><a class="btn' + (due || !s ? '' : ' ghost') + '" href="' + url + '#go">Start workout</a><a class="btn ghost" href="' + url + '">Open</a></div></div>';
+  }
+  var done = window.CLASSES.filter(function (c) { return shelf.indexOf(c.id) > -1; });
+  document.getElementById('classes').innerHTML = window.CLASSES.filter(function (c) { return done.indexOf(c) < 0; }).map(card).join('');
+  if (done.length) document.getElementById('classes').insertAdjacentHTML('afterend', '<details class="chk"><summary>Finished classes (' + done.length + ')</summary><div class="grid2" style="margin-top:12px">' + done.map(card).join('') + '</div></details>');
+})();
 document.getElementById('ver').textContent = window.gymVersionText();
 document.getElementById('main').insertAdjacentHTML('beforeend', '<details class="chk" style="margin-top:24px"><summary>What\'s new</summary><ul class="tight">' +
   window.GYM_CHANGES.map(function (c, i) { return '<li><span class="mono small">v' + (window.GYM_VERSION - i) + ' · ' + c[0] + '</span> ' + c[1] + '</li>'; }).join('') + '</ul></details>');

@@ -75,77 +75,77 @@ LESSONS[1] = { intro: 'Start here if you are at zero. This unit explains what a 
 ]};
 
 CARDS.push(
-  [1, 'SMMA', 'Social media marketing agency: a business that gets customers for other businesses with ads and follow-up systems.'],
-  [1, 'Client vs lead', 'Client: the business that pays you. Lead: a potential customer of that business.'],
-  [1, 'Niche', 'The one industry you focus on. LaunchPad\'s is roofing.'],
-  [1, 'Retainer', 'A fixed fee the client pays every month for your service.'],
-  [1, 'Revenue share (revshare)', 'The client pays you a cut of results instead of paying up front.'],
-  [1, 'Revenue vs profit', 'Revenue (collected) is all money in. Profit is what is left after costs.'],
-  [1, 'Margin', 'Profit / Revenue. LaunchPad\'s first 6 months: about 40%.'],
-  [1, 'Acquisition', 'Everything the agency does to get more clients.'],
-  [1, 'Fulfillment', 'Everything the agency does to deliver the service it promised clients.'],
-  [1, 'Front end vs back end', 'Front end: direct actions with people (calls, closing, check-ins). Back end: systems supporting them (automations, onboarding).'],
-  [1, 'Cold calling', 'Phoning business owners who do not know you yet. All of LaunchPad\'s first clients came from it.'],
-  [1, 'Dial', 'One call attempt. LaunchPad: 150 a day, 6 days a week.'],
-  [1, 'Setting vs closing', 'Setting books the meeting. Closing gets the yes and the payment.'],
-  [1, 'Strategy call', 'The sales (closing) call where you pitch and close a prospect.'],
-  [1, 'Onboarding', 'After the sale: collecting everything you need to build the system and start delivering.'],
-  [1, 'The sales process', 'New prospect → Strategy call → Close deal → Collect payment → Onboarding call.'],
-  [1, 'CRM', 'Software that keeps leads, conversations, and appointments in one place. This course uses GoHighLevel.'],
-  [1, 'SOP', 'Standard operating procedure: a guide so a task is done the same way every time.'],
-  [1, 'When to incorporate', 'Not right away. The course suggests after 3 to 5 clients; check local rules.']
+  [1, 'SMMA', 'Social media marketing agency: a business that gets customers for other businesses with ads and follow-up systems.', 'smma'],
+  [1, 'Client vs lead', 'Client: the business that pays you. Lead: a potential customer of that business.', 'smma'],
+  [1, 'Niche', 'The one industry you focus on. LaunchPad\'s is roofing.', 'smma'],
+  [1, 'Retainer', 'A fixed fee the client pays every month for your service.', 'money'],
+  [1, 'Revenue share (revshare)', 'The client pays you a cut of results instead of paying up front.', 'money'],
+  [1, 'Revenue vs profit', 'Revenue (collected) is all money in. Profit is what is left after costs.', 'money'],
+  [1, 'Margin', 'Profit / Revenue. LaunchPad\'s first 6 months: about 40%.', 'money'],
+  [1, 'Acquisition', 'Everything the agency does to get more clients.', 'two-halves'],
+  [1, 'Fulfillment', 'Everything the agency does to deliver the service it promised clients.', 'two-halves'],
+  [1, 'Front end vs back end', 'Front end: direct actions with people (calls, closing, check-ins). Back end: systems supporting them (automations, onboarding).', 'two-halves'],
+  [1, 'Cold calling', 'Phoning business owners who do not know you yet. All of LaunchPad\'s first clients came from it.', 'sales-process'],
+  [1, 'Dial', 'One call attempt. LaunchPad: 150 a day, 6 days a week.', 'sales-process'],
+  [1, 'Setting vs closing', 'Setting books the meeting. Closing gets the yes and the payment.', 'sales-process'],
+  [1, 'Strategy call', 'The sales (closing) call where you pitch and close a prospect.', 'sales-process'],
+  [1, 'Onboarding', 'After the sale: collecting everything you need to build the system and start delivering.', 'sales-process'],
+  [1, 'The sales process', 'New prospect → Strategy call → Close deal → Collect payment → Onboarding call.', 'sales-process'],
+  [1, 'CRM', 'Software that keeps leads, conversations, and appointments in one place. This course uses GoHighLevel.', 'systems'],
+  [1, 'SOP', 'Standard operating procedure: a guide so a task is done the same way every time.', 'systems'],
+  [1, 'When to incorporate', 'Not right away. The course suggests after 3 to 5 clients; check local rules.', 'smma']
 );
 
 QS.push(
-  [1, 'Your agency runs ads for a roofing company. The homeowners who respond are:', ['your client\'s leads', 'your clients', 'your prospects', 'your team'], 'The roofer is the client; homeowners are the roofer\'s leads.'],
-  [1, 'An agency collects $11,025 in a month and profits $28. What does that show?', ['Revenue is not profit', 'The agency had no clients', 'Margin was 100%', 'Retainers are bad'], 'That was LaunchPad\'s month 5. Costs ate almost everything.'],
-  [1, 'Which is acquisition work?', ['Cold calling business owners', 'Running a client\'s ads', 'Onboarding a new client', 'Calling a client\'s leads to book roof quotes'], 'Acquisition gets you clients; the others deliver the service.'],
-  [1, 'Which is back-end fulfillment work?', ['Onboarding a client to get the information to build their system', 'Closing a strategy call', 'Following up with a prospect', 'Cold calling'], 'Back end builds the system; fulfillment serves a client.'],
-  [1, 'What comes right after "close deal" in the course\'s sales process?', ['Collect payment', 'Onboarding call', 'Strategy call', 'New prospect'], 'Prospect → strategy call → close → collect payment → onboarding.'],
-  [1, 'A client pays you a cut of results instead of paying up front. That is:', ['revenue share', 'a retainer', 'an onboarding fee', 'profit'], 'Two of LaunchPad\'s first three clients were revshare.'],
-  [1, 'Revenue $20,000, costs $12,000. Margin:', ['40%', '60%', '$8,000', '20%'], '$8,000 / $20,000.'],
-  [1, 'Why did LaunchPad do 150 dials a day early on?', ['Volume gave the reps to learn closing and booking fast', 'Each dial earned money', 'Their software required it', 'To avoid learning fulfillment'], 'High volume is the fastest way to learn.'],
-  [1, 'When does the course suggest thinking about incorporating?', ['After about 3 to 5 clients', 'Before your first call', 'Never', 'After $1 million in revenue'], 'It costs money; it also depends on your country.']
+  [1, 'Your agency runs ads for a roofing company. The homeowners who respond are:', ['your client\'s leads', 'your clients', 'your prospects', 'your team'], 'The roofer is the client; homeowners are the roofer\'s leads.', 'smma*'],
+  [1, 'An agency collects $11,025 in a month and profits $28. What does that show?', ['Revenue is not profit', 'The agency had no clients', 'Margin was 100%', 'Retainers are bad'], 'That was LaunchPad\'s month 5. Costs ate almost everything.', 'money'],
+  [1, 'Which is acquisition work?', ['Cold calling business owners', 'Running a client\'s ads', 'Onboarding a new client', 'Calling a client\'s leads to book roof quotes'], 'Acquisition gets you clients; the others deliver the service.', 'two-halves*'],
+  [1, 'Which is back-end fulfillment work?', ['Onboarding a client to get the information to build their system', 'Closing a strategy call', 'Following up with a prospect', 'Cold calling'], 'Back end builds the system; fulfillment serves a client.', 'two-halves*'],
+  [1, 'What comes right after "close deal" in the course\'s sales process?', ['Collect payment', 'Onboarding call', 'Strategy call', 'New prospect'], 'Prospect → strategy call → close → collect payment → onboarding.', 'sales-process'],
+  [1, 'A client pays you a cut of results instead of paying up front. That is:', ['revenue share', 'a retainer', 'an onboarding fee', 'profit'], 'Two of LaunchPad\'s first three clients were revshare.', 'money'],
+  [1, 'Revenue $20,000, costs $12,000. Margin:', ['40%', '60%', '$8,000', '20%'], '$8,000 / $20,000.', 'money*'],
+  [1, 'Why did LaunchPad do 150 dials a day early on?', ['Volume gave the reps to learn closing and booking fast', 'Each dial earned money', 'Their software required it', 'To avoid learning fulfillment'], 'High volume is the fastest way to learn.', 'sales-process'],
+  [1, 'When does the course suggest thinking about incorporating?', ['After about 3 to 5 clients', 'Before your first call', 'Never', 'After $1 million in revenue'], 'It costs money; it also depends on your country.', 'smma']
 );
 
 TF.push(
-  [1, `Revenue and profit mean the same thing.`, false, `Profit is what is left after costs.`],
-  [1, `Onboarding happens before you close the deal.`, false, `It is the call after the client pays.`],
-  [1, `LaunchPad got all of its first clients from cold calling.`, true, `"All of this came from cold calling."`],
-  [1, `A niche is the one industry your agency focuses on.`, true, `LaunchPad's niche is roofing.`],
-  [1, `You must incorporate before you can take your first client.`, false, `The course says you can wait until you have a few clients; check local rules.`]
+  [1, `Revenue and profit mean the same thing.`, false, `Profit is what is left after costs.`, 'money'],
+  [1, `Onboarding happens before you close the deal.`, false, `It is the call after the client pays.`, 'sales-process'],
+  [1, `LaunchPad got all of its first clients from cold calling.`, true, `"All of this came from cold calling."`, 'sales-process'],
+  [1, `A niche is the one industry your agency focuses on.`, true, `LaunchPad's niche is roofing.`, 'smma'],
+  [1, `You must incorporate before you can take your first client.`, false, `The course says you can wait until you have a few clients; check local rules.`, 'smma']
 );
 
 CLOZE.push(
-  [1, `Everything an agency does to get clients is called ___.`, [`acquisition`]],
-  [1, `Delivering the service you promised is called ___.`, [`fulfillment`, `fulfilment`, `service delivery`]],
-  [1, `A fixed monthly fee a client pays is a ___.`, [`retainer`]],
-  [1, `Profit / Revenue = ___.`, [`margin`, `profit margin`]],
-  [1, `The call after the sale, to collect what you need to start, is the ___ call.`, [`onboarding`]]
+  [1, `Everything an agency does to get clients is called ___.`, [`acquisition`], 'two-halves'],
+  [1, `Delivering the service you promised is called ___.`, [`fulfillment`, `fulfilment`, `service delivery`], 'two-halves'],
+  [1, `A fixed monthly fee a client pays is a ___.`, [`retainer`], 'money'],
+  [1, `Profit / Revenue = ___.`, [`margin`, `profit margin`], 'money'],
+  [1, `The call after the sale, to collect what you need to start, is the ___ call.`, [`onboarding`], 'sales-process']
 );
 
 MATCH.push(
-  [1, `Acquisition`, `Getting clients`],
-  [1, `Fulfillment`, `Delivering the service`],
-  [1, `Retainer`, `Monthly fee`],
-  [1, `Revshare`, `Cut of results`],
-  [1, `CRM`, `Keeps leads in one place`],
-  [1, `SOP`, `How-we-do-it guide`],
-  [1, `Niche`, `One industry you serve`]
+  [1, `Acquisition`, `Getting clients`, 'two-halves'],
+  [1, `Fulfillment`, `Delivering the service`, 'two-halves'],
+  [1, `Retainer`, `Monthly fee`, 'money'],
+  [1, `Revshare`, `Cut of results`, 'money'],
+  [1, `CRM`, `Keeps leads in one place`, 'systems'],
+  [1, `SOP`, `How-we-do-it guide`, 'systems'],
+  [1, `Niche`, `One industry you serve`, 'smma']
 );
 
 SORTS.push(
-  { u: [1], title: `Acquisition or fulfillment?`, b: [`Acquisition`, `Fulfillment`], items: [[`Cold calling a roofing company`, 0], [`Running ads for a client`, 1], [`Following up with a prospect`, 0], [`Calling a client's leads to book appointments`, 1], [`Closing a strategy call`, 0], [`Onboarding a new client`, 1], [`Checking in with a client`, 1], [`Building your own calendar link for strategy calls`, 0]] },
-  { u: [1], title: `Front end or back end?`, b: [`Front end`, `Back end`], items: [[`Cold calls`, 0], [`Automations`, 1], [`Closing`, 0], [`Calendar links`, 1], [`Calling a client's leads`, 0], [`Onboarding to collect build information`, 1], [`Checking in with a client by phone`, 0]] }
+  { u: [1], title: `Acquisition or fulfillment?`, b: [`Acquisition`, `Fulfillment`], items: [[`Cold calling a roofing company`, 0], [`Running ads for a client`, 1], [`Following up with a prospect`, 0], [`Calling a client's leads to book appointments`, 1], [`Closing a strategy call`, 0], [`Onboarding a new client`, 1], [`Checking in with a client`, 1], [`Building your own calendar link for strategy calls`, 0]], c: 'two-halves' },
+  { u: [1], title: `Front end or back end?`, b: [`Front end`, `Back end`], items: [[`Cold calls`, 0], [`Automations`, 1], [`Closing`, 0], [`Calendar links`, 1], [`Calling a client's leads`, 0], [`Onboarding to collect build information`, 1], [`Checking in with a client by phone`, 0]], c: 'two-halves' }
 );
 
 LISTS.push(
-  { u: [1], title: `The five steps of the sales process`, items: [[`New prospect`, [`prospect`]], [`Strategy call`, [`strategy`]], [`Close deal`, [`close`]], [`Collect payment`, [`payment`, `collect`]], [`Onboarding call`, [`onboard`]]] }
+  { u: [1], title: `The five steps of the sales process`, items: [[`New prospect`, [`prospect`]], [`Strategy call`, [`strategy`]], [`Close deal`, [`close`]], [`Collect payment`, [`payment`, `collect`]], [`Onboarding call`, [`onboard`]]], c: 'sales-process' }
 );
 
 HOOKS.push(
-  { u: 1, t: `The two halves of an agency`, h: `Get them, then serve them.`, w: `**Acquisition** gets clients. **Fulfillment** serves them. Each has a front end (talking to people) and a back end (systems).` },
-  { u: 1, t: `The sales process`, h: `Prospect, Pitch, Close, Cash, Kickoff.`, w: `New **prospect** → strategy call (**pitch**) → **close** the deal → collect payment (**cash**) → onboarding call (**kickoff**).` }
+  { u: 1, t: `The two halves of an agency`, h: `Get them, then serve them.`, w: `**Acquisition** gets clients. **Fulfillment** serves them. Each has a front end (talking to people) and a back end (systems).`, c: 'two-halves' },
+  { u: 1, t: `The sales process`, h: `Prospect, Pitch, Close, Cash, Kickoff.`, w: `New **prospect** → strategy call (**pitch**) → **close** the deal → collect payment (**cash**) → onboarding call (**kickoff**).`, c: 'sales-process' }
 );
 
 /* ======================================================================
@@ -193,61 +193,61 @@ LESSONS[2] = { intro: 'Who is teaching you, what their first six months really l
 ]};
 
 CARDS.push(
-  [2, 'LaunchPad founders\' background', 'Door-to-door sales (TELUS), then roofing sales managers, building sales systems on pure commission.'],
-  [2, 'When LaunchPad started', 'January 2025.'],
-  [2, 'First 6 months totals', 'About $66,000 collected, $26,000 profit, about 40% margin.'],
-  [2, 'Where all early clients came from', 'Cold calling: about 150 dials a day, 6 days a week.'],
-  [2, 'Month 3 lesson', 'Outsourcing fulfillment to learn from another agency brought revenue ($11,613) but very little profit.'],
-  [2, 'Month 5 lesson', 'Pausing acquisition to fix fulfillment: lost retainers, $11,025 collected, $28 profit.'],
-  [2, 'Biggest regret', 'Spending about two months "getting ready" instead of cold calling from day three.'],
-  [2, 'Launch Lab', 'Weekly live session (about 60 to 90 minutes) with lessons and Q&A.'],
-  [2, 'Checkpoint', 'A "do not continue yet" stop in the classroom with missions to complete first.'],
-  [2, 'Why be active in the community', 'Your environment is everything; if there are no entrepreneurs near you, find them online.'],
-  [2, 'How to go through the classroom', 'One numbered module at a time: learn, then implement, then continue.']
+  [2, 'LaunchPad founders\' background', 'Door-to-door sales (TELUS), then roofing sales managers, building sales systems on pure commission.', 'launchpad'],
+  [2, 'When LaunchPad started', 'January 2025.', 'launchpad'],
+  [2, 'First 6 months totals', 'About $66,000 collected, $26,000 profit, about 40% margin.', 'six-months'],
+  [2, 'Where all early clients came from', 'Cold calling: about 150 dials a day, 6 days a week.', 'six-months'],
+  [2, 'Month 3 lesson', 'Outsourcing fulfillment to learn from another agency brought revenue ($11,613) but very little profit.', 'lessons3'],
+  [2, 'Month 5 lesson', 'Pausing acquisition to fix fulfillment: lost retainers, $11,025 collected, $28 profit.', 'lessons3'],
+  [2, 'Biggest regret', 'Spending about two months "getting ready" instead of cold calling from day three.', 'lessons3'],
+  [2, 'Launch Lab', 'Weekly live session (about 60 to 90 minutes) with lessons and Q&A.', 'community'],
+  [2, 'Checkpoint', 'A "do not continue yet" stop in the classroom with missions to complete first.', 'community'],
+  [2, 'Why be active in the community', 'Your environment is everything; if there are no entrepreneurs near you, find them online.', 'community'],
+  [2, 'How to go through the classroom', 'One numbered module at a time: learn, then implement, then continue.', 'community']
 );
 
 QS.push(
-  [2, 'Roughly how much did LaunchPad collect in its first 6 months?', ['$66,000', '$26,000', '$21,467', '$150,000'], '$26,000 was the profit.'],
-  [2, 'Which month had $11,025 collected and $28 profit?', ['Month 5, when they paused acquisition', 'Month 1', 'Month 3, when they outsourced', 'Month 6'], 'Pausing acquisition cost them retainers and income.'],
-  [2, 'Why was month 3 profit so low despite $11,613 collected?', ['They paid another agency to do fulfillment while teaching them', 'All clients were on revenue share', 'They stopped cold calling', 'They refunded clients'], 'Outsourcing to learn costs profit.'],
-  [2, 'What does the founder say they should have done in the first two months?', ['Start cold calling on about day three', 'Take more courses', 'Incorporate first', 'Build a website first'], 'They spent too long getting ready.'],
-  [2, 'How should you move through the classroom?', ['One module at a time, implementing before continuing', 'Watch everything, then start', 'Skip to scaling', 'Only attend live calls'], 'Checkpoints and missions enforce this.'],
-  [2, 'What are Launch Lab sessions?', ['Live group calls with lessons and Q&A', 'Paid one-on-one coaching', 'A software tool', 'A cold-call script'], 'Find them in the community calendar.'],
-  [2, 'The founders met while:', ['selling TELUS products door to door', 'working at a marketing agency', 'studying business at university', 'running ads for roofers'], 'June 2024, at a door-to-door office.'],
-  [2, 'The course\'s answer to "should I pause getting clients so I can learn delivery first?"', ['No. Learn fulfillment by continuing to acquire, and be honest with clients', 'Yes, until you are an expert', 'Only if you have a team', 'Yes, for one month'], 'That was their most expensive lesson.']
+  [2, 'Roughly how much did LaunchPad collect in its first 6 months?', ['$66,000', '$26,000', '$21,467', '$150,000'], '$26,000 was the profit.', 'six-months'],
+  [2, 'Which month had $11,025 collected and $28 profit?', ['Month 5, when they paused acquisition', 'Month 1', 'Month 3, when they outsourced', 'Month 6'], 'Pausing acquisition cost them retainers and income.', 'six-months'],
+  [2, 'Why was month 3 profit so low despite $11,613 collected?', ['They paid another agency to do fulfillment while teaching them', 'All clients were on revenue share', 'They stopped cold calling', 'They refunded clients'], 'Outsourcing to learn costs profit.', 'lessons3'],
+  [2, 'What does the founder say they should have done in the first two months?', ['Start cold calling on about day three', 'Take more courses', 'Incorporate first', 'Build a website first'], 'They spent too long getting ready.', 'lessons3'],
+  [2, 'How should you move through the classroom?', ['One module at a time, implementing before continuing', 'Watch everything, then start', 'Skip to scaling', 'Only attend live calls'], 'Checkpoints and missions enforce this.', 'community'],
+  [2, 'What are Launch Lab sessions?', ['Live group calls with lessons and Q&A', 'Paid one-on-one coaching', 'A software tool', 'A cold-call script'], 'Find them in the community calendar.', 'community'],
+  [2, 'The founders met while:', ['selling TELUS products door to door', 'working at a marketing agency', 'studying business at university', 'running ads for roofers'], 'June 2024, at a door-to-door office.', 'launchpad'],
+  [2, 'The course\'s answer to "should I pause getting clients so I can learn delivery first?"', ['No. Learn fulfillment by continuing to acquire, and be honest with clients', 'Yes, until you are an expert', 'Only if you have a team', 'Yes, for one month'], 'That was their most expensive lesson.', 'lessons3']
 );
 
 TF.push(
-  [2, `LaunchPad's growth was a straight line up.`, false, `Month 5 dropped to $28 of profit.`],
-  [2, `LaunchPad started cold calling on day one.`, false, `They spent about two months getting ready first, and regret it.`],
-  [2, `It's okay to keep acquiring clients while you're still learning fulfillment, if you are transparent with clients.`, true, `That is the course's main lesson.`],
-  [2, `You should watch the whole classroom before taking any action.`, false, `Learn one module, implement, then continue.`],
-  [2, `LaunchPad's first-6-month margin was about 40%.`, true, `About $26,000 of $66,000.`]
+  [2, `LaunchPad's growth was a straight line up.`, false, `Month 5 dropped to $28 of profit.`, 'six-months'],
+  [2, `LaunchPad started cold calling on day one.`, false, `They spent about two months getting ready first, and regret it.`, 'lessons3'],
+  [2, `It's okay to keep acquiring clients while you're still learning fulfillment, if you are transparent with clients.`, true, `That is the course's main lesson.`, 'lessons3'],
+  [2, `You should watch the whole classroom before taking any action.`, false, `Learn one module, implement, then continue.`, 'community'],
+  [2, `LaunchPad's first-6-month margin was about 40%.`, true, `About $26,000 of $66,000.`, 'six-months']
 );
 
 CLOZE.push(
-  [2, `"You don't pause ___ to learn fulfillment."`, [`acquisition`]],
-  [2, `LaunchPad started in January ___.`, [`2025`]],
-  [2, `The weekly live community sessions are called Launch ___.`, [`lab`]],
-  [2, `A stop in the classroom that requires missions first is a ___.`, [`checkpoint`]]
+  [2, `"You don't pause ___ to learn fulfillment."`, [`acquisition`], 'lessons3'],
+  [2, `LaunchPad started in January ___.`, [`2025`], 'launchpad'],
+  [2, `The weekly live community sessions are called Launch ___.`, [`lab`], 'community'],
+  [2, `A stop in the classroom that requires missions first is a ___.`, [`checkpoint`], 'community']
 );
 
 MATCH.push(
-  [2, `Month 1`, `3 clients, $939 collected`],
-  [2, `Month 3`, `Outsourced to learn`],
-  [2, `Month 5`, `Paused acquisition, $28 profit`],
-  [2, `Month 6`, `$21,467 collected`],
-  [2, `Launch Lab`, `Weekly live Q&A`],
-  [2, `Checkpoint`, `Missions before continuing`]
+  [2, `Month 1`, `3 clients, $939 collected`, 'six-months'],
+  [2, `Month 3`, `Outsourced to learn`, 'lessons3'],
+  [2, `Month 5`, `Paused acquisition, $28 profit`, 'lessons3'],
+  [2, `Month 6`, `$21,467 collected`, 'six-months'],
+  [2, `Launch Lab`, `Weekly live Q&A`, 'community'],
+  [2, `Checkpoint`, `Missions before continuing`, 'community']
 );
 
 LISTS.push(
-  { u: [2], title: `Three things to do in the community`, items: [[`Find Launch Lab sessions in the calendar`, [`launch lab`, `calendar`, `live`]], [`Learn how the classroom works`, [`classroom`, `navigate`]], [`Be active and engaged`, [`active`, `engage`, `post`, `community`]]] },
-  { u: [2], title: `LaunchPad's three big lessons`, items: [[`Start sooner`, [`start`, `sooner`, `day three`, `getting ready`]], [`Never pause acquisition to learn fulfillment`, [`pause`, `acquisition`]], [`Outsourcing to learn costs profit`, [`outsourc`]]] }
+  { u: [2], title: `Three things to do in the community`, items: [[`Find Launch Lab sessions in the calendar`, [`launch lab`, `calendar`, `live`]], [`Learn how the classroom works`, [`classroom`, `navigate`]], [`Be active and engaged`, [`active`, `engage`, `post`, `community`]]], c: 'community' },
+  { u: [2], title: `LaunchPad's three big lessons`, items: [[`Start sooner`, [`start`, `sooner`, `day three`, `getting ready`]], [`Never pause acquisition to learn fulfillment`, [`pause`, `acquisition`]], [`Outsourcing to learn costs profit`, [`outsourc`]]], c: 'lessons3' }
 );
 
 HOOKS.push(
-  { u: 2, t: `Month 5`, h: `Stop dialing, stop eating.`, w: `Pausing acquisition to work on fulfillment dropped LaunchPad to **$28** of profit. Keep acquiring; learn fulfillment through reps.` }
+  { u: 2, t: `Month 5`, h: `Stop dialing, stop eating.`, w: `Pausing acquisition to work on fulfillment dropped LaunchPad to **$28** of profit. Keep acquiring; learn fulfillment through reps.`, c: 'lessons3' }
 );
 
 /* ======================================================================
@@ -275,7 +275,7 @@ LESSONS[3] = { intro: 'The founder\'s biggest claim: if you want to get better a
     chk: ['Which teacher focuses on the voice, and which on charisma as a system?', 'Vinh Giang: the voice (vocal foundations). Vanessa Van Edwards: charisma (warmth and competence).'] },
 
   { h: 'Warmth + competence = charisma', t: [
-    'Vanessa Van Edwards\'s core idea (from research by Dr. Susan Fiske): **charisma is a mix of warmth and competence**, and the two make up about **82%** of the impressions people form of you.',
+    'Vanessa Van Edwards\'s core idea (built on psychology research by Susan Fiske and others): **charisma is a mix of warmth and competence**, and the two make up about **82%** of the impressions people form of you. (That number comes from a 1998 study by Bogdan Wojciszke\'s team.)',
     '- **Warmth** says: I like you, you can trust me. (Trust, likability, friendliness.)',
     '- **Competence** says: I know what I am talking about, you can rely on me. (Power, reliability, capability.)',
     'If you only have one: **competence without warmth** makes people **suspicious** of you (they push back on your numbers, you cannot close). **Warmth without competence** makes you seem nice but not credible. **Low on both** is the danger zone: people cannot trust you or work with you. That is "the curse of very smart people," who assume their ideas will speak for themselves. Vanessa\'s example: the Ring founder on Shark Tank relied only on his ideas and numbers and did not get a deal.',
@@ -286,56 +286,56 @@ LESSONS[3] = { intro: 'The founder\'s biggest claim: if you want to get better a
 ]};
 
 CARDS.push(
-  [3, 'What is sales?', 'A transfer of belief, emotion, and energy onto another person.'],
-  [3, 'What separates salespeople?', 'Their level of delivery, which comes down to communication skills.'],
-  [3, 'What business owners want', 'A human who genuinely understands their problem and can help, not a salesperson.'],
-  [3, 'Why not outsource setting and closing early?', 'You lose 20 to 40% of profit and skip building the most important skill.'],
-  [3, 'Vinh Giang', 'Communication coach and former magician; teaches the five vocal foundations.'],
-  [3, 'Vanessa Van Edwards', 'Behavioral scientist; teaches charisma as a learnable system (warmth + competence).'],
-  [3, 'Charisma', 'Warmth + competence, signaled together.'],
-  [3, 'Warmth signals', 'I like you; you can trust me.'],
-  [3, 'Competence signals', 'I know what I am talking about; you can rely on me.'],
-  [3, 'Competence without warmth', 'People feel suspicious and push back.'],
-  [3, 'Warmth without competence', 'People like you but do not take you seriously.'],
-  [3, 'How to use your lean', 'Find whether you lean warmth or competence, then train the other.']
+  [3, 'What is sales?', 'A transfer of belief, emotion, and energy onto another person.', 'belief'],
+  [3, 'What separates salespeople?', 'Their level of delivery, which comes down to communication skills.', 'belief'],
+  [3, 'What business owners want', 'A human who genuinely understands their problem and can help, not a salesperson.', 'belief'],
+  [3, 'Why not outsource setting and closing early?', 'You lose 20 to 40% of profit and skip building the most important skill.', 'own-selling'],
+  [3, 'Vinh Giang', 'Communication coach and former magician; teaches the five vocal foundations.', 'teachers'],
+  [3, 'Vanessa Van Edwards', 'Behavioral scientist; teaches charisma as a learnable system (warmth + competence).', 'teachers'],
+  [3, 'Charisma', 'Warmth + competence, signaled together.', 'warmth-comp'],
+  [3, 'Warmth signals', 'I like you; you can trust me.', 'warmth-comp'],
+  [3, 'Competence signals', 'I know what I am talking about; you can rely on me.', 'warmth-comp'],
+  [3, 'Competence without warmth', 'People feel suspicious and push back.', 'warmth-comp'],
+  [3, 'Warmth without competence', 'People like you but do not take you seriously.', 'warmth-comp'],
+  [3, 'How to use your lean', 'Find whether you lean warmth or competence, then train the other.', 'warmth-comp']
 );
 
 QS.push(
-  [3, 'According to the course, sales is:', ['a transfer of belief, emotion, and energy', 'a script you memorize', 'mostly about price', 'luck plus volume'], 'Delivery is what transfers it.'],
-  [3, 'Why does the course say not to outsource closing at the start?', ['You lose 20 to 40% of profit and the chance to build the skill', 'Closers are illegal', 'Clients refuse to talk to closers', 'GHL does not allow it'], 'Two reasons: money and skill.'],
-  [3, 'Charisma, per Vanessa Van Edwards, is:', ['warmth plus competence', 'confidence plus volume', 'humor plus looks', 'something you are born with'], 'Both together.'],
-  [3, 'Someone with high competence but low warmth tends to make people feel:', ['suspicious', 'relaxed', 'bored', 'sorry for them'], 'They push back and do not trust.'],
-  [3, 'Someone with high warmth but low competence comes across as:', ['nice but not credible', 'intimidating', 'suspicious', 'cold'], 'People like them but do not rely on them.'],
-  [3, 'If you lean competence, the course says to:', ['study and practice warmth', 'double down on competence', 'avoid sales', 'talk louder'], 'Train the side you lack.'],
-  [3, 'Which teacher should you watch for the five vocal foundations?', ['Vinh Giang', 'Vanessa Van Edwards', 'Alex Hormozi', 'Jeremy Miner'], 'His "five vocal foundations" video.']
+  [3, 'According to the course, sales is:', ['a transfer of belief, emotion, and energy', 'a script you memorize', 'mostly about price', 'luck plus volume'], 'Delivery is what transfers it.', 'belief'],
+  [3, 'Why does the course say not to outsource closing at the start?', ['You lose 20 to 40% of profit and the chance to build the skill', 'Closers are illegal', 'Clients refuse to talk to closers', 'GHL does not allow it'], 'Two reasons: money and skill.', 'own-selling'],
+  [3, 'Charisma, per Vanessa Van Edwards, is:', ['warmth plus competence', 'confidence plus volume', 'humor plus looks', 'something you are born with'], 'Both together.', 'warmth-comp'],
+  [3, 'Someone with high competence but low warmth tends to make people feel:', ['suspicious', 'relaxed', 'bored', 'sorry for them'], 'They push back and do not trust.', 'warmth-comp'],
+  [3, 'Someone with high warmth but low competence comes across as:', ['nice but not credible', 'intimidating', 'suspicious', 'cold'], 'People like them but do not rely on them.', 'warmth-comp'],
+  [3, 'If you lean competence, the course says to:', ['study and practice warmth', 'double down on competence', 'avoid sales', 'talk louder'], 'Train the side you lack.', 'warmth-comp*'],
+  [3, 'Which teacher should you watch for the five vocal foundations?', ['Vinh Giang', 'Vanessa Van Edwards', 'Alex Hormozi', 'Jeremy Miner'], 'His "five vocal foundations" video.', 'teachers']
 );
 
 TF.push(
-  [3, `Business owners prefer talking to a polished salesperson.`, false, `They want a human who understands their problem.`],
-  [3, `Charisma is something you're born with and can't learn.`, false, `Vanessa Van Edwards teaches it as a skill.`],
-  [3, `Too much warmth can hurt how competent you seem.`, true, `Constant nodding and laughing can read as not credible.`],
-  [3, `Warmth and competence together make up most first impressions.`, true, `About 82% in the research Vanessa cites.`]
+  [3, `Business owners prefer talking to a polished salesperson.`, false, `They want a human who understands their problem.`, 'belief'],
+  [3, `Charisma is something you're born with and can't learn.`, false, `Vanessa Van Edwards teaches it as a skill.`, 'teachers'],
+  [3, `Too much warmth can hurt how competent you seem.`, true, `Constant nodding and laughing can read as not credible.`, 'warmth-comp'],
+  [3, `Warmth and competence together make up most first impressions.`, true, `About 82% in the research Vanessa cites.`, 'warmth-comp']
 );
 
 CLOZE.push(
-  [3, `Sales is a transfer of belief, emotion, and ___.`, [`energy`]],
-  [3, `Charisma = warmth + ___.`, [`competence`]],
-  [3, `The only difference between salespeople is their level of ___.`, [`delivery`]]
+  [3, `Sales is a transfer of belief, emotion, and ___.`, [`energy`], 'belief'],
+  [3, `Charisma = warmth + ___.`, [`competence`], 'warmth-comp'],
+  [3, `The only difference between salespeople is their level of ___.`, [`delivery`], 'belief']
 );
 
 MATCH.push(
-  [3, `Warmth`, `I like you, trust me`],
-  [3, `Competence`, `I know my stuff, rely on me`],
-  [3, `Vinh Giang`, `Five vocal foundations`],
-  [3, `Vanessa Van Edwards`, `Charisma as a system`]
+  [3, `Warmth`, `I like you, trust me`, 'warmth-comp'],
+  [3, `Competence`, `I know my stuff, rely on me`, 'warmth-comp'],
+  [3, `Vinh Giang`, `Five vocal foundations`, 'teachers'],
+  [3, `Vanessa Van Edwards`, `Charisma as a system`, 'teachers']
 );
 
 SORTS.push(
-  { u: [3, 5], title: `Warmth signal or competence signal?`, b: [`Warmth`, `Competence`], items: [[`Smiling, friendly face`, 0], [`Steeple hand gesture`, 1], [`Body angled toward the person`, 0], [`Downward inflection when stating your price`, 1], [`Eye contact at the end of your sentence`, 1], [`Slow, interested nod`, 0], [`Shoulders down, ears far from shoulders`, 1], [`Head tilt while listening`, 0]] }
+  { u: [3, 5], title: `Warmth signal or competence signal?`, b: [`Warmth`, `Competence`], items: [[`Smiling, friendly face`, 0], [`Steeple hand gesture`, 1], [`Body angled toward the person`, 0], [`Downward inflection when stating your price`, 1], [`Eye contact at the end of your sentence`, 1], [`Slow, interested nod`, 0], [`Shoulders down, ears far from shoulders`, 1], [`Head tilt while listening`, 0]], c: 'power-cues' }
 );
 
 HOOKS.push(
-  { u: 3, t: `Charisma`, h: `Like me and lean on me.`, w: `**Warmth** = they like you and trust you. **Competence** = they can lean on you. You need both.` }
+  { u: 3, t: `Charisma`, h: `Like me and lean on me.`, w: `**Warmth** = they like you and trust you. **Competence** = they can lean on you. You need both.`, c: 'warmth-comp' }
 );
 
 /* ======================================================================
@@ -390,79 +390,79 @@ LESSONS[4] = { intro: 'Your voice is an instrument, not a tool. Most people only
 ]};
 
 CARDS.push(
-  [4, 'Voice as an instrument', 'A tool you use; an instrument you play. Most people play one or two keys.'],
-  [4, 'Is your voice "natural"?', 'No. It is a set of habits you copied as a child, so it can change.'],
-  [4, 'The five vocal foundations', 'Rate of speech, volume, pitch/melody, tonality, pausing.'],
-  [4, 'Rate of speech', 'How fast you talk. Slow down to highlight; aim around 150 to 180 words per minute.'],
-  [4, 'Volume', 'How loud. Carries the other foundations. Highlight by going louder or quiet.'],
-  [4, 'Pitch / melody', 'High and low notes in your voice. More melody = more memorable.'],
-  [4, 'Tonality', 'The emotion under your words. Your face is the remote control.'],
-  [4, 'Pausing', 'Intensifies the emotion before it and gives the listener time to process.'],
-  [4, 'Sing-song voice', 'Repeating the same melody pattern. Sounds scripted.'],
-  [4, 'Three quick changes', 'More volume, more melody, bigger hand gestures.'],
-  [4, 'Record and review', 'Record 5 minutes impromptu, wait a day, review audio only, video only, then a transcript.'],
-  [4, 'How to remove filler words', 'Replace them with a pause.'],
-  [4, '12-week plan', 'One focus per week; record and review; repeat until it changes.'],
-  [4, 'Siren technique', 'Read sliding low to high and back to expand your range.'],
-  [4, 'Lip trills', 'Cheeks pushed in, "brrr" through a song to wake up your voice.'],
-  [4, 'Neutral ears', 'Strangers with no idea how you normally sound: safe practice partners.'],
-  [4, 'Why your recorded voice sounds odd', 'You usually hear yourself through bone (deeper); others hear you through air.'],
-  [4, 'High "retail" voice on a cold call', 'Sounds salesy and triggers sales resistance.']
+  [4, 'Voice as an instrument', 'A tool you use; an instrument you play. Most people play one or two keys.', 'instrument'],
+  [4, 'Is your voice "natural"?', 'No. It is a set of habits you copied as a child, so it can change.', 'instrument'],
+  [4, 'The five vocal foundations', 'Rate of speech, volume, pitch/melody, tonality, pausing.', 'foundations'],
+  [4, 'Rate of speech', 'How fast you talk. Slow down to highlight; aim around 150 to 180 words per minute.', 'foundations'],
+  [4, 'Volume', 'How loud. Carries the other foundations. Highlight by going louder or quiet.', 'foundations'],
+  [4, 'Pitch / melody', 'High and low notes in your voice. More melody = more memorable.', 'foundations'],
+  [4, 'Tonality', 'The emotion under your words. Your face is the remote control.', 'foundations'],
+  [4, 'Pausing', 'Intensifies the emotion before it and gives the listener time to process.', 'foundations'],
+  [4, 'Sing-song voice', 'Repeating the same melody pattern. Sounds scripted.', 'foundations'],
+  [4, 'Three quick changes', 'More volume, more melody, bigger hand gestures.', 'instrument'],
+  [4, 'Record and review', 'Record 5 minutes impromptu, wait a day, review audio only, video only, then a transcript.', 'record'],
+  [4, 'How to remove filler words', 'Replace them with a pause.', 'record'],
+  [4, '12-week plan', 'One focus per week; record and review; repeat until it changes.', 'record'],
+  [4, 'Siren technique', 'Read sliding low to high and back to expand your range.', 'drills'],
+  [4, 'Lip trills', 'Cheeks pushed in, "brrr" through a song to wake up your voice.', 'drills'],
+  [4, 'Neutral ears', 'Strangers with no idea how you normally sound: safe practice partners.', 'drills'],
+  [4, 'Why your recorded voice sounds odd', 'You usually hear yourself through bone (deeper); others hear you through air.', 'record'],
+  [4, 'High "retail" voice on a cold call', 'Sounds salesy and triggers sales resistance.', 'pitch-gender']
 );
 
 QS.push(
-  [4, 'Which is NOT one of the five vocal foundations?', ['Accent', 'Rate of speech', 'Volume', 'Pausing'], 'The five: rate, volume, pitch/melody, tonality, pausing.'],
-  [4, 'To highlight an important point with rate of speech, you should:', ['slow down', 'speed up', 'stay at your default', 'whisper it fast'], 'Slowing down creates an auditory highlight.'],
-  [4, 'Vinh says the "remote control" for your tonality is your:', ['facial expression', 'hands', 'microphone', 'breathing'], 'Change your face and the emotion comes through.'],
-  [4, 'What does a pause do?', ['Intensifies the emotion before it and gives time to process', 'Signals you forgot your script', 'Invites interruption every time', 'Lowers your credibility'], 'Get comfortable with silence.'],
-  [4, 'Which "too much" problem makes someone seem aggressive or arrogant?', ['Too much volume without the other foundations', 'Too many pauses', 'Too much melody', 'Speaking too slowly'], 'Volume needs the others to balance it.'],
-  [4, 'A comfortable speaking rate is roughly:', ['150 to 180 words per minute', '60 to 90', '220 to 260', '300+'], 'Above about 210 is too fast.'],
-  [4, 'In record and review, what do you do right after recording?', ['Wait a day', 'Watch it immediately', 'Delete it', 'Post it'], 'Time makes you less harsh on yourself.'],
-  [4, 'The three review passes are:', ['audio only, video muted, transcript', 'watch twice, then post', 'audio, then ask a friend, then retake', 'transcript only'], 'Each pass shows different habits.'],
-  [4, 'After record and review shows 20 problems, Vinh says:', ['pick one and work on it for a week', 'fix all 20 at once', 'hire a coach first', 'record more until it feels better'], 'One focus per week, 12-week plan.'],
-  [4, 'Why practice new behaviors on "neutral ears"?', ['No one there expects you to sound a certain way', 'They give better feedback', 'It is quieter', 'They are potential clients'], 'Less judgment helps new habits stick.'],
-  [4, 'A man who stays low and flat the entire call should try:', ['lifting his pitch a little at the end of some sentences', 'speaking louder only', 'speeding up', 'whispering'], 'Adds friendliness and warmth.']
+  [4, 'Which is NOT one of the five vocal foundations?', ['Accent', 'Rate of speech', 'Volume', 'Pausing'], 'The five: rate, volume, pitch/melody, tonality, pausing.', 'foundations'],
+  [4, 'To highlight an important point with rate of speech, you should:', ['slow down', 'speed up', 'stay at your default', 'whisper it fast'], 'Slowing down creates an auditory highlight.', 'foundations'],
+  [4, 'Vinh says the "remote control" for your tonality is your:', ['facial expression', 'hands', 'microphone', 'breathing'], 'Change your face and the emotion comes through.', 'foundations'],
+  [4, 'What does a pause do?', ['Intensifies the emotion before it and gives time to process', 'Signals you forgot your script', 'Invites interruption every time', 'Lowers your credibility'], 'Get comfortable with silence.', 'foundations'],
+  [4, 'Which "too much" problem makes someone seem aggressive or arrogant?', ['Too much volume without the other foundations', 'Too many pauses', 'Too much melody', 'Speaking too slowly'], 'Volume needs the others to balance it.', 'foundations'],
+  [4, 'A comfortable speaking rate is roughly:', ['150 to 180 words per minute', '60 to 90', '220 to 260', '300+'], 'Above about 210 is too fast.', 'foundations'],
+  [4, 'In record and review, what do you do right after recording?', ['Wait a day', 'Watch it immediately', 'Delete it', 'Post it'], 'Time makes you less harsh on yourself.', 'record'],
+  [4, 'The three review passes are:', ['audio only, video muted, transcript', 'watch twice, then post', 'audio, then ask a friend, then retake', 'transcript only'], 'Each pass shows different habits.', 'record'],
+  [4, 'After record and review shows 20 problems, Vinh says:', ['pick one and work on it for a week', 'fix all 20 at once', 'hire a coach first', 'record more until it feels better'], 'One focus per week, 12-week plan.', 'record'],
+  [4, 'Why practice new behaviors on "neutral ears"?', ['No one there expects you to sound a certain way', 'They give better feedback', 'It is quieter', 'They are potential clients'], 'Less judgment helps new habits stick.', 'drills'],
+  [4, 'A man who stays low and flat the entire call should try:', ['lifting his pitch a little at the end of some sentences', 'speaking louder only', 'speeding up', 'whispering'], 'Adds friendliness and warmth.', 'pitch-gender*']
 );
 
 TF.push(
-  [4, `Your current voice is the natural one you were born with.`, false, `It is a set of habits copied from people you admired as a kid.`],
-  [4, `Anything you do by default stops being effective.`, true, `Variety is what makes the foundations work.`],
-  [4, `You can highlight a point by suddenly going quiet.`, true, `Volume highlights work both ways.`],
-  [4, `When nervous, most people slow down.`, false, `They speed up.`],
-  [4, `Replacing "um" with a short pause is a good habit.`, true, `That is how Vinh says to remove filler words.`],
-  [4, `Introverts can't become good communicators.`, false, `Introversion is about where you get energy, not skill.`]
+  [4, `Your current voice is the natural one you were born with.`, false, `It is a set of habits copied from people you admired as a kid.`, 'instrument'],
+  [4, `Anything you do by default stops being effective.`, true, `Variety is what makes the foundations work.`, 'foundations'],
+  [4, `You can highlight a point by suddenly going quiet.`, true, `Volume highlights work both ways.`, 'foundations'],
+  [4, `When nervous, most people slow down.`, false, `They speed up.`, 'foundations'],
+  [4, `Replacing "um" with a short pause is a good habit.`, true, `That is how Vinh says to remove filler words.`, 'record'],
+  [4, `Introverts can't become good communicators.`, false, `Introversion is about where you get energy, not skill.`, 'instrument']
 );
 
 CLOZE.push(
-  [4, `Your face is the remote control for your ___.`, [`tonality`, `tone`]],
-  [4, `Record, wait a day, then ___.`, [`review`]],
-  [4, `The five foundations: rate, volume, pitch, tonality, and ___.`, [`pausing`, `pause`]],
-  [4, `Reading low to high and back to expand range is the ___ technique.`, [`siren`]],
-  [4, `Strangers with no idea how you normally sound are ___ ears.`, [`neutral`]]
+  [4, `Your face is the remote control for your ___.`, [`tonality`, `tone`], 'foundations'],
+  [4, `Record, wait a day, then ___.`, [`review`], 'record'],
+  [4, `The five foundations: rate, volume, pitch, tonality, and ___.`, [`pausing`, `pause`], 'foundations'],
+  [4, `Reading low to high and back to expand range is the ___ technique.`, [`siren`], 'drills'],
+  [4, `Strangers with no idea how you normally sound are ___ ears.`, [`neutral`], 'drills']
 );
 
 MATCH.push(
-  [4, `Rate of speech`, `Slow down to highlight`],
-  [4, `Volume`, `Carries all the others`],
-  [4, `Melody`, `Makes you memorable`],
-  [4, `Tonality`, `Emotion under the words`],
-  [4, `Pausing`, `Lets the point land`],
-  [4, `Lip trills`, `Voice warm-up`]
+  [4, `Rate of speech`, `Slow down to highlight`, 'foundations'],
+  [4, `Volume`, `Carries all the others`, 'foundations'],
+  [4, `Melody`, `Makes you memorable`, 'foundations'],
+  [4, `Tonality`, `Emotion under the words`, 'foundations'],
+  [4, `Pausing`, `Lets the point land`, 'foundations'],
+  [4, `Lip trills`, `Voice warm-up`, 'drills']
 );
 
 SORTS.push(
-  { u: [4], title: `Which vocal foundation is this about?`, b: [`Rate`, `Volume`, `Pitch/melody`, `Tonality`, `Pausing`], items: [[`Talking fast when excited, slow for the key line`, 0], [`Going quiet to make people lean in`, 1], [`Avoiding a sing-song receptionist pattern`, 2], [`Smiling so the warmth comes through`, 3], [`Silence after stating your price`, 4], [`Speaking at a 3 out of 10 the whole call`, 1], [`Lifting your voice slightly at the end of a sentence`, 2], [`Making a confused face so you sound confused`, 3]] }
+  { u: [4], title: `Which vocal foundation is this about?`, b: [`Rate`, `Volume`, `Pitch/melody`, `Tonality`, `Pausing`], items: [[`Talking fast when excited, slow for the key line`, 0], [`Going quiet to make people lean in`, 1], [`Avoiding a sing-song receptionist pattern`, 2], [`Smiling so the warmth comes through`, 3], [`Silence after stating your price`, 4], [`Speaking at a 3 out of 10 the whole call`, 1], [`Lifting your voice slightly at the end of a sentence`, 2], [`Making a confused face so you sound confused`, 3]], c: 'foundations' }
 );
 
 LISTS.push(
-  { u: [4], title: `The five vocal foundations`, items: [[`Rate of speech`, [`rate`, `speed`, `pace`]], [`Volume`, [`volume`, `loud`]], [`Pitch / melody`, [`pitch`, `melody`]], [`Tonality`, [`tonal`, `tone`, `emotion`]], [`Pausing`, [`paus`, `silence`]]] },
-  { u: [4], title: `Three ways to review your recording`, items: [[`Audio only (phone face down)`, [`audio`, `listen`, `sound`]], [`Video only, muted`, [`video`, `mute`, `watch`]], [`Transcript`, [`transcri`, `text`]]] }
+  { u: [4], title: `The five vocal foundations`, items: [[`Rate of speech`, [`rate`, `speed`, `pace`]], [`Volume`, [`volume`, `loud`]], [`Pitch / melody`, [`pitch`, `melody`]], [`Tonality`, [`tonal`, `tone`, `emotion`]], [`Pausing`, [`paus`, `silence`]]], c: 'foundations' },
+  { u: [4], title: `Three ways to review your recording`, items: [[`Audio only (phone face down)`, [`audio`, `listen`, `sound`]], [`Video only, muted`, [`video`, `mute`, `watch`]], [`Transcript`, [`transcri`, `text`]]], c: 'record' }
 );
 
 HOOKS.push(
-  { u: 4, t: `The five vocal foundations`, h: `"Really Valuable People Tune Pianos."`, w: `**R**ate, **V**olume, **P**itch, **T**onality, **P**ausing. Your voice is the piano.` },
-  { u: 4, t: `Highlighting`, h: `Slow it, drop it, hold it.`, w: `To make a line land: **slow** your rate, **drop** your volume (or raise it), and **hold** a pause after it.` },
-  { u: 4, t: `Record and review`, h: `Ears, eyes, words.`, w: `Review your recording with your **ears** (audio only), your **eyes** (muted video), then the **words** (transcript).` }
+  { u: 4, t: `The five vocal foundations`, h: `"Really Valuable People Tune Pianos."`, w: `**R**ate, **V**olume, **P**itch, **T**onality, **P**ausing. Your voice is the piano.`, c: 'foundations' },
+  { u: 4, t: `Highlighting`, h: `Slow it, drop it, hold it.`, w: `To make a line land: **slow** your rate, **drop** your volume (or raise it), and **hold** a pause after it.`, c: 'foundations' },
+  { u: 4, t: `Record and review`, h: `Ears, eyes, words.`, w: `Review your recording with your **ears** (audio only), your **eyes** (muted video), then the **words** (transcript).`, c: 'record' }
 );
 
 /* ======================================================================
@@ -509,71 +509,71 @@ LESSONS[5] = { intro: 'Communication is not only verbal. This unit covers hand g
 ]};
 
 CARDS.push(
-  [5, 'Power Sphere', 'The space between your belly button and eyes. Gesture inside it, out to its edges.'],
-  [5, 'Executive presence', 'Vocal presence + physical presence.'],
-  [5, 'Placator gesture', 'Palms up and out: open and non-threatening.'],
-  [5, 'Leveler gesture', 'Palms down: authority and control.'],
-  [5, 'Blamer gesture', 'Pointing. Soften it to an all-fingers point.'],
-  [5, 'Computer gesture', 'Arm across, hand at chin, head tilt: "I\'m processing."'],
-  [5, 'Distractor gesture', 'A clap and quick movement: a pattern break to regain attention.'],
-  [5, 'Steeple', 'Fingertips together in a relaxed triangle. Top-rated leader gesture.'],
-  [5, 'Earlobe-to-shoulder distance', 'Keep it big: shoulders down, chin level. Small = anxious.'],
-  [5, 'Ideal eye contact', '60 to 70% of the conversation, landing at the end of your sentences.'],
-  [5, 'Lower lid flex', 'Slightly tightened lower eyelids = focus. If they do it, check for confusion or skepticism.'],
-  [5, 'Downward inflection', 'End statements going down. An upward ending sounds like a question.'],
-  [5, 'Asking your price', 'An upward inflection on your price invites negotiation.'],
-  [5, 'Accidental question inflection', 'A statement that rises at the end. Makes listeners scrutinize you; liars tend to do it.'],
-  [3, 'Danger zone', 'Low warmth and low competence: people cannot trust you or work with you.'],
-  [5, 'Slow nod vs fast nod', 'Slow: tell me more. Fast: hurry up, I want to talk.'],
-  [5, 'Zoom framing', 'Show your torso and hands, not just a close-up of your face.'],
-  [5, 'Third form of generosity', 'Energy (after money and time).']
+  [5, 'Power Sphere', 'The space between your belly button and eyes. Gesture inside it, out to its edges.', 'gestures'],
+  [5, 'Executive presence', 'Vocal presence + physical presence.', 'gestures'],
+  [5, 'Placator gesture', 'Palms up and out: open and non-threatening.', 'gestures'],
+  [5, 'Leveler gesture', 'Palms down: authority and control.', 'gestures'],
+  [5, 'Blamer gesture', 'Pointing. Soften it to an all-fingers point.', 'gestures'],
+  [5, 'Computer gesture', 'Arm across, hand at chin, head tilt: "I\'m processing."', 'gestures'],
+  [5, 'Distractor gesture', 'A clap and quick movement: a pattern break to regain attention.', 'gestures'],
+  [5, 'Steeple', 'Fingertips together in a relaxed triangle. Top-rated leader gesture.', 'power-cues'],
+  [5, 'Earlobe-to-shoulder distance', 'Keep it big: shoulders down, chin level. Small = anxious.', 'power-cues'],
+  [5, 'Ideal eye contact', '60 to 70% of the conversation, landing at the end of your sentences.', 'power-cues'],
+  [5, 'Lower lid flex', 'Slightly tightened lower eyelids = focus. If they do it, check for confusion or skepticism.', 'power-cues'],
+  [5, 'Downward inflection', 'End statements going down. An upward ending sounds like a question.', 'power-cues'],
+  [5, 'Asking your price', 'An upward inflection on your price invites negotiation.', 'power-cues'],
+  [5, 'Accidental question inflection', 'A statement that rises at the end. Makes listeners scrutinize you; liars tend to do it.', 'power-cues'],
+  [3, 'Danger zone', 'Low warmth and low competence: people cannot trust you or work with you.', 'warmth-comp'],
+  [5, 'Slow nod vs fast nod', 'Slow: tell me more. Fast: hurry up, I want to talk.', 'warmth-cues'],
+  [5, 'Zoom framing', 'Show your torso and hands, not just a close-up of your face.', 'zoom'],
+  [5, 'Third form of generosity', 'Energy (after money and time).', 'zoom']
 );
 
 QS.push(
-  [5, 'Where should your hand gestures mostly happen?', ['Between your belly button and your eyes', 'Below your waist', 'Above your head', 'Out of view'], 'The Power Sphere.'],
-  [5, 'Which gesture signals authority?', ['Leveler (palms down)', 'Placator (palms up)', 'Computer', 'Distractor'], 'Palms down.'],
-  [5, 'When a listener hears a statement that sounds like a question, their brain switches from listening to:', ['scrutinizing', 'agreeing', 'relaxing', 'daydreaming'], 'It wonders why you asked. In Vanessa\'s lab, liars tended to "ask" their lies.'],
-  [3, 'Someone low on both warmth and competence is in the:', ['danger zone', 'trust zone', 'power zone', 'friend zone'], 'People cannot trust them or work with them.'],
-  [5, 'The top-rated hand gesture leaders make, per Vanessa Van Edwards:', ['The steeple', 'Crossed arms', 'Hands in pockets', 'Pointing'], 'Keep it still.'],
-  [5, 'Ideal eye contact is about:', ['60 to 70% of the conversation', '100%', '30%', '90%'], 'Over 70% feels territorial.'],
-  [5, 'You state your price and your voice rises at the end. What happens?', ['It sounds like a question and invites negotiation', 'It sounds confident', 'It sounds warmer and closes faster', 'Nothing'], 'Use a downward inflection.'],
-  [5, 'A prospect does a lower lid flex while you explain your offer. Best move:', ['Check for confusion or skepticism before moving on', 'Talk faster', 'Ignore it', 'End the call'], 'Ask if it makes sense or if they have questions.'],
-  [5, 'On Zoom, Vinh recommends:', ['bringing a bigger version of yourself', 'staying very calm and flat', 'turning the camera off', 'sitting as close to the camera as possible'], 'Webcams flatten your foundations.'],
-  [5, 'High shoulders close to your ears signal:', ['anxiety', 'confidence', 'warmth', 'authority'], 'Keep the distance big.']
+  [5, 'Where should your hand gestures mostly happen?', ['Between your belly button and your eyes', 'Below your waist', 'Above your head', 'Out of view'], 'The Power Sphere.', 'gestures'],
+  [5, 'Which gesture signals authority?', ['Leveler (palms down)', 'Placator (palms up)', 'Computer', 'Distractor'], 'Palms down.', 'gestures'],
+  [5, 'When a listener hears a statement that sounds like a question, their brain switches from listening to:', ['scrutinizing', 'agreeing', 'relaxing', 'daydreaming'], 'It wonders why you asked. In Vanessa\'s lab, liars tended to "ask" their lies.', 'power-cues'],
+  [3, 'Someone low on both warmth and competence is in the:', ['danger zone', 'trust zone', 'power zone', 'friend zone'], 'People cannot trust them or work with them.', 'warmth-comp'],
+  [5, 'The top-rated hand gesture leaders make, per Vanessa Van Edwards:', ['The steeple', 'Crossed arms', 'Hands in pockets', 'Pointing'], 'Keep it still.', 'power-cues'],
+  [5, 'Ideal eye contact is about:', ['60 to 70% of the conversation', '100%', '30%', '90%'], 'Over 70% feels territorial.', 'power-cues'],
+  [5, 'You state your price and your voice rises at the end. What happens?', ['It sounds like a question and invites negotiation', 'It sounds confident', 'It sounds warmer and closes faster', 'Nothing'], 'Use a downward inflection.', 'power-cues*'],
+  [5, 'A prospect does a lower lid flex while you explain your offer. Best move:', ['Check for confusion or skepticism before moving on', 'Talk faster', 'Ignore it', 'End the call'], 'Ask if it makes sense or if they have questions.', 'power-cues*'],
+  [5, 'On Zoom, Vinh recommends:', ['bringing a bigger version of yourself', 'staying very calm and flat', 'turning the camera off', 'sitting as close to the camera as possible'], 'Webcams flatten your foundations.', 'zoom'],
+  [5, 'High shoulders close to your ears signal:', ['anxiety', 'confidence', 'warmth', 'authority'], 'Keep the distance big.', 'power-cues']
 );
 
 TF.push(
-  [5, `A monotone voice often comes from a monotone body.`, true, `Move your body and your voice changes.`],
-  [5, `More eye contact is always better.`, false, `Over 70% feels territorial; aim for 60 to 70%.`],
-  [5, `Keeping your elbows pinned to your sides adds presence.`, false, `Get your elbows off your sides and use the Power Sphere.`],
-  [5, `A fast nod tells the speaker you want them to keep going.`, false, `A fast nod means hurry up; a slow nod means tell me more.`],
-  [5, `On video, people should be able to see your torso and hands.`, true, `It is more comfortable and lets you gesture.`]
+  [5, `A monotone voice often comes from a monotone body.`, true, `Move your body and your voice changes.`, 'gestures'],
+  [5, `More eye contact is always better.`, false, `Over 70% feels territorial; aim for 60 to 70%.`, 'power-cues'],
+  [5, `Keeping your elbows pinned to your sides adds presence.`, false, `Get your elbows off your sides and use the Power Sphere.`, 'gestures'],
+  [5, `A fast nod tells the speaker you want them to keep going.`, false, `A fast nod means hurry up; a slow nod means tell me more.`, 'warmth-cues'],
+  [5, `On video, people should be able to see your torso and hands.`, true, `It is more comfortable and lets you gesture.`, 'zoom']
 );
 
 CLOZE.push(
-  [5, `Fingertips together in a relaxed triangle is the ___.`, [`steeple`]],
-  [5, `End statements with a ___ inflection.`, [`downward`, `down`, `falling`]],
-  [5, `The space between your belly button and your eyes is the Power ___.`, [`sphere`]],
-  [5, `Palms facing down is the ___ gesture.`, [`leveler`, `leveller`]]
+  [5, `Fingertips together in a relaxed triangle is the ___.`, [`steeple`], 'power-cues'],
+  [5, `End statements with a ___ inflection.`, [`downward`, `down`, `falling`], 'power-cues'],
+  [5, `The space between your belly button and your eyes is the Power ___.`, [`sphere`], 'gestures'],
+  [5, `Palms facing down is the ___ gesture.`, [`leveler`, `leveller`], 'gestures']
 );
 
 MATCH.push(
-  [5, `Placator`, `Palms up, open`],
-  [5, `Leveler`, `Palms down, authority`],
-  [5, `Computer`, `Hand at chin, processing`],
-  [5, `Distractor`, `Pattern break`],
-  [5, `Steeple`, `Top leader gesture`],
-  [5, `Lower lid flex`, `Focus or skepticism`]
+  [5, `Placator`, `Palms up, open`, 'gestures'],
+  [5, `Leveler`, `Palms down, authority`, 'gestures'],
+  [5, `Computer`, `Hand at chin, processing`, 'gestures'],
+  [5, `Distractor`, `Pattern break`, 'gestures'],
+  [5, `Steeple`, `Top leader gesture`, 'power-cues'],
+  [5, `Lower lid flex`, `Focus or skepticism`, 'power-cues']
 );
 
 LISTS.push(
-  { u: [5], title: `Five foundational hand gestures`, items: [[`Placator`, [`placat`]], [`Leveler`, [`level`]], [`Blamer`, [`blam`]], [`Computer`, [`computer`]], [`Distractor`, [`distract`]]] },
-  { u: [5], title: `Five competence (power) cues`, items: [[`Steeple`, [`steeple`]], [`Earlobe-to-shoulder distance`, [`shoulder`, `earlobe`]], [`Eye contact at the end of sentences`, [`eye`]], [`Lower lid flex`, [`lid`]], [`Downward inflection`, [`inflection`, `downward`]]] }
+  { u: [5], title: `Five foundational hand gestures`, items: [[`Placator`, [`placat`]], [`Leveler`, [`level`]], [`Blamer`, [`blam`]], [`Computer`, [`computer`]], [`Distractor`, [`distract`]]], c: 'gestures' },
+  { u: [5], title: `Five competence (power) cues`, items: [[`Steeple`, [`steeple`]], [`Earlobe-to-shoulder distance`, [`shoulder`, `earlobe`]], [`Eye contact at the end of sentences`, [`eye`]], [`Lower lid flex`, [`lid`]], [`Downward inflection`, [`inflection`, `downward`]]], c: 'power-cues' }
 );
 
 HOOKS.push(
-  { u: 5, t: `Saying your price`, h: `State it down, then shut up.`, w: `Use a **downward inflection** on your number and **pause**. An upward ending turns your price into a question.` },
-  { u: 5, t: `Five gestures`, h: `Please, Level, Blame, Compute, Distract.`, w: `**Placator** (palms up), **Leveler** (palms down), **Blamer** (point), **Computer** (hand at chin), **Distractor** (clap and pattern break).` }
+  { u: 5, t: `Saying your price`, h: `State it down, then shut up.`, w: `Use a **downward inflection** on your number and **pause**. An upward ending turns your price into a question.`, c: 'power-cues' },
+  { u: 5, t: `Five gestures`, h: `Please, Level, Blame, Compute, Distract.`, w: `**Placator** (palms up), **Leveler** (palms down), **Blamer** (point), **Computer** (hand at chin), **Distractor** (clap and pattern break).`, c: 'gestures' }
 );
 
 /* ======================================================================
@@ -621,61 +621,61 @@ LESSONS[6] = { intro: 'You cannot get good at sales calls only on sales calls. T
 ]};
 
 CARDS.push(
-  [6, 'Cause and effect in conversations', 'Starting the conversation (the cause) is what creates opportunities (the effect).'],
-  [6, '10-conversation mission', 'Start 10 conversations with strangers this week.'],
-  [6, 'Rejection when starting conversations', 'Says more about them than you, and trains you for sales.'],
-  [6, 'Introverts and communication', 'Introverts recharge alone but can communicate brilliantly; they spend energy on purpose.'],
-  [6, 'High, Low, Buffalo', 'Share something going great, something not great, and something random about you: six threads.'],
-  [6, 'FORD', 'Family, Occupation, Recreation, Dreams: topics beyond work.'],
-  [6, '3-2-1 small talk', 'The three steps to, the two types of, or the one thing about. Keeps it brief.'],
-  [6, '"Yes, and" vs "yes, but"', '"But" negates the other person; "and" builds on what they said.'],
-  [6, 'Reporting vs reliving a story', 'Reporting is who/what/when. Reliving adds sights, sounds, feelings, smells, and dialogue.'],
-  [6, 'Match then lead', 'Meet their energy first, then bring them to where you want to go.'],
-  [6, 'Why juggle?', 'Physical chaos training builds mental comfort reacting and adjusting.'],
-  [6, 'Coordination mission', '15 minutes a day on a react-and-adjust skill (juggling, jump rope, freestyle dance, drumming).']
+  [6, 'Cause and effect in conversations', 'Starting the conversation (the cause) is what creates opportunities (the effect).', 'cause-effect'],
+  [6, '10-conversation mission', 'Start 10 conversations with strangers this week.', 'cause-effect'],
+  [6, 'Rejection when starting conversations', 'Says more about them than you, and trains you for sales.', 'cause-effect'],
+  [6, 'Introverts and communication', 'Introverts recharge alone but can communicate brilliantly; they spend energy on purpose.', 'cause-effect'],
+  [6, 'High, Low, Buffalo', 'Share something going great, something not great, and something random about you: six threads.', 'convo'],
+  [6, 'FORD', 'Family, Occupation, Recreation, Dreams: topics beyond work.', 'convo'],
+  [6, '3-2-1 small talk', 'The three steps to, the two types of, or the one thing about. Keeps it brief.', 'convo'],
+  [6, '"Yes, and" vs "yes, but"', '"But" negates the other person; "and" builds on what they said.', 'convo'],
+  [6, 'Reporting vs reliving a story', 'Reporting is who/what/when. Reliving adds sights, sounds, feelings, smells, and dialogue.', 'convo'],
+  [6, 'Match then lead', 'Meet their energy first, then bring them to where you want to go.', 'convo'],
+  [6, 'Why juggle?', 'Physical chaos training builds mental comfort reacting and adjusting.', 'coordination'],
+  [6, 'Coordination mission', '15 minutes a day on a react-and-adjust skill (juggling, jump rope, freestyle dance, drumming).', 'coordination']
 );
 
 QS.push(
-  [6, 'What does High, Low, Buffalo give a conversation?', ['Multiple threads to pull on', 'A sales pitch', 'A way to end it quickly', 'An agenda'], 'Three threads from each person.'],
-  [6, 'In FORD, the D stands for:', ['Dreams', 'Details', 'Decisions', 'Dinner'], 'Family, Occupation, Recreation, Dreams.'],
-  [6, 'A prospect says your price is high. The better start is:', ['"Yes, and the reason is..."', '"Yes, but you don\'t understand..."', '"No, it\'s not."', 'Silence, then a discount'], '"And" builds instead of negating.'],
-  [6, 'Reliving a story (instead of reporting it) means adding:', ['what you saw, heard, felt, and smelled, plus dialogue', 'more dates and times', 'a summary at the start', 'statistics'], 'Make it visual and sensory.'],
-  [6, 'The weekly conversation mission is:', ['10 conversations with strangers', '1 conversation a day with family', '50 cold calls', 'none'], 'In everyday places.'],
-  [6, 'The coordination mission is:', ['15 minutes a day of a react-and-adjust skill', 'an hour of gym a day', 'reading a book a week', 'meditation only'], 'Juggling, jump rope, freestyle dance, drumming.'],
-  [6, 'Someone comes up to you quietly and nervously. Best approach:', ['Match their energy first, then lead them up', 'Match nothing, stay at full energy', 'Go quieter than them', 'End the conversation'], 'Meet them where they are.']
+  [6, 'What does High, Low, Buffalo give a conversation?', ['Multiple threads to pull on', 'A sales pitch', 'A way to end it quickly', 'An agenda'], 'Three threads from each person.', 'convo'],
+  [6, 'In FORD, the D stands for:', ['Dreams', 'Details', 'Decisions', 'Dinner'], 'Family, Occupation, Recreation, Dreams.', 'convo'],
+  [6, 'A prospect says your price is high. The better start is:', ['"Yes, and the reason is..."', '"Yes, but you don\'t understand..."', '"No, it\'s not."', 'Silence, then a discount'], '"And" builds instead of negating.', 'convo*'],
+  [6, 'Reliving a story (instead of reporting it) means adding:', ['what you saw, heard, felt, and smelled, plus dialogue', 'more dates and times', 'a summary at the start', 'statistics'], 'Make it visual and sensory.', 'convo'],
+  [6, 'The weekly conversation mission is:', ['10 conversations with strangers', '1 conversation a day with family', '50 cold calls', 'none'], 'In everyday places.', 'cause-effect'],
+  [6, 'The coordination mission is:', ['15 minutes a day of a react-and-adjust skill', 'an hour of gym a day', 'reading a book a week', 'meditation only'], 'Juggling, jump rope, freestyle dance, drumming.', 'coordination'],
+  [6, 'Someone comes up to you quietly and nervously. Best approach:', ['Match their energy first, then lead them up', 'Match nothing, stay at full energy', 'Go quieter than them', 'End the conversation'], 'Meet them where they are.', 'convo*']
 );
 
 TF.push(
-  [6, `Being an introvert means you can't be a strong communicator.`, false, `The founder is an introvert.`],
-  [6, `Getting rejected when you start a conversation is useful training for sales.`, true, `It builds your tolerance for rejection.`],
-  [6, `"Yes, but" builds on what the other person said.`, false, `"But" negates; "and" builds.`],
-  [6, `"What do you do in your free time?" can open more doors than "What do you do for work?"`, true, `It is part of FORD.`]
+  [6, `Being an introvert means you can't be a strong communicator.`, false, `The founder is an introvert.`, 'cause-effect'],
+  [6, `Getting rejected when you start a conversation is useful training for sales.`, true, `It builds your tolerance for rejection.`, 'cause-effect'],
+  [6, `"Yes, but" builds on what the other person said.`, false, `"But" negates; "and" builds.`, 'convo'],
+  [6, `"What do you do in your free time?" can open more doors than "What do you do for work?"`, true, `It is part of FORD.`, 'cause-effect']
 );
 
 CLOZE.push(
-  [6, `High, Low, ___.`, [`buffalo`]],
-  [6, `FORD: Family, Occupation, Recreation, ___.`, [`dreams`]],
-  [6, `Say "yes, ___" instead of "yes, but".`, [`and`]],
-  [6, `Mission: start ___ conversations with strangers this week.`, [`10`, `ten`]]
+  [6, `High, Low, ___.`, [`buffalo`], 'convo'],
+  [6, `FORD: Family, Occupation, Recreation, ___.`, [`dreams`], 'convo'],
+  [6, `Say "yes, ___" instead of "yes, but".`, [`and`], 'convo'],
+  [6, `Mission: start ___ conversations with strangers this week.`, [`10`, `ten`], 'cause-effect']
 );
 
 MATCH.push(
-  [6, `High, Low, Buffalo`, `Deepen a connection`],
-  [6, `FORD`, `Beyond-work topics`],
-  [6, `3-2-1`, `Brief small talk`],
-  [6, `Yes, and`, `Build instead of negate`],
-  [6, `Reliving`, `Sensory storytelling`],
-  [6, `Juggling`, `Training for chaos`]
+  [6, `High, Low, Buffalo`, `Deepen a connection`, 'convo'],
+  [6, `FORD`, `Beyond-work topics`, 'convo'],
+  [6, `3-2-1`, `Brief small talk`, 'convo'],
+  [6, `Yes, and`, `Build instead of negate`, 'convo'],
+  [6, `Reliving`, `Sensory storytelling`, 'convo'],
+  [6, `Juggling`, `Training for chaos`, 'coordination']
 );
 
 LISTS.push(
-  { u: [6], title: `FORD conversation topics`, items: [[`Family`, [`family`]], [`Occupation`, [`occupation`, `job`, `work`]], [`Recreation`, [`recreation`, `hobb`, `free time`]], [`Dreams`, [`dream`]]] },
-  { u: [6], title: `React-and-adjust skills for the coordination mission`, items: [[`Juggling`, [`juggl`]], [`Jump rope tricks`, [`jump`, `rope`]], [`Freestyle dancing`, [`danc`]], [`Drumming and improvising`, [`drum`]]] }
+  { u: [6], title: `FORD conversation topics`, items: [[`Family`, [`family`]], [`Occupation`, [`occupation`, `job`, `work`]], [`Recreation`, [`recreation`, `hobb`, `free time`]], [`Dreams`, [`dream`]]], c: 'convo' },
+  { u: [6], title: `React-and-adjust skills for the coordination mission`, items: [[`Juggling`, [`juggl`]], [`Jump rope tricks`, [`jump`, `rope`]], [`Freestyle dancing`, [`danc`]], [`Drumming and improvising`, [`drum`]]], c: 'coordination' }
 );
 
 HOOKS.push(
-  { u: 6, t: `Starting conversations`, h: `No cause, no effect.`, w: `Every opportunity in the founder\'s stories started with saying something first. Do the uncomfortable thing.` },
-  { u: 6, t: `High, Low, Buffalo`, h: `Up, down, weird.`, w: `Something going **up** (a high), something **down** (a low), something **weird** about you (a buffalo).` }
+  { u: 6, t: `Starting conversations`, h: `No cause, no effect.`, w: `Every opportunity in the founder\'s stories started with saying something first. Do the uncomfortable thing.`, c: 'cause-effect' },
+  { u: 6, t: `High, Low, Buffalo`, h: `Up, down, weird.`, w: `Something going **up** (a high), something **down** (a low), something **weird** about you (a buffalo).`, c: 'convo' }
 );
 
 /* ======================================================================
@@ -694,7 +694,7 @@ LESSONS[7] = { intro: 'The software that runs the agency, what it costs, and the
 
   { h: 'The tech stack and what it costs', t: [
     'Prices are in USD and may change. You do not need every paid plan on day one.'],
-    tbl: { head: ['Tool', 'Cost', 'Used for'], rows: [['GoHighLevel', '$97 Starter (up to 3 sub-accounts) or $297 Unlimited', 'Leads, pipelines, conversations, calendars, automations, follow-up, reporting'], ['Google Workspace + Calendar', 'From $7/user/month', 'Business email, Drive, Docs, Sheets, scheduling'], ['Zoom', 'Free, or Pro about $14/month', 'Sales calls, client and team meetings (free has a 40-minute limit on group meetings)'], ['Loom', 'Free, then $18/month', 'Recording SOPs, updates, trainings, walkthroughs'], ['Stripe', 'Transaction fees only', 'One-time payments, recurring retainers, invoices'], ['GoDaddy', 'Depends on the domain', 'Your domain for a website and business email (check the renewal price)'], ['ChatGPT Plus', '$20/month (free to start)', 'Research, offers, scripts, SOPs, analyzing calls'], ['Claude Pro', '$18/month (not needed at the start)', 'Building and editing websites, landing pages, internal tools']] },
+    tbl: { head: ['Tool', 'Cost', 'Used for'], rows: [['GoHighLevel', '$97 Starter (up to 3 sub-accounts) or $297 Unlimited', 'Leads, pipelines, conversations, calendars, automations, follow-up, reporting'], ['Google Workspace + Calendar', 'From $7/user/month', 'Business email, Drive, Docs, Sheets, scheduling'], ['Zoom', 'Free, or Pro about $14/month', 'Sales calls, client and team meetings (the free plan ends every meeting at 40 minutes)'], ['Loom', 'Free, then $18/month', 'Recording SOPs, updates, trainings, walkthroughs'], ['Stripe', 'Transaction fees only', 'One-time payments, recurring retainers, invoices'], ['GoDaddy', 'Depends on the domain', 'Your domain for a website and business email (check the renewal price)'], ['ChatGPT Plus', '$20/month (free to start)', 'Research, offers, scripts, SOPs, analyzing calls'], ['Claude Pro', '$20/month (not needed at the start)', 'Building and editing websites, landing pages, internal tools']] },
     exam: '**Start lean.** Minimum: (1) a professional domain and email, (2) a calendar and meeting platform, (3) a GHL account, (4) a reliable payment processor. Upgrade only when clients and real needs justify it, "not because buying software feels like building a business."',
     chk: ['Name the four minimum tools.', 'Domain and email, a calendar and meeting platform, GHL, a payment processor.'] },
 
@@ -706,7 +706,7 @@ LESSONS[7] = { intro: 'The software that runs the agency, what it costs, and the
     '- Switch into the sub-account. In **Settings → Calendars → Connections**, connect your calendar (they recommend **Google Calendar**).',
     '- **Conflict calendars**: check any calendars you do not want to be double-booked over.',
     '- **Linked calendar**: choose which Google calendar new GHL bookings land in.',
-    '- **Video conferencing**: connect **Google Meet** (free, no time cap) or **Zoom** (free has a 40-minute cap; paid has more features).'],
+    '- **Video conferencing**: connect **Google Meet** (free: one-on-one calls up to 24 hours, group calls up to 60 minutes) or **Zoom** (the free plan ends every meeting at 40 minutes, even one-on-one).'],
     chk: ['What does a conflict calendar prevent?', 'Being double-booked over events you already have.'] },
 
   { h: 'Getting paid: Stripe', t: [
@@ -727,71 +727,71 @@ LESSONS[7] = { intro: 'The software that runs the agency, what it costs, and the
 ]};
 
 CARDS.push(
-  [7, 'GoHighLevel (GHL)', 'The CRM at the center of the agency: leads, calendars, pipelines, automations, payments.'],
-  [7, 'Two ways you use GHL', 'For your own agency, and to deliver services for clients.'],
-  [7, 'Agency view vs sub-account', 'Agency view manages everything; each sub-account is one workspace (yours or a client\'s).'],
-  [7, 'GHL plans', '$97 Starter (up to 3 sub-accounts); $297 Unlimited once you add clients.'],
-  [7, 'Start lean: minimum tools', 'Domain and email, calendar and meeting platform, GHL, payment processor.'],
-  [7, 'Zoom free plan limit', '40 minutes on group meetings. Google Meet has no time cap.'],
-  [7, 'Loom', 'Screen recordings for SOPs, updates, training, and walkthroughs.'],
-  [7, 'Why Stripe', '$0 subscription fee; only transaction fees.'],
-  [7, 'Choosing a payment processor', 'Spend no more than 5 minutes. Pick one, move on.'],
-  [7, 'Conflict calendar', 'Calendars GHL checks so you are not double-booked.'],
-  [7, 'Linked calendar', 'Which Google calendar new GHL bookings are added to.'],
-  [7, 'Collecting payment on a closing call', 'Paste the Stripe payment link into the chat.'],
-  [7, 'Five Google Drive folders', 'All Clients, Finances, Onboarding SOPs, Ops, Team.'],
-  [7, 'Buying software', 'Upgrade only when clients and real needs justify it.']
+  [7, 'GoHighLevel (GHL)', 'The CRM at the center of the agency: leads, calendars, pipelines, automations, payments.', 'ghl'],
+  [7, 'Two ways you use GHL', 'For your own agency, and to deliver services for clients.', 'ghl'],
+  [7, 'Agency view vs sub-account', 'Agency view manages everything; each sub-account is one workspace (yours or a client\'s).', 'ghl'],
+  [7, 'GHL plans', '$97 Starter (up to 3 sub-accounts); $297 Unlimited once you add clients.', 'stack'],
+  [7, 'Start lean: minimum tools', 'Domain and email, calendar and meeting platform, GHL, payment processor.', 'stack'],
+  [7, 'Zoom free plan limit', '40 minutes, even one-on-one. Free Google Meet allows 24 hours one-on-one and 60 minutes for a group.', 'stack'],
+  [7, 'Loom', 'Screen recordings for SOPs, updates, training, and walkthroughs.', 'stack'],
+  [7, 'Why Stripe', '$0 subscription fee; only transaction fees.', 'stripe'],
+  [7, 'Choosing a payment processor', 'Spend no more than 5 minutes. Pick one, move on.', 'stripe'],
+  [7, 'Conflict calendar', 'Calendars GHL checks so you are not double-booked.', 'subaccount'],
+  [7, 'Linked calendar', 'Which Google calendar new GHL bookings are added to.', 'subaccount'],
+  [7, 'Collecting payment on a closing call', 'Paste the Stripe payment link into the chat.', 'stripe'],
+  [7, 'Five Google Drive folders', 'All Clients, Finances, Onboarding SOPs, Ops, Team.', 'drive'],
+  [7, 'Buying software', 'Upgrade only when clients and real needs justify it.', 'stack']
 );
 
 QS.push(
-  [7, 'How many GHL sub-accounts do you need with 5 clients?', ['6', '5', '1', '10'], 'One for your agency plus one per client.'],
-  [7, 'Which is NOT on the course\'s "start lean" minimum list?', ['Claude Pro', 'A GHL account', 'A payment processor', 'A domain and business email'], 'Claude Pro is "not necessary when starting out."'],
-  [7, 'Why did LaunchPad choose Stripe?', ['No subscription fee, only transaction fees', 'Lowest transaction fees in the world', 'GHL requires it', 'It handles taxes for you'], 'And they did not spend long deciding.'],
-  [7, 'You need a free video tool with no time limit for closing calls. Use:', ['Google Meet', 'Zoom free', 'Loom', 'Stripe'], 'Zoom free caps group meetings at 40 minutes.'],
-  [7, 'In GHL setup, what do you do right after creating the agency sub-account?', ['Assign it to yourself in Settings → Team', 'Send an invoice', 'Create client folders', 'Buy a domain'], 'Then switch into it and connect your calendar.'],
-  [7, 'Where do a team member\'s contract and pay structure go?', ['Team folder', 'Ops folder', 'All Clients folder', 'Finances folder'], 'One folder per team member.'],
-  [7, 'Which tool do they use to record SOPs and walkthroughs?', ['Loom', 'Stripe', 'GoDaddy', 'GHL'], 'Free to start.'],
-  [7, 'The course\'s view on buying lots of software early:', ['Don\'t; upgrade only when clients justify it', 'Buy everything to look professional', 'Buy annual plans to save money', 'Only buy AI tools'], '"Buying software feels like building a business," but it isn\'t.']
+  [7, 'How many GHL sub-accounts do you need with 5 clients?', ['6', '5', '1', '10'], 'One for your agency plus one per client.', 'ghl*'],
+  [7, 'Which is NOT on the course\'s "start lean" minimum list?', ['Claude Pro', 'A GHL account', 'A payment processor', 'A domain and business email'], 'Claude Pro is "not necessary when starting out."', 'stack'],
+  [7, 'Why did LaunchPad choose Stripe?', ['No subscription fee, only transaction fees', 'Lowest transaction fees in the world', 'GHL requires it', 'It handles taxes for you'], 'And they did not spend long deciding.', 'stripe'],
+  [7, 'You need a free video tool that will not cut off a long one-on-one closing call. Use:', ['Google Meet', 'Zoom free', 'Loom', 'Stripe'], 'Free Zoom ends every meeting at 40 minutes. Free Google Meet lets a one-on-one call run up to 24 hours.', 'stack*'],
+  [7, 'In GHL setup, what do you do right after creating the agency sub-account?', ['Assign it to yourself in Settings → Team', 'Send an invoice', 'Create client folders', 'Buy a domain'], 'Then switch into it and connect your calendar.', 'subaccount'],
+  [7, 'Where do a team member\'s contract and pay structure go?', ['Team folder', 'Ops folder', 'All Clients folder', 'Finances folder'], 'One folder per team member.', 'drive*'],
+  [7, 'Which tool do they use to record SOPs and walkthroughs?', ['Loom', 'Stripe', 'GoDaddy', 'GHL'], 'Free to start.', 'stack'],
+  [7, 'The course\'s view on buying lots of software early:', ['Don\'t; upgrade only when clients justify it', 'Buy everything to look professional', 'Buy annual plans to save money', 'Only buy AI tools'], '"Buying software feels like building a business," but it isn\'t.', 'stack']
 );
 
 TF.push(
-  [7, `You need every paid tool before your first client.`, false, `Start lean.`],
-  [7, `Each client gets its own GHL sub-account.`, true, `Plus one for your agency.`],
-  [7, `It's worth spending days comparing payment processor fees.`, false, `No more than 5 minutes.`],
-  [7, `Free Zoom limits group meetings to 40 minutes.`, true, `Pro removes it; Google Meet has no cap.`],
-  [7, `Domain promo prices may be lower than the renewal price.`, true, `Check both before buying.`]
+  [7, `You need every paid tool before your first client.`, false, `Start lean.`, 'stack'],
+  [7, `Each client gets its own GHL sub-account.`, true, `Plus one for your agency.`, 'ghl'],
+  [7, `It's worth spending days comparing payment processor fees.`, false, `No more than 5 minutes.`, 'stripe'],
+  [7, `Free Zoom ends meetings at 40 minutes, even one-on-one.`, true, `Pro removes the limit. A free one-on-one on Google Meet can run up to 24 hours.`, 'stack'],
+  [7, `Domain promo prices may be lower than the renewal price.`, true, `Check both before buying.`, 'stack']
 );
 
 CLOZE.push(
-  [7, `Each client gets their own GHL ___.`, [`sub-account`, `subaccount`, `sub account`]],
-  [7, `LaunchPad's payment processor is ___.`, [`stripe`]],
-  [7, `The course's rule for tools: start ___.`, [`lean`]],
-  [7, `Calendars GHL checks to avoid double-booking are ___ calendars.`, [`conflict`]]
+  [7, `Each client gets their own GHL ___.`, [`sub-account`, `subaccount`, `sub account`], 'subaccount'],
+  [7, `LaunchPad's payment processor is ___.`, [`stripe`], 'stripe'],
+  [7, `The course's rule for tools: start ___.`, [`lean`], 'stack'],
+  [7, `Calendars GHL checks to avoid double-booking are ___ calendars.`, [`conflict`], 'subaccount']
 );
 
 MATCH.push(
-  [7, `GoHighLevel`, `Agency home base (CRM)`],
-  [7, `Stripe`, `Payments and invoices`],
-  [7, `Loom`, `Recorded walkthroughs`],
-  [7, `GoDaddy`, `Domain`],
-  [7, `Google Workspace`, `Email, Drive, Calendar`],
-  [7, `Zoom`, `Sales and team calls`]
+  [7, `GoHighLevel`, `Agency home base (CRM)`, 'ghl'],
+  [7, `Stripe`, `Payments and invoices`, 'stripe'],
+  [7, `Loom`, `Recorded walkthroughs`, 'stack'],
+  [7, `GoDaddy`, `Domain`, 'stack'],
+  [7, `Google Workspace`, `Email, Drive, Calendar`, 'stack'],
+  [7, `Zoom`, `Sales and team calls`, 'stack']
 );
 
 SORTS.push(
-  { u: [7], title: `Day one, or later?`, b: [`Day one (start lean)`, `Later, when justified`], items: [[`Professional domain and email`, 0], [`Calendar and meeting platform`, 0], [`GHL account`, 0], [`Payment processor`, 0], [`GHL $297 Unlimited plan`, 1], [`Zoom Pro`, 1], [`Claude Pro / Max`, 1], [`Paid Loom`, 1], [`Incorporating`, 1]] },
-  { u: [7], title: `Which Google Drive folder?`, b: [`All Clients`, `Finances`, `Onboarding SOPs`, `Ops`, `Team`], items: [[`A client's ad creatives`, 0], [`Monthly profit tracker`, 1], [`Your onboarding checklist document`, 2], [`An internal system for weekly reporting`, 3], [`A setter's contract`, 4], [`A client's onboarding answers`, 0], [`Team member pay structure`, 4]] }
+  { u: [7], title: `Day one, or later?`, b: [`Day one (start lean)`, `Later, when justified`], items: [[`Professional domain and email`, 0], [`Calendar and meeting platform`, 0], [`GHL account`, 0], [`Payment processor`, 0], [`GHL $297 Unlimited plan`, 1], [`Zoom Pro`, 1], [`Claude Pro / Max`, 1], [`Paid Loom`, 1], [`Incorporating`, 1]], c: 'stack' },
+  { u: [7], title: `Which Google Drive folder?`, b: [`All Clients`, `Finances`, `Onboarding SOPs`, `Ops`, `Team`], items: [[`A client's ad creatives`, 0], [`Monthly profit tracker`, 1], [`Your onboarding checklist document`, 2], [`An internal system for weekly reporting`, 3], [`A setter's contract`, 4], [`A client's onboarding answers`, 0], [`Team member pay structure`, 4]], c: 'drive' }
 );
 
 LISTS.push(
-  { u: [7], title: `Start lean: minimum tools`, items: [[`Professional domain and email`, [`domain`, `email`]], [`Calendar and meeting platform`, [`calendar`, `meeting`, `zoom`, `meet`]], [`GHL account`, [`ghl`, `highlevel`, `crm`]], [`Payment processor`, [`payment`, `stripe`, `processor`]]] },
-  { u: [7], title: `Five Google Drive folders`, items: [[`All Clients`, [`client`]], [`Finances`, [`financ`]], [`Onboarding SOPs`, [`onboard`, `sop`]], [`Ops`, [`ops`, `operation`]], [`Team`, [`team`]]] },
-  { u: [7], title: `What GHL does for your agency`, items: [[`Tracks leads from every channel`, [`lead`, `track`]], [`Books strategy calls`, [`strategy`]], [`Books onboarding calls`, [`onboard`]], [`Collects payments`, [`payment`, `collect`]]] }
+  { u: [7], title: `Start lean: minimum tools`, items: [[`Professional domain and email`, [`domain`, `email`]], [`Calendar and meeting platform`, [`calendar`, `meeting`, `zoom`, `meet`]], [`GHL account`, [`ghl`, `highlevel`, `crm`]], [`Payment processor`, [`payment`, `stripe`, `processor`]]], c: 'stack' },
+  { u: [7], title: `Five Google Drive folders`, items: [[`All Clients`, [`client`]], [`Finances`, [`financ`]], [`Onboarding SOPs`, [`onboard`, `sop`]], [`Ops`, [`ops`, `operation`]], [`Team`, [`team`]]], c: 'drive' },
+  { u: [7], title: `What GHL does for your agency`, items: [[`Tracks leads from every channel`, [`lead`, `track`]], [`Books strategy calls`, [`strategy`]], [`Books onboarding calls`, [`onboard`]], [`Collects payments`, [`payment`, `collect`]]], c: 'ghl' }
 );
 
 HOOKS.push(
-  { u: 7, t: `Start lean`, h: `Domain, Diary, Dashboard, Dollars.`, w: `The four minimum tools: a **domain** and email, a calendar (**diary**) and meeting tool, GHL (your **dashboard**), and a payment processor (**dollars**).` },
-  { u: 7, t: `Payment processor`, h: `Five minutes, then dial.`, w: `Pick a processor (Stripe) in under 5 minutes and spend the time closing deals.` }
+  { u: 7, t: `Start lean`, h: `Domain, Diary, Dashboard, Dollars.`, w: `The four minimum tools: a **domain** and email, a calendar (**diary**) and meeting tool, GHL (your **dashboard**), and a payment processor (**dollars**).`, c: 'stack' },
+  { u: 7, t: `Payment processor`, h: `Five minutes, then dial.`, w: `Pick a processor (Stripe) in under 5 minutes and spend the time closing deals.`, c: 'stripe' }
 );
 
 /* ======================================================================
@@ -827,55 +827,170 @@ LESSONS[8] = { intro: 'Your time and energy are the agency\'s fuel. This unit co
 ]};
 
 CARDS.push(
-  [8, 'When to plan your day', 'The night before, never in the morning.'],
-  [8, 'Why not plan in the morning', 'Morning cortisol and incoming stimuli make you reactive, and deciding burns limited energy.'],
-  [8, 'Logic vs emotion decisions', 'Logic is calm and proactive; emotion is reactive and sometimes nonsensical.'],
-  [8, 'Energy', 'Finite each day. Spend it acting, not deciding.'],
-  [8, 'Checkpoint missions', 'Communication modules, weekly agency calendar, blocked work time, choose next module, commit to order.'],
-  [8, 'Practice missions', '10 conversations with strangers a week; 15 minutes a day of a react-and-adjust skill.']
+  [8, 'When to plan your day', 'The night before, never in the morning.', 'plan-night'],
+  [8, 'Why not plan in the morning', 'Morning cortisol and incoming stimuli make you reactive, and deciding burns limited energy.', 'plan-night'],
+  [8, 'Logic vs emotion decisions', 'Logic is calm and proactive; emotion is reactive and sometimes nonsensical.', 'plan-night'],
+  [8, 'Energy', 'Finite each day. Spend it acting, not deciding.', 'plan-night'],
+  [8, 'Checkpoint missions', 'Communication modules, weekly agency calendar, blocked work time, choose next module, commit to order.', 'missions'],
+  [8, 'Practice missions', '10 conversations with strangers a week; 15 minutes a day of a react-and-adjust skill.', 'missions']
 );
 
 QS.push(
-  [8, 'When does the course say to plan your day?', ['The night before', 'First thing in the morning', 'At lunch', 'Only on Sundays'], 'Your brain is calmer and more logical the night before.'],
-  [8, 'Why is the morning a bad time to plan?', ['Cortisol and incoming messages make decisions reactive', 'You are too sleepy to write', 'Calendars do not sync in the morning', 'It is not; mornings are best'], 'And deciding uses up energy.'],
-  [8, 'Which is NOT a checkpoint mission?', ['Incorporate your business', 'Build your weekly agency calendar', 'Block dedicated agency work time', 'Commit to following modules in order'], 'Incorporating can wait until 3 to 5 clients.'],
-  [8, 'Decisions made from emotion tend to be:', ['reactive and sometimes nonsensical', 'calm and logical', 'always better', 'proactive'], 'That is why you plan when calm.']
+  [8, 'When does the course say to plan your day?', ['The night before', 'First thing in the morning', 'At lunch', 'Only on Sundays'], 'Your brain is calmer and more logical the night before.', 'plan-night'],
+  [8, 'Why is the morning a bad time to plan?', ['Cortisol and incoming messages make decisions reactive', 'You are too sleepy to write', 'Calendars do not sync in the morning', 'It is not; mornings are best'], 'And deciding uses up energy.', 'plan-night'],
+  [8, 'Which is NOT a checkpoint mission?', ['Incorporate your business', 'Build your weekly agency calendar', 'Block dedicated agency work time', 'Commit to following modules in order'], 'Incorporating can wait until 3 to 5 clients.', 'missions'],
+  [8, 'Decisions made from emotion tend to be:', ['reactive and sometimes nonsensical', 'calm and logical', 'always better', 'proactive'], 'That is why you plan when calm.', 'plan-night']
 );
 
 TF.push(
-  [8, `You should plan your day as soon as you wake up.`, false, `Plan it the night before.`],
-  [8, `Daily energy is finite.`, true, `Do not waste it deciding.`],
-  [8, `You should finish the checkpoint missions before moving on.`, true, `"Do not continue yet."`]
+  [8, `You should plan your day as soon as you wake up.`, false, `Plan it the night before.`, 'plan-night'],
+  [8, `Daily energy is finite.`, true, `Do not waste it deciding.`, 'plan-night'],
+  [8, `You should finish the checkpoint missions before moving on.`, true, `"Do not continue yet."`, 'missions']
 );
 
 CLOZE.push(
-  [8, `Plan your day the night ___.`, [`before`]],
-  [8, `The morning stress hormone is ___.`, [`cortisol`]]
+  [8, `Plan your day the night ___.`, [`before`], 'plan-night'],
+  [8, `The morning stress hormone is ___.`, [`cortisol`], 'plan-night']
 );
 
 MATCH.push(
-  [8, `Night before`, `When to plan`],
-  [8, `Cortisol`, `Morning stress spike`],
-  [8, `Logic`, `Calm, proactive decisions`],
-  [8, `Emotion`, `Reactive decisions`]
+  [8, `Night before`, `When to plan`, 'plan-night'],
+  [8, `Cortisol`, `Morning stress spike`, 'plan-night'],
+  [8, `Logic`, `Calm, proactive decisions`, 'plan-night'],
+  [8, `Emotion`, `Reactive decisions`, 'plan-night']
 );
 
 LISTS.push(
-  { u: [8], title: `The five checkpoint missions`, items: [[`Complete the communication modules`, [`communication`]], [`Build your weekly agency calendar`, [`weekly`, `calendar`]], [`Block dedicated agency work time`, [`block`, `work time`]], [`Choose the next module`, [`next module`, `choose`]], [`Commit to following the modules in order`, [`order`, `commit`]]] }
+  { u: [8], title: `The five checkpoint missions`, items: [[`Complete the communication modules`, [`communication`]], [`Build your weekly agency calendar`, [`weekly`, `calendar`]], [`Block dedicated agency work time`, [`block`, `work time`]], [`Choose the next module`, [`next module`, `choose`]], [`Commit to following the modules in order`, [`order`, `commit`]]], c: 'missions' }
 );
 
 HOOKS.push(
-  { u: 8, t: `Planning`, h: `Decide at night, do in the light.`, w: `Plan the night before while you are calm. Spend the morning acting, not deciding.` }
+  { u: 8, t: `Planning`, h: `Decide at night, do in the light.`, w: `Plan the night before while you are calm. Spend the morning acting, not deciding.`, c: 'plan-night' }
 );
 
 /* ======================================================================
    Course settings
    ====================================================================== */
+/* The ideas this class teaches. Every card and question ends with the id of the idea it tests (or has it as `c`),
+   so every mode updates one memory record per idea. An asterisk after the id (e.g. 'opp-cost*') marks a
+   problem that makes you USE the idea in a new situation, not just recall it.
+   Each row: [id, unit, name, lessons that teach it ('unit.number'), other units it also belongs to]. */
+const CONCEPTS = [
+  ['smma', 1, 'What an agency (SMMA) sells', ['1.1']],
+  ['money', 1, 'How an agency makes money', ['1.2']],
+  ['two-halves', 1, 'The two halves of every agency', ['1.3']],
+  ['sales-process', 1, 'Getting clients: the sales process', ['1.4']],
+  ['systems', 1, 'Systems words: CRM, SOP, outsourcing', ['1.5']],
+  ['launchpad', 2, 'Who LaunchPad are', ['2.1']],
+  ['six-months', 2, 'The first six months', ['2.2']],
+  ['lessons3', 2, 'The three big lessons', ['2.3']],
+  ['community', 2, 'How to use the community', ['2.4']],
+  ['belief', 3, 'Sales is a transfer of belief', ['3.1']],
+  ['own-selling', 3, 'Why you do your own selling first', ['3.2']],
+  ['teachers', 3, 'Who to study', ['3.3']],
+  ['warmth-comp', 3, 'Warmth + competence = charisma', ['3.4']],
+  ['instrument', 4, 'Your voice is an instrument', ['4.1']],
+  ['foundations', 4, 'The five vocal foundations', ['4.2']],
+  ['pitch-gender', 4, 'Matching your pitch and energy', ['4.3']],
+  ['record', 4, 'Record and review', ['4.4']],
+  ['drills', 4, 'Warm-ups and drills', ['4.5']],
+  ['gestures', 5, 'Hand gestures and the power sphere', ['5.1']],
+  ['power-cues', 5, 'Competence (power) cues', ['5.2']],
+  ['warmth-cues', 5, 'Warmth cues', ['5.3']],
+  ['zoom', 5, 'Showing up on Zoom', ['5.4']],
+  ['cause-effect', 6, 'Starting conversations', ['6.1', '6.2']],
+  ['convo', 6, 'Keeping conversations going', ['6.3']],
+  ['coordination', 6, 'Coordination drills', ['6.4']],
+  ['ghl', 7, 'GoHighLevel: your home base', ['7.1']],
+  ['stack', 7, 'The tech stack and its cost', ['7.2']],
+  ['subaccount', 7, 'Setting up your sub-account', ['7.3']],
+  ['stripe', 7, 'Getting paid: Stripe', ['7.4']],
+  ['drive', 7, 'Organizing Google Drive', ['7.5']],
+  ['plan-night', 8, 'Plan the night before', ['8.1']],
+  ['missions', 8, 'Protecting your time, and your missions', ['8.2', '8.3']]
+];
+
+// Ideas that are easy to mix up: [idea, idea, how to tell them apart].
+const MIXUPS = [
+  ['two-halves', 'sales-process', 'The sales process is only one half of the agency: acquisition, getting your own clients. The work after they pay is fulfillment. Ask whose customer you are talking to, yours or your client\'s.'],
+  ['belief', 'own-selling', '"Transfer of belief" is what a sale is. "Do your own selling" is who should make those calls early on, and why: you keep the 20 to 40% and you build the skill.'],
+  ['warmth-cues', 'power-cues', 'Warmth cues say "you can trust me": a slight smile, a slow nod, turning toward them. Competence cues say "I know what I am doing": shoulders down, a still steeple, sentences that end going down. Ask which one the moment is missing.'],
+  ['gestures', 'power-cues', 'The five gestures (leveler, placator and so on) are messages you send with your hands at one moment. Power cues are how you hold yourself the whole time.'],
+  ['instrument', 'foundations', '"Your voice is an instrument" is the belief that your voice can change, because it is a set of habits. The five foundations are the keys you play: rate, volume, pitch, tonality, pauses.'],
+  ['record', 'drills', 'Record and review tells you which one thing to fix. Drills are how you work on it.'],
+  ['cause-effect', 'convo', 'An opener starts a conversation: it is about them and easy to answer. High, Low, Buffalo, FORD and "yes, and" keep one going.'],
+  ['ghl', 'subaccount', 'The agency view of GoHighLevel manages everything. A sub-account is one separate workspace inside it: one for you and one per client. Your calendar, time zone and Stripe are connected inside the sub-account.'],
+  ['ghl', 'stack', 'GoHighLevel is where leads, calendars and payments live. The tech stack is every tool you pay for, GoHighLevel included, and what each one costs.']
+];
+
+// Calculations with new numbers every time. See classes/_template/content.js for what each field means.
+const PROBLEMS = [
+  { c: 'money', name: 'Profit margin for the month', make: r => {
+    const rev = r.int(8000, 30000, 500), sw = r.int(300, 800, 50), con = r.int(1000, 5000, 250), ads = r.int(250, 2000, 250), cost = sw + con + ads, p = rev - cost, a = 100 * p / rev, $ = r.money;
+    return { q: `This month your agency collected ${$(rev)}. You paid ${$(sw)} for software, ${$(con)} to a contractor, and ${$(ads)} for your own ads. What is your profit margin?`, a, unit: '%',
+      eq: 'Profit margin = (revenue − costs) ÷ revenue × 100',
+      cue: '"Margin" asks how much of each dollar you collected you got to keep. So take out every cost first, then divide by what came in.',
+      work: `Costs: ${$(sw)} + ${$(con)} + ${$(ads)} = ${$(cost)}\nProfit: ${$(rev)} − ${$(cost)} = ${$(p)}\n${$(p)} ÷ ${$(rev)} × 100 = ${a.toFixed(1)}%`,
+      traps: [[100 * cost / rev, 'That is the share that went to costs. Margin is the share you kept.'], [100 * p / cost, 'You divided by costs. Divide by what you collected.'], [100 * (rev - sw - con) / rev, 'You left out your own ads. They are a cost too.'], [p, 'That is the profit in dollars. Divide it by what you collected to get the margin.']] };
+  } },
+  { c: 'money', name: 'How many clients for a profit goal', secs: 100, make: r => {
+    const ret = r.int(1000, 2500, 250), cost = r.int(200, 600, 50), fixed = r.int(600, 1500, 100), goal = r.int(8000, 20000, 1000), per = ret - cost, raw = (goal + fixed) / per, a = Math.ceil(raw), $ = r.money;
+    return { q: `Each client pays you ${$(ret)} a month and costs you ${$(cost)} a month to serve. Your fixed costs (software, tools) are ${$(fixed)} a month. How many clients do you need to make at least ${$(goal)} profit a month?`, a, unit: 'clients',
+      eq: 'Clients needed = (profit goal + fixed costs) ÷ (monthly fee − cost per client), rounded up',
+      cue: 'Every client adds the same amount once you take off what it costs to serve them. The question is how many of those amounts it takes to pay the fixed costs and still leave the profit you want.',
+      work: `Each client adds ${$(ret)} − ${$(cost)} = ${$(per)}\nYou need ${$(goal)} + ${$(fixed)} = ${$(goal + fixed)}\n${$(goal + fixed)} ÷ ${$(per)} = ${raw.toFixed(2)}, so ${a} clients (you cannot sign part of one).`,
+      traps: [[Math.floor(raw), 'You rounded down, which leaves you just short of the goal. Round up.'], [Math.ceil(goal / per), 'You left out the fixed costs. Your clients have to cover those too.'], [Math.ceil((goal + fixed) / ret), 'You used the full fee. Take off what each client costs you first.'], [raw, 'You cannot sign part of a client. Round up.']] };
+  } },
+  { c: 'money', name: 'Revenue share or retainer', make: r => {
+    const jobs = r.int(2, 10), avg = r.int(8000, 20000, 1000), pct = r.int(5, 15), ret = r.int(1000, 3000, 250), rs = Math.round(jobs * avg * pct / 100), a = rs - ret, $ = r.money;
+    return { q: `A roofer offers you either ${$(ret)} a month or ${pct}% of every job your ads bring in. This month your ads bring ${jobs} jobs worth ${$(avg)} each on average. How much more does the revenue share pay than the monthly fee?`, a, unit: '$', hint: 'dollars, with a minus sign if it pays less',
+      eq: 'Difference = jobs × average job × share − monthly fee',
+      cue: 'A revenue share is a cut of every job, so work out that total first. Then compare it with the flat fee.',
+      work: `Revenue share: ${jobs} × ${$(avg)} × ${pct}% = ${$(rs)}\n${$(rs)} − ${$(ret)} = ${a < 0 ? '−' : ''}${$(Math.abs(a))}\nNext month could be very different. That is the risk of a revenue share.`,
+      traps: [[rs, 'That is what the revenue share pays. Now take off the monthly fee.'], [-a, 'Right size, wrong sign. Take the fee away from the revenue share.'], [jobs * avg - ret, `That counts the whole price of each job. You only get ${pct}% of it.`]] };
+  } },
+  { c: 'sales-process', name: 'From dials to clients', secs: 100, make: r => {
+    const dials = r.int(80, 160, 10), reach = r.int(10, 20), book = r.int(15, 30), show = r.int(60, 85, 5), close = r.int(20, 35, 5), wk = dials * 6, c = wk * reach / 100, b = c * book / 100, s = b * show / 100, a = s * close / 100;
+    return { q: `Practice numbers (made up): you make ${dials} dials a day, 6 days a week. ${reach}% of dials reach the owner, ${book}% of those book a strategy call, ${show}% of booked calls show up, and you close ${close}% of the calls that show. About how many new clients is that a week?`, a, unit: 'clients', tol: 0.06, show: a.toFixed(1) + ' clients', hint: 'clients, one decimal is fine',
+      eq: 'Clients = dials × reach % × book % × show % × close %',
+      cue: 'Each step keeps only part of the people from the step before, so you multiply your way down the chain.',
+      work: `${dials} × 6 days = ${wk} dials\n× ${reach}% = ${c.toFixed(1)} conversations\n× ${book}% = ${b.toFixed(1)} booked\n× ${show}% = ${s.toFixed(1)} show up\n× ${close}% = ${a.toFixed(1)} clients a week`,
+      traps: [[a / 6, 'That is one day of dials. You call 6 days a week.'], [s, 'That is how many calls show up. Only some of those become clients.'], [b * close / 100, 'You skipped the show-up step. Some booked calls never happen.']] };
+  } },
+  { c: 'sales-process', name: 'How many dials for a goal', secs: 100, make: r => {
+    const goal = r.int(2, 5), reach = r.int(8, 15), book = r.int(15, 30), show = r.int(60, 80, 5), close = r.int(20, 35, 5), rate = reach * book * show * close / 1e8, a = Math.ceil(goal / rate - 1e-9);
+    return { q: `Practice numbers (made up): ${reach}% of dials reach the owner, ${book}% of those book, ${show}% of those show up, and you close ${close}% of the ones that show. About how many dials does it take to sign ${goal} clients?`, a, unit: 'dials', tol: Math.max(3, a * 0.02),
+      eq: 'Dials = clients you want ÷ (reach % × book % × show % × close %)',
+      cue: 'This is the chain run backwards: you know the result and want the starting number. So divide by the share of dials that end in a client.',
+      work: `Share of dials that end in a client: ${reach}% × ${book}% × ${show}% × ${close}% = ${(rate * 100).toFixed(3)}%\n${goal} ÷ ${rate.toFixed(5)} = about ${a.toLocaleString('en-US')} dials`,
+      traps: [[goal / (rate / close * 100), 'You left out the closing step. Not everyone who shows up signs.'], [goal / (reach * book / 1e4), 'You stopped at booked calls. Some do not show up, and some do not sign.']] };
+  } },
+  { c: 'own-selling', name: 'What a closer costs you', make: r => {
+    const fee = r.int(1500, 4000, 250), months = r.int(3, 12), pct = r.int(10, 30, 5), n = r.int(2, 6), all = n * fee * months, a = Math.round(all * pct / 100), $ = r.money;
+    return { q: `You hire a closer who keeps ${pct}% of everything their clients pay. They sign ${n} clients at ${$(fee)} a month, and each one stays ${months} months. How much does the closer cost you in total?`, a, unit: '$',
+      eq: 'Cost = clients × monthly fee × months × closer\'s %',
+      cue: 'The closer gets a cut of every payment, not only the first one. So add up all the payments, then take the percent.',
+      work: `${n} × ${$(fee)} × ${months} months = ${$(all)} of payments\n${$(all)} × ${pct}% = ${$(a)}`,
+      traps: [[n * fee * pct / 100, 'That is one month. They get a cut of every month the clients stay.'], [fee * months * pct / 100, `That is one client. There are ${n}.`], [all, `That is everything the clients pay. The closer gets ${pct}% of it.`]] };
+  } },
+  { c: 'six-months', name: 'LaunchPad\'s margin, month by month', secs: 60, make: r => {
+    const i = r.int(0, 5), [rev, p] = [[939, 469], [4000, 2959], [11613, 450], [17369, 8616], [11025, 28], [21467, 13481]][i], a = 100 * p / rev, $ = r.money;
+    return { q: `In month ${i + 1} LaunchPad collected ${$(rev)} and kept ${$(p)}. What was their profit margin?${i === 2 ? ' (The video only says profit was "very low" that month, so $450 is a guess.)' : ''}`, a, unit: '%',
+      eq: 'Profit margin = profit ÷ revenue × 100',
+      cue: 'You already have the profit, so there is nothing to subtract. Divide what they kept by what they collected.',
+      work: `${$(p)} ÷ ${$(rev)} × 100 = ${a.toFixed(1)}%\n${['Two of the first three clients were on revenue share, so little came in up front.', 'Low costs, so they kept most of it.', 'Another agency did the work while teaching them, which ate the profit.', 'Growing, and keeping about half.', 'They paused cold calling to fix delivery, lost clients anyway, and kept almost nothing.', 'Back to calling, with the lessons learned.'][i]}`,
+      traps: [[100 * (rev - p) / rev, 'That is the share that went to costs. Margin is the share they kept.'], [rev / p, 'Upside down. Profit goes on top.']] };
+  } }
+];
+
 window.COURSE = {
   id: 'business',
   title: 'Business 2025',
   unitLabel: 'Unit',
   units: UNITS,
+  concepts: CONCEPTS,
+  mixups: MIXUPS,
+  problems: PROBLEMS,
   cards: CARDS,
   questions: QS,
   lessons: LESSONS,
@@ -894,9 +1009,9 @@ window.COURSE = {
 
   planTitle: 'Your path from zero',
   plan: [
-    [-1, 'Step 1 · Units 1–2', 'Learn the words and the LaunchPad story. Flashcards until the basics are automatic.'],
-    [-1, 'Step 2 · Units 3–6', 'Communication. Do the Daily Reps every day: 10 conversations a week and 15 minutes of coordination.'],
-    [-1, 'Step 3 · Units 7–8', 'Set up GHL, Stripe, Drive and your weekly calendar. Then finish the checkpoint missions.']
+    ['Step 1 · Units 1–2', 'Learn the words and the LaunchPad story. The daily workout starts here.'],
+    ['Step 2 · Units 3–6', 'Communication. Do the Daily Reps every day: 10 conversations a week and 15 minutes of coordination.'],
+    ['Step 3 · Units 7–8', 'Set up GHL, Stripe, Drive and your weekly calendar. Then finish the checkpoint missions.']
   ],
 
   tips: [

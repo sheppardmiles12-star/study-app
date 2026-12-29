@@ -1,5 +1,6 @@
 // Study Gym version. Every update adds one entry to the TOP of this list; the version number is its length.
 window.GYM_CHANGES = [
+  ['2026-12-28', 'Start today\'s workout: one button that picks what to check, fix, and learn each day. Every mode now shares one record, so mistakes and learned ideas come back on their own schedule. Add your exam dates, see what you really still know on the Progress page, practice calculations with new numbers every time, and save a backup file'],
   ['2026-12-14', 'Macro: Practice Final added (173 of the professor\'s 187 questions, with explanations)'],
   ['2026-12-13', 'Macro: study plan for the night before the final'],
   ['2026-12-14', 'Macro: final exam day. Countdown, today\'s plan, a Final (Units 1–16) quick-pick, and a full notecard formula list'],
@@ -23,6 +24,14 @@ window.GYM_CHANGES = [
   ['2026-10-10', 'Study Gym launched with Macro and multi-class setup']
 ];
 window.GYM_VERSION = window.GYM_CHANGES.length;
+// Every other file is loaded under the version number (app/engine.js?v=22). Browsers may reuse a file for 10 minutes
+// without asking, so without this an update could mix old files with new ones and break the page.
+window.gymFile = function (f) { return f + '?v=' + window.GYM_VERSION; };
+window.gymLoad = function () {
+  Array.prototype.forEach.call(arguments, function (f) {
+    document.write(/\.css$/.test(f) ? '<link rel="stylesheet" href="' + window.gymFile(f) + '">' : '<script src="' + window.gymFile(f) + '"></script>');
+  });
+};
 window.gymVersionText = function () {
   var d = new Date(window.GYM_CHANGES[0][0] + 'T12:00:00');
   return 'Version ' + window.GYM_VERSION + ' · updated ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });

@@ -14,8 +14,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Study Gym">
-<link rel="stylesheet" href="app/style.css">
-<script src="app/offline.js"></script>
+<!-- The version number is always asked for fresh. It decides which copy of every other file is loaded (see app/version.js). -->
+<script>document.write('<script src="app/version.js?now=' + Date.now() + '"><\/script>');</script>
+<script>gymLoad('app/style.css', 'app/offline.js');</script>
 </head>
 <body>
 <header class="top">
@@ -26,23 +27,29 @@
 </header>
 <main id="main"></main>
 
-<script src="app/version.js"></script>
-<script>document.getElementById('ver').textContent = 'v' + window.GYM_VERSION;</script>
-<script src="classes/index.js"></script>
+<script>document.getElementById('ver').textContent = 'v' + window.GYM_VERSION; gymLoad('classes/index.js');</script>
 <script>
-// Loads one class: app.html?c=<id>. Order matters: content, then the engine, then optional extras.
+// Loads one class: app.html?c=<id>. Order matters: content, the memory rules, the engine, the workout, then optional extras.
 (function () {
   var id = new URLSearchParams(location.search).get('c');
   var cls = window.CLASSES.filter(function (c) { return c.id === id; })[0];
   if (!cls) { location.replace('index.html'); return; }
-  var files = ['classes/' + id + '/content.js', 'app/engine.js'];
+  var files = ['classes/' + id + '/content.js', 'app/memory.js', 'app/engine.js', 'app/workout.js'];
   if (cls.extras) files.push('classes/' + id + '/extras.js');
+  function stuck() {
+    document.getElementById('main').innerHTML = '<div class="panel stack"><h3>The gym did not load all the way</h3><p>Check your connection, then try again. Your progress is safe.</p><div class="row"><button class="btn" onclick="location.reload()">Try again</button></div></div>';
+  }
   (function next(i) {
-    if (i === files.length) { window.StudyApp.start(); return; }
+    if (i === files.length) {
+      try { window.StudyApp.start(); } catch (e) { stuck(); throw e; }
+      // #go (from the class picker) starts today's workout right away.
+      if (location.hash === '#go') { history.replaceState(null, '', location.pathname + location.search); window.StudyApp.startWorkout(); }
+      return;
+    }
     var s = document.createElement('script');
-    s.src = files[i];
+    s.src = gymFile(files[i]);
     s.onload = function () { next(i + 1); };
-    s.onerror = function () { document.getElementById('main').innerHTML = '<div class="panel"><p>Could not load <code>' + files[i] + '</code>.</p></div>'; };
+    s.onerror = stuck;
     document.body.appendChild(s);
   })(0);
 })();
