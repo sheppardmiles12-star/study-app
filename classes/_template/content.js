@@ -36,6 +36,7 @@ window.COURSE = {
   // Leave it out for anything that needs explaining.
   // pace: { perDay: 20, learn: 15, ask: 12 },
   // Practice modes that make no sense for this class: hide: ['write'],
+  // If a unit's name gives answers away, hideUnits: true leaves it off the questions in mixed practice.
 
   // Ideas that are easy to confuse: [idea, idea, how to tell them apart]. The workout asks them close together.
   mixups: [

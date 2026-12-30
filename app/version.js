@@ -1,5 +1,6 @@
 // Study Gym version. Every update adds one entry to the TOP of this list; the version number is its length.
 window.GYM_CHANGES = [
+  ['2026-12-30', 'Airport Codes: study by three groups (first three letters, letters in order, needs a story or an extra letter), alone or mixed'],
   ['2026-12-30', 'New class: Airport Codes. All 125 codes from the Alaska Airlines sheet, a memory trick for each, and a full test you type and grade'],
   ['2026-12-28', 'Start today\'s workout: one button that picks what to check, fix, and learn each day. Every mode now shares one record, so mistakes and learned ideas come back on their own schedule. Add your exam dates, see what you really still know on the Progress page, practice calculations with new numbers every time, and save a backup file'],
   ['2026-12-14', 'Macro: Practice Final added (173 of the professor\'s 187 questions, with explanations)'],

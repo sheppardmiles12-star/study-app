@@ -333,7 +333,7 @@
     var c = cs.queue[0];
     var back = cs.flipped ? '<div class="a">' + c.b + '</div>' : '<div class="small muted">Say the answer first. Then tap or press space.</div>';
     return head + '<div class="row small muted"><span class="mono">' + cs.queue.length + ' left</span><span class="mono">right ' + cs.got + '</span><span class="mono">missed ' + cs.missed + '</span></div>' +
-      '<button class="fc" data-a="flip" aria-label="Flashcard. Activate to reveal the answer"><span class="tag label">' + UL + ' ' + c.u + ' ' + UNITS[c.u] + '</span><div class="q">' + c.f + '</div>' + back + '</button>' +
+      '<button class="fc" data-a="flip" aria-label="Flashcard. Activate to reveal the answer"><span class="tag label">' + unitTag(c.u) + '</span><div class="q">' + c.f + '</div>' + back + '</button>' +
       (cs.flipped ? '<div class="row"><button class="btn bad" data-a="missed">Missed it (left arrow)</button><button class="btn good" data-a="got">Got it (right arrow)</button></div>' : '');
   }
   function cardAnswer(ok) {
@@ -383,7 +383,7 @@
     }
     return '<div class="row" style="justify-content:space-between"><h2>Quiz</h2><span class="mono muted">' + (z.i + 1) + ' / ' + z.list.length + '</span></div>' +
       '<div class="bar"><i style="width:' + Math.round(100 * z.i / z.list.length) + '%"></i></div>' +
-      '<div class="panel stack"><span class="label">' + UL + ' ' + q.u + ' ' + UNITS[q.u] + '</span><h3 style="font-size:1.25rem">' + q.q + '</h3>' + opts + fb + '</div>';
+      '<div class="panel stack"><span class="label">' + unitTag(q.u) + '</span><h3 style="font-size:1.25rem">' + q.q + '</h3>' + opts + fb + '</div>';
   }
   function quizPick(i) {
     var z = S.qz; if (z.picked !== null) return;
@@ -418,6 +418,8 @@
     }
     return '<div class="stack" style="gap:6px"><span class="label">' + UL + 's</span>' + (groups ? '<div class="row" role="group" aria-label="Quick picks">' + groups + '</div>' : '') + chips + '</div>';
   }
+  // C.hideUnits: for a class where the unit gives the answer away, so it is only shown when studying one unit.
+  function unitTag(u) { return C.hideUnits && S.sel.length > 1 ? '&nbsp;' : UL + ' ' + u + ' ' + UNITS[u]; }
   function setSel(units) { S.sel = units; store.set('sel', S.sel); S.cs = null; S.P = {}; }
   function norm(s) { return String(s).toLowerCase().replace(/[%$.,;:!?"'()]/g, function (c) { return c === '.' ? '.' : ''; }).replace(/\s+/g, ' ').trim(); }
   function hit(text, kws) {
@@ -469,7 +471,7 @@
     var r = t.q[t.i], a = t.ans, fb = '';
     if (a !== null) { var ok = (a === r[2]); fb = '<div class="fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? 'Correct.' : 'Not quite.') + '</b> It is ' + (r[2] ? 'true' : 'false') + '. ' + r[3] + '</div><div class="row"><button class="btn" data-a="tfnext">' + (t.i + 1 === t.q.length ? 'See result' : 'Next') + '</button></div>'; }
     return head + '<div class="row small muted"><span class="mono">' + (t.i + 1) + ' / ' + t.q.length + '</span><span class="mono">score ' + t.score + '</span></div>' +
-      '<div class="panel stack"><span class="label">' + UL + ' ' + r[0] + ' ' + UNITS[r[0]] + '</span><h3 style="font-size:1.3rem">' + r[1] + '</h3>' +
+      '<div class="panel stack"><span class="label">' + unitTag(r[0]) + '</span><h3 style="font-size:1.3rem">' + r[1] + '</h3>' +
       '<div class="row"><button class="btn ghost" data-a="tfans" data-v="1"' + (a !== null ? ' disabled' : '') + '>True</button><button class="btn ghost" data-a="tfans" data-v="0"' + (a !== null ? ' disabled' : '') + '>False</button></div>' + fb + '</div>';
   }
 
@@ -491,7 +493,7 @@
         (res !== 'ok' ? '<button class="btn ghost" data-a="clcount">My answer was right, count it</button>' : '') + '<button class="btn" data-a="clnext">' + (c.i + 1 === c.q.length ? 'See result' : 'Next') + '</button></div>';
     }
     return head + '<div class="row small muted"><span class="mono">' + (c.i + 1) + ' / ' + c.q.length + '</span><span class="mono">score ' + c.score + '</span></div>' +
-      '<div class="panel stack"><span class="label">' + UL + ' ' + r[0] + ' ' + UNITS[r[0]] + '</span><h3 style="font-size:1.3rem;line-height:1.4">' + blankHtml(r[1], res && r[2][0]) + '</h3>' +
+      '<div class="panel stack"><span class="label">' + unitTag(r[0]) + '</span><h3 style="font-size:1.3rem;line-height:1.4">' + blankHtml(r[1], res && r[2][0]) + '</h3>' +
       (res ? '' : '<div class="row"><input type="text" id="cl-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" placeholder="Type the missing word"><button class="btn" data-a="clcheck">Check</button><button class="btn ghost" data-a="clshow">Show answer</button></div>') + fb + '</div>';
   }
 

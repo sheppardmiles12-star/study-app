@@ -3,9 +3,11 @@
    To change the list, edit CITIES: the flashcards, questions, blanks and hooks are all built from it. */
 (function () {
 
-const UNITS = { 1: 'Alaska', 2: 'Washington & Oregon', 3: 'California', 4: 'Mountain West', 5: 'Hawaii & Southwest', 6: 'Midwest', 7: 'East & South', 8: 'Canada, Mexico & Central America' };
+// How the code comes out of the name. The class is studied by these groups; regions only lay out the full test.
+const GROUPS = { 1: 'First three letters', 2: 'Letters in order', 3: 'Needs a story or an extra letter' };
+const REGIONS = { 1: 'Alaska', 2: 'Washington & Oregon', 3: 'California', 4: 'Mountain West', 5: 'Hawaii & Southwest', 6: 'Midwest', 7: 'East & South', 8: 'Canada, Mexico & Central America' };
 
-// unit: [code, city as on the sheet, state or country as on the sheet, trick, other names accepted when typing the city, what to add when asking]
+// region: [code, city as on the sheet, state or country as on the sheet, trick, other names accepted when typing the city, what to add when asking]
 // With no trick, the code is letters of the name in order, and trick() below points them out.
 const ASK = ' Name the airport, not just the city.', WHERE = ' There are two cities with this name, so give the state or country too.';
 const CITIES = {
@@ -186,10 +188,15 @@ const ALIKE = [
 
 /* ---------- everything below is built from the two lists ---------- */
 const ALL = [];
-Object.keys(UNITS).forEach(u => CITIES[u].forEach(r => ALL.push({ u: +u, code: r[0], city: r[1], state: r[2], trick: r[3] || trick(r[1], r[0]), also: r[4] || [], ask: r[5] || '' })));
-const byCode = {};
-ALL.forEach(x => { byCode[x.code] = x; x.id = x.code.toLowerCase(); x.full = x.city === 'Belize City' || x.city === 'Guatemala City' || x.city === 'Kona, Hawaii' ? x.city : `${x.city}, ${x.state === 'Dist. of Columbia' ? 'DC' : x.state}`; });
+Object.keys(REGIONS).forEach(n => CITIES[n].forEach(r => ALL.push({ u: groupOf(r[1], r[0]), region: +n, code: r[0], city: r[1], state: r[2], trick: r[3] || trick(r[1], r[0]), also: r[4] || [], ask: r[5] || '' })));
+ALL.forEach(x => { x.id = x.code.toLowerCase(); x.full = x.city === 'Belize City' || x.city === 'Guatemala City' || x.city === 'Kona, Hawaii' ? x.city : `${x.city}, ${x.state === 'Dist. of Columbia' ? 'DC' : x.state}`; });
 
+function groupOf(city, code) {
+  const name = city.toUpperCase().replace(/[^A-Z]/g, '');
+  let i = 0;
+  for (const ch of name) if (ch === code[i]) i++;
+  return name.startsWith(code) ? 1 : i === 3 ? 2 : 3;
+}
 // 'Wenatchee', 'EAT' -> wEnATchee with the three letters in bold.
 function trick(city, code) {
   if (city.slice(0, 3).toUpperCase() === code) return `The first three letters: **${code}**${city.slice(3)}.`;
@@ -202,22 +209,25 @@ function trick(city, code) {
 function near(a, b) {
   let s = ALIKE.some(p => p.includes(a.code) && p.includes(b.code)) ? 10 : 0;
   for (let i = 0; i < 3; i++) s += a.code[i] === b.code[i] ? 2 : a.code.includes(b.code[i]) ? 1 : 0;
-  return s + (a.city[0] === b.code[0] ? 1.5 : 0) + (a.u === b.u ? 0.5 : 0);
+  return s + (a.city[0] === b.code[0] ? 1.5 : 0) + (a.region === b.region ? 0.5 : 0);
 }
 function lookalikes(x) { return ALL.filter(y => y !== x).map(y => [near(x, y), y]).sort((p, q) => q[0] - p[0]).slice(0, 3).map(p => p[1]); }
 
 window.COURSE = {
   id: 'airports',
   title: 'Airport Codes',
-  unitLabel: 'Region',
-  units: UNITS,
+  unitLabel: 'Group',
+  units: GROUPS,
+  hideUnits: true,             // the group is a hint, so mixed practice does not show it
 
   // One idea per airport. They are single facts, so more fit in a day than in other classes.
-  concepts: ALL.map(x => [x.id, x.u, x.full]),
+  // Taught easy ones first, then the ones that need a story (most work, so most time to stick), then the rest.
+  concepts: [1, 3, 2].flatMap(g => ALL.filter(x => x.u === g)).map(x => [x.id, x.u, x.full]),
   pace: { perDay: 20, learn: 15, ask: 12 },
   hide: ['write'],
   mixups: ALIKE.map(p => [p[0].toLowerCase(), p[1].toLowerCase(), p[2]]),
   airports: ALL,
+  regions: REGIONS,
 
   cards: ALL.map(x => [x.u, x.full, `<b class="mono">${x.code}</b><br>${x.trick.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')}`, x.id]),
   cloze: ALL.map(x => [x.u, `${x.full}: ___`, [x.code], x.id])
@@ -227,13 +237,7 @@ window.COURSE = {
     return [x.u, `Which code is ${x.full}?`, [x.code].concat(wrong.map(y => y.code)), `**${x.code}**. ${x.trick}\nThe others: ${wrong.map(y => `**${y.code}** is ${y.full}`).join('; ')}.`, x.id];
   }),
   match: ALL.map(x => [x.u, x.code, x.full, x.id]),
-  hooks: ALL.map(x => ({ u: x.u, t: x.full, h: x.code, w: x.trick, c: x.id })),
-
-  groups: [
-    { label: 'West Coast & Alaska', units: [1, 2, 3] },
-    { label: 'Rest of the US', units: [4, 5, 6, 7] },
-    { label: 'Outside the US', units: [8] }
-  ]
+  hooks: ALL.map(x => ({ u: x.u, t: x.full, h: x.code, w: x.trick, c: x.id }))
 };
 
 })();

@@ -16,10 +16,11 @@
 
   function chosen() { return LIST.filter(function (x) { return A.inSel(x.u); }); }
   function typed(x) { return M.ideas[x.id].items.filter(function (y) { return y.id.indexOf('z:') === 0 && !y.app; })[0]; }
-  function byUnit(list, one) {
-    return A.units.map(function (u) {
-      var rows = list.filter(function (x) { return x.u === u; });
-      return rows.length ? '<div class="panel stack"><h3>' + C.units[u] + '</h3>' + one(rows) + '</div>' : '';
+  // key: 'u' (group) or 'region'
+  function panels(list, key, names, one) {
+    return Object.keys(names).map(function (n) {
+      var rows = list.filter(function (x) { return x[key] === +n; });
+      return rows.length ? '<div class="panel stack"><h3>' + (key === 'u' ? 'Group ' + n + ': ' : '') + names[n] + ' (' + rows.length + ')</h3>' + one(rows) + '</div>' : '';
     }).join('');
   }
 
@@ -27,7 +28,7 @@
   function vTest() {
     var t = S.P.at, n = chosen().length;
     if (!t) {
-      return '<div class="stack"><h2>Full test</h2><p class="muted" style="max-width:68ch">A blank copy of the sheet. Type the code for every city, then grade it all at once.</p></div>' +
+      return '<div class="stack"><h2>Full test</h2><p class="muted" style="max-width:68ch">A blank copy of the sheet. Type the code for every city, then grade it all at once. Pick one group while you are learning it, and all three to test yourself for real.</p></div>' +
         '<div class="panel stack">' + A.picker() + '<div class="row"><button class="btn" data-a="atstart">Start with ' + A.plural(n, 'code') + '</button></div></div>';
     }
     if (t.wrong) {
@@ -40,7 +41,7 @@
         '<div class="row">' + (t.wrong.length ? '<button class="btn" data-a="atagain">Test me on these ' + t.wrong.length + '</button>' : '') + '<button class="btn ghost" data-a="atnew">New test</button></div></div>';
     }
     return '<div class="stack"><h2>Full test</h2><p class="muted">Press Enter to jump to the next box.</p></div>' +
-      byUnit(t.list, function (rows) {
+      panels(t.list, 'region', C.regions, function (rows) {
         return '<div class="at-grid">' + rows.map(function (x) {
           return '<label class="at-row"><span>' + x.full + '</span><input type="text" class="at-in" data-i="atin" data-k="' + x.id + '" maxlength="3" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" value="' + esc(t.vals[x.id] || '') + '"></label>';
         }).join('') + '</div>';
@@ -65,7 +66,7 @@
   /* ---------- all codes ---------- */
   function vCodes() {
     return '<div class="stack"><h2>All codes</h2><p class="muted" style="max-width:68ch">From the Alaska Airlines sheet revised October 13, 2025. The memory tricks were added here. If you have a newer sheet, go by that one.</p>' + A.picker() + '</div>' +
-      byUnit(chosen(), function (rows) {
+      panels(chosen(), 'u', C.units, function (rows) {
         return '<div class="scroll"><table class="tbl"><thead><tr><th>Code</th><th>City</th><th>How to remember it</th></tr></thead><tbody>' + rows.map(function (x) {
           return '<tr><td class="at-code">' + x.code + '</td><td>' + x.full + '</td><td>' + md(x.trick) + '</td></tr>';
         }).join('') + '</tbody></table></div>';
