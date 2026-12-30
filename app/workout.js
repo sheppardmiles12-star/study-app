@@ -13,6 +13,7 @@
   function dueOn(day) { return M.order.filter(function (id) { return M.dueDay(id) === day; }).length; }
   function dueBy(day) { return M.order.filter(function (id) { var d = M.dueDay(id); return d !== null && d <= day; }).length; }
   function lessonSecs(id) {
+    if (C.pace && C.pace.learn && !M.ideas[id].lessons.length) return C.pace.learn;
     var n = M.ideas[id].lessons.reduce(function (s, k) { var l = A.lessonAt(k); return s + (l ? (l.t.join(' ') + ' ' + (l.ex || '') + ' ' + JSON.stringify(l.tbl || '')).split(/\s+/).length : 0); }, 0);
     return Math.max(30, Math.min(300, n * 0.3));         // about 200 words a minute
   }
@@ -257,7 +258,7 @@
   }
   function vEnd() {
     var ids = Object.keys(W.before), up = ids.filter(function (id) { return M.stage(id) > W.before[id] && M.stage(id) >= 2; }), weak = Object.keys(W.missed), met = ids.filter(function (id) { return !W.before[id]; });
-    function names(list) { return list.map(function (id) { return M.ideas[id].name; }).join(', '); }
+    function names(list) { var all = list.map(function (id) { return M.ideas[id].name; }); return all.join(/,/.test(all.join('')) ? '; ' : ', '); }
     var t = M.today(), tmr = dueOn(t + 1), week = dueBy(t + 7);
     return '<div class="panel stack hero"><span class="label">Workout done</span><h2>' + W.right + ' of ' + W.n + ' right</h2>' +
       (up.length ? '<p><b>Moved up:</b> ' + up.map(function (id) { return M.ideas[id].name + ' is now ' + STAGES[M.stage(id)]; }).join(', ') + '.</p>' : '') +

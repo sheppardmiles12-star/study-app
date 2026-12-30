@@ -147,6 +147,13 @@ test('no more than 8 new ideas a day, unless an exam needs more', () => {
   const n = () => M.plan(40).steps.filter(s => s.why === 'new').length; is(n(), 8); for (let i = 0; i < 8; i++) M.taught('i' + i); is(n(), 0); at(1); is(n() > 0, true);
   M.saveExam({ id: 1, label: 'x', date: '2026-09-05', units: [1] }); is(M.examPlan(M.upcoming()[0]).newPerDay, 32); is(n() > 8, true);
 });
+test('a class of single facts can take more new ones a day, and its exam plan asks for less time', () => {
+  at(0); const ideas = Array.from({ length: 40 }, (_, i) => ({ id: 'i' + i, u: 1, name: 'i' + i, lessons: [] })), day = { lesson: () => 15 };
+  const make = pace => { const M = G.create({ store: fakeStore(), ideas, now: () => clock, pace }); M.add(ideas.map(c => ({ id: c.id + 'q', idea: c.id, secs: 20 }))); return M; };
+  const M = make({ perDay: 20, learn: 15, ask: 12 }), old = make(); is(M.plan(40, day).steps.filter(s => s.why === 'new').length, 20); is(old.plan(40, day).steps.filter(s => s.why === 'new').length, 8);
+  const e = { id: 1, label: 'x', date: '2026-09-11', units: [1] }; M.saveExam(e); old.saveExam(e);
+  is(M.examPlan(e).minutes, 5); is(old.examPlan(e).minutes, 17);
+});
 test('nothing due and nothing new: it says so, and only works ahead when asked', () => {
   const M = gym(); ['a1', 'b1', 'c1', 'd1', 'e1'].forEach(q => yes(M, q)); at(1); is(M.plan(10).steps, []); is(M.plan(5, { ahead: true }).steps.length, 5);
 });

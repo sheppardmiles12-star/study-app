@@ -66,7 +66,7 @@ app/offline.js, sw.js   saves the gym on the device
 classes/index.js        list of classes
 classes/<id>/content.js all study content for one class
 classes/<id>/extras.js  optional: class-only labs and lesson diagrams
-                        (macro uses it for the Shock Lab, Tools, and supply/demand graphs)
+                        (macro: Shock Lab, Tools and graphs; airports: Full test and All codes)
 tests/memory.js         tests for the memory rules:       node tests/memory.js
 tools/check-content.js  finds mistakes in class content:  node tools/check-content.js
 ```

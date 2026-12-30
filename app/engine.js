@@ -43,7 +43,7 @@
     return out.concat(L.length ? L.map(function (l, i) { return [u + '.' + (i + 1), u, l.h, [u + '.' + (i + 1)]]; }) : [['u' + u, u, UNITS[u], []]]);
   }, [])).map(function (c) { return { id: c[0], u: c[1], name: c[2], lessons: c[3] || [], also: c[4] || [] }; });
   var M = window.GymMemory.create({
-    store: store, ideas: IDEAS, mixups: C.mixups,
+    store: store, ideas: IDEAS, mixups: C.mixups, pace: C.pace,
     exams: (C.exams || []).map(function (e) { return { id: 'c:' + e.label, label: e.label, date: e.date, units: e.units }; })
   });
 
@@ -230,7 +230,7 @@
         if (o.top) { TABS.splice(TABS.length - 1, 0, [t[0], t[1]]); VIEWS[t[0]] = t[2]; } else (o.warm ? warm : MODES).push(mode);
       });
     });
-    MODES = MODES.concat(warm).filter(function (m) { return m.has; });
+    MODES = MODES.concat(warm).filter(function (m) { return m.has && (C.hide || []).indexOf(m.id) < 0; });
     MODES.forEach(function (m) { VIEWS[m.id] = function () { return '<div><button class="textbtn" data-a="tab" data-v="practice">&larr; All practice</button></div>' + m.view(); }; });
   }
   function isMode(id) { return MODES.some(function (m) { return m.id === id; }); }

@@ -32,6 +32,11 @@ window.COURSE = {
     ['demand', 2, 'The law of demand', ['2.1'], [1]]
   ],
 
+  // Only for a class of single facts (codes, vocabulary): more new ones a day, and seconds to learn and to answer each.
+  // Leave it out for anything that needs explaining.
+  // pace: { perDay: 20, learn: 15, ask: 12 },
+  // Practice modes that make no sense for this class: hide: ['write'],
+
   // Ideas that are easy to confuse: [idea, idea, how to tell them apart]. The workout asks them close together.
   mixups: [
     ['opp-cost', 'sunk', 'An **opportunity cost** is still ahead of you, so it counts. A **sunk cost** is already spent, so it does not.']

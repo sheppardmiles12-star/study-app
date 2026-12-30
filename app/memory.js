@@ -15,6 +15,7 @@
   var WEEK = 7, MONTH = 30, RECALLS = 3, QUESTIONS = 2;
   var NO_REPEAT = 12 * 60;      // minutes before the same question may come back
   var NEW_A_DAY = 8;            // new ideas a day, unless an exam needs more
+  var LEARN = 150, ASK = 35;    // rough seconds to learn a new idea, and to answer one question about it
   var LOG_MAX = 5000;
   var STAGES = ['New', 'Learning', 'Solid', 'Applied'];
   // Flags in the answer log. UNSEEN: a question met for the first time, and not right after the lesson or a miss.
@@ -32,10 +33,11 @@
        app    needs the idea in a new situation          gen    new numbers or a new situation every time
        num    a calculation
        secs   rough seconds to answer                    spare  only asked to fix a mistake made on it (true/false)
-       exam   from a practice exam                       own    no official answer key, so a confident miss is not called a misconception */
+       exam   from a practice exam                       own    no official answer key, so a confident miss is not called a misconception
+     pace: { perDay, learn, ask }, optional, for a class of single facts: new ideas a day, seconds to learn one, seconds to answer. */
   function create(o) {
     var store = o.store, now = o.now || function () { return Date.now(); }, rand = o.rand || Math.random;
-    var ideas = {}, order = [], items = {};
+    var ideas = {}, order = [], items = {}, pace = o.pace || {}, perDay = pace.perDay || NEW_A_DAY, learn = pace.learn || LEARN, ask = pace.ask || ASK;
     o.ideas.forEach(function (c) { ideas[c.id] = c; c.items = []; c.app = false; order.push(c.id); });
     var m = store.get('mem', null) || { v: 1, ideas: {}, items: {}, pace: 1 }, log = store.get('memlog', []);
     // Exams come from the class file and from what was typed in. An edited or deleted one is stored under the same id.
@@ -182,7 +184,7 @@
       var list = order.filter(function (id) { return inScope(id, e); });
       list.forEach(function (id) {
         var s = stage(id), r = m.ideas[id]; n[s]++; if (s >= 2) ready++;
-        secs += s === 0 ? 150 + 3 * 35 : s === 1 ? 35 * Math.max(1, RECALLS + 1 - r.ok) : 35;
+        secs += s === 0 ? learn + 3 * ask : s === 1 ? ask * Math.max(1, RECALLS + 1 - r.ok) : ask;
       });
       return { left: left, total: list.length, stages: n, ready: ready, newPerDay: Math.ceil(n[0] / Math.max(1, left - 2)), minutes: Math.max(5, Math.ceil(secs * m.pace / 60 / Math.max(1, left))) };
     }
@@ -247,7 +249,7 @@
           .sort(function (a, b) { return m.ideas[b].ok - m.ideas[a].ok; })
       };
       // Every new idea brings reviews with it, so there is a limit per day. A close exam can raise it.
-      var cap = Math.max(e ? examPlan(e).newPerDay : 0, NEW_A_DAY) - newToday(), fresh = 0;
+      var cap = Math.max(e ? examPlan(e).newPerDay : 0, perDay) - newToday(), fresh = 0;
       if (o.ahead) lists.ahead = order.filter(function (id) { return !isNew(id) && m.ideas[id].last !== d; }).sort(function (a, b) { return dueDay(a) - dueDay(b); });
       function take(kind, budget) {
         var room = Math.min(budget, total - spent);
@@ -255,7 +257,7 @@
           if (used[id]) return false;
           if (kind === 'new' && fresh >= cap) return true;
           var x = choose(id, kind === 'apply' ? { app: true } : null); if (!x) return false;
-          var s = secsFor(x) + (kind === 'new' ? ((o.lesson ? o.lesson(id) : 90) + 35) * m.pace : 0);
+          var s = secsFor(x) + (kind === 'new' ? ((o.lesson ? o.lesson(id) : 90) + ask) * m.pace : 0);
           if (s * 0.5 > room) return true;                                       // stop once less than half of it would fit
           used[id] = 1; room -= s; spent += s; if (kind === 'new') fresh++;
           steps.push({ idea: id, item: x.id, why: kind });

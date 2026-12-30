@@ -7,5 +7,6 @@
 window.CLASSES = [
   { id: 'macro', prefix: 'mxg_', title: 'Macro Economics Study', subtitle: 'Units 1–16 · from supply and demand to monetary and fiscal policy', extras: true },
   { id: 'acctg230', title: 'Intro to Financial Accounting', subtitle: 'ACCTG 230 · Chapters 1–14 · statements model, journal entries, ratios', extras: true },
-  { id: 'business', title: 'Business 2025', subtitle: 'Starting a marketing agency (SMMA) from zero · LaunchPad', extras: true }
+  { id: 'business', title: 'Business 2025', subtitle: 'Starting a marketing agency (SMMA) from zero · LaunchPad', extras: true },
+  { id: 'airports', title: 'Airport Codes', subtitle: 'Alaska Airlines · 125 city and airport codes', extras: true }
 ];
